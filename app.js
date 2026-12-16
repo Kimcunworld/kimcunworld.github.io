@@ -207,6 +207,7 @@ const Sync={
     Object.entries(b.mist||{}).forEach(([k,v])=>{if(!r.mist[k]||(v.at||0)>(r.mist[k].at||0))r.mist[k]=v;});
     Object.assign(r.seen,b.seen||{});r.hzOk=Object.assign({},b.hzOk||{},r.hzOk||{});
     const have=new Set(r.log.map(x=>x.at+x.kind));(b.log||[]).forEach(x=>{if(!have.has(x.at+x.kind))r.log.push(x);});r.log.sort((x,y)=>x.at-y.at);
+    if(b.trSaved){const ids=new Set((r.trSaved||[]).map(x=>x.at));r.trSaved=(r.trSaved||[]).concat(b.trSaved.filter(x=>!ids.has(x.at))).sort((x,y)=>x.at-y.at).slice(-200);}
     r.updated=Math.max(a.updated||0,b.updated||0);return r;
   },
   async pull(){const c=syncCfg(),g=await this.api("/gists/"+c.gistId);const f=g.files&&g.files[GIST_FILE];if(!f)return null;let t=f.content;if(f.truncated)t=await fetch(f.raw_url).then(r=>r.text());try{return JSON.parse(t);}catch(e){return null;}},
@@ -1253,9 +1254,19 @@ function renderTranslate(){
   <div class="card">
     <div class="trpairs">${TR_PAIRS.map((x,i)=>`<button class="lvc ${i===pi?"on":""}" data-trp="${i}">${x[2]}</button>`).join("")}</div>
     <textarea class="field area trin" id="trin" placeholder="Gõ hoặc dán câu cần dịch, có thể viết tay bằng bút trên iPad"></textarea>
-    <div class="btns"><button class="btn" data-tr="google">Dịch bằng Google</button><button class="btn ghost" data-tr="papago">Dịch bằng Papago</button><button class="btn ghost" data-tr="say">${I_SAY}<span>Nghe</span></button></div>
-    <p class="small">Bản dịch mở ở tab mới của Google Dịch hoặc Papago. Câu dài, câu giao tiếp thường ngày: thử cả hai để so. Nút Nghe đọc câu bằng ngôn ngữ gốc.</p>
+    <div class="btns">${gemKey()?`<button class="btn" data-tr="gem">✨ Dịch ngay</button>`:""}<button class="btn ghost" data-tr="mic">🎙️ Nói</button><button class="btn ghost" data-tr="say">${I_SAY}<span>Nghe</span></button></div>
+    <div id="trout"></div>
+    <div class="btns"><button class="btn ghost sm" data-tr="google">Mở Google Dịch</button><button class="btn ghost sm" data-tr="papago">Mở Papago</button></div>
+    ${gemKey()?`<p class="small">✨ Dịch ngay dùng Gemini, kết quả hiện ngay bên dưới. Không dán hợp đồng, số tài khoản hay thông tin nhạy cảm.</p>`:`<div class="banner"><span>Muốn dịch ngay trong web và dùng chế độ hội thoại, thêm khoá Gemini miễn phí trong Cài đặt.</span><a href="#/settings">Thêm khoá</a></div>`}
   </div>
+  ${gemKey()?`<div class="sec">Hội thoại trực tiếp</div>
+  <div class="card">
+    <p class="small">Bấm nút của người đang nói, nói xong máy tự dịch và đọc to cho người kia nghe.</p>
+    <div class="seg trfor">${[["zh","Khách nói tiếng Trung"],["en","Khách nói tiếng Anh"]].map(([k,t])=>`<button class="${trFor()===k?"on":""}" data-trfor="${k}">${t}</button>`).join("")}</div>
+    <div class="trtalk"><button class="btn" data-talk="vi">🎙️ Tôi nói tiếng Việt</button><button class="btn ghost" data-talk="${trFor()}">🎙️ Khách nói ${trFor()==="zh"?"tiếng Trung":"tiếng Anh"}</button></div>
+    <div id="trlog">${(L_TALK||[]).map(talkHtml).join("")}</div>
+  </div>`:""}
+  ${(S.trSaved||[]).length?`<div class="sec">Câu đã lưu (${S.trSaved.length})</div><div id="trsaved">${S.trSaved.slice().reverse().map((x,i)=>`<div class="card nrow"><div class="meta"><b class="${x.tl==="zh"?"zh":""}">${esc(x.out)}</b>${x.read?` <span class="ipa">${esc(x.read)}</span>`:""}<div class="small">${esc(x.src)}</div></div>${sayBtn(x.out,TR_TTS[x.tl],true)}<button class="btn ghost sm" data-trdel="${S.trSaved.length-1-i}">Xóa</button></div>`).join("")}</div>`:""}
   <div class="sec">Tra nhanh từ đã học</div>
   <input class="field" id="trq" placeholder="Gõ tiếng Việt, tiếng Anh, chữ Hán hoặc pinyin, ví dụ: sữa, coffee, 朋友, pengyou" autocomplete="off">
   <div id="trres"><p class="small">Tra trong từ vựng các bài tiếng Anh, tiếng Trung và kho từ của web. Không cần mạng.</p></div>
@@ -1267,11 +1278,63 @@ function renderTranslate(){
     const hit=all.map(x=>[score(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].learned?1:0)-(a[1].learned?1:0)).map(a=>a[1]).slice(0,30);
     res.innerHTML=hit.length?hit.map(x=>`<div class="card nrow"><div class="meta"><span class="pill sm">${x.lang==="en"?"EN":"中"}</span> <b class="${x.lang==="zh"?"zh nz":""}">${esc(x.w)}</b> <span class="ipa">${esc(x.ph||"")}</span><div class="small">${esc(x.vi)}${x.day?` · ${x.learned?"Đã học":"Bài"} ngày ${x.day}`:" · Kho từ"}</div></div>${sayBtn(x.w,TTS[x.lang],true)}</div>`).join(""):`<p class="small">Chưa có từ này trong web. Thử dịch ở phần Dịch câu phía trên.</p>`;};
 }
+/* ---------- Dịch ngay bằng Gemini ---------- */
+const TR_NAME={vi:"Vietnamese",en:"English",zh:"Simplified Chinese"},TR_VN={vi:"tiếng Việt",en:"tiếng Anh",zh:"tiếng Trung"};
+const TR_TTS={vi:"vi-VN",en:"en-US",zh:"zh-CN"},TR_SR={vi:"vi-VN",en:"en-US",zh:"zh-CN"};
+const GEM_MODELS=["gemini-2.5-flash","gemini-2.5-flash-lite","gemini-2.0-flash"];
+let L_TALK=[];
+const gemKey=()=>{try{return localStorage.getItem("kc-gemini-key")||"";}catch(e){return "";}};
+const trFor=()=>{try{return localStorage.getItem("kc-tr-for")||"zh";}catch(e){return "zh";}};
+async function gemini(prompt){
+  const key=gemKey();if(!key)throw new Error("Chưa có khoá Gemini");let last="";
+  for(const m of GEM_MODELS){
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json"}})});
+    let j={};try{j=await r.json();}catch(e){}
+    if(r.status===404){last="Không có mô hình "+m;continue;}
+    if(!r.ok){const msg=(j.error&&j.error.message)||("Lỗi "+r.status);if(r.status===429)throw new Error("Hết lượt dùng miễn phí, thử lại sau ít phút hoặc ngày mai");if(r.status===400||r.status===403)throw new Error("Khoá Gemini chưa đúng hoặc chưa được bật: "+msg);throw new Error(msg);}
+    const t=(((j.candidates||[])[0]||{}).content||{}).parts||[];return t.map(x=>x.text||"").join("");
+  }
+  throw new Error(last||"Không gọi được Gemini");
+}
+async function trGemini(text,a,b){
+  const prompt=`You are a professional interpreter for a Vietnamese businesswoman working in food and beverage and marketing.
+Translate the text from ${TR_NAME[a]} to ${TR_NAME[b]}. Keep the meaning, tone and politeness natural for everyday conversation.
+Return only JSON with these keys:
+"translation": the translated text,
+"reading": Hanyu Pinyin with tone marks for the Chinese text (the translation if the target is Chinese, otherwise the source if the source is Chinese); empty string if no Chinese is involved,
+"note": at most 2 short notes written in Vietnamese about word choice, politeness or a more natural alternative; empty string if nothing useful. Do not use dash characters.
+Text: ${JSON.stringify(text)}`;
+  const raw=await gemini(prompt);let o;try{o=JSON.parse(raw.replace(/^```json|```$/g,"").trim());}catch(e){o={translation:raw,reading:"",note:""};}
+  return {src:text,out:String(o.translation||"").trim(),read:String(o.reading||"").trim(),note:String(o.note||"").trim(),sl:a,tl:b};
+}
+function trResHtml(x){return `<div class="card trres ok"><div class="trbig ${x.tl==="zh"?"zh":""}">${esc(x.out)}</div>${x.read?`<div class="ipa">${esc(x.read)}</div>`:""}${x.note?`<div class="small trnote">💡 ${esc(x.note)}</div>`:""}
+  <div class="btns left">${sayBtn(x.out,TR_TTS[x.tl],false,"Nghe")}<button class="btn ghost sm" data-trsave="1">⭐ Lưu</button><button class="btn ghost sm" data-trcopy="1">Sao chép</button></div></div>`;}
+function talkHtml(x){return `<div class="trmsg ${x.sl==="vi"?"me":"them"}"><div class="small">${x.sl==="vi"?"Tôi":"Khách"} · ${esc(x.src)}</div><div class="trbig ${x.tl==="zh"?"zh":""}">${esc(x.out)}</div>${x.read?`<div class="ipa">${esc(x.read)}</div>`:""}${sayBtn(x.out,TR_TTS[x.tl],true)}</div>`;}
+let trLast=null,trRec=null;
+async function trRun(text,a,b,box){
+  box.innerHTML=`<p class="small">⏳ Đang dịch…</p>`;
+  try{const x=await trGemini(text,a,b);if(!x.out)throw new Error("Không có kết quả");trLast=x;box.innerHTML=trResHtml(x);return x;}
+  catch(e){box.innerHTML=`<div class="fb no"><b>Chưa dịch được.</b> ${esc(e.message)}<div class="small">Có thể dùng nút Mở Google Dịch hoặc Mở Papago bên dưới.</div></div>`;return null;}
+}
+function listen(lang,btn,cb){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast("Trình duyệt này chưa nghe được giọng nói. iPhone, iPad dùng Safari; máy tính dùng Chrome.");return;}
+  if(trRec){try{trRec.stop();}catch(e){}trRec=null;return;}
+  const r=new SR();r.lang=lang;r.interimResults=false;r.maxAlternatives=1;trRec=r;
+  const old=btn.innerHTML;btn.classList.add("live");btn.innerHTML="🔴 Đang nghe… bấm để dừng";
+  r.onresult=e=>{const t=(e.results[0]&&e.results[0][0]&&e.results[0][0].transcript)||"";if(t)cb(t);};
+  r.onerror=e=>toast(e.error==="not-allowed"||e.error==="service-not-allowed"?"Cho phép web dùng micro để nói nhé":e.error==="no-speech"?"Chưa nghe thấy gì, bấm nói lại nhé":"Chưa nghe rõ, nói lại nhé");
+  r.onend=()=>{trRec=null;btn.classList.remove("live");btn.innerHTML=old;};
+  try{r.start();}catch(e){trRec=null;btn.classList.remove("live");btn.innerHTML=old;}
+}
+function trPair(){let pi=0;try{pi=+(localStorage.getItem("kc-tr-pair")||0)||0;}catch(e){}return TR_PAIRS[pi]||TR_PAIRS[0];}
 function trOpen(kind){
+  if(kind==="mic"){const [a]=trPair(),btn=document.querySelector('[data-tr="mic"]');listen(TR_SR[a],btn,t=>{document.getElementById("trin").value=t;if(gemKey())trOpen("gem");});return;}
+  if(kind==="gem"){const t=(document.getElementById("trin").value||"").trim();if(!t){toast("Gõ hoặc nói câu cần dịch trước nhé");return;}const [a,b]=trPair();trRun(t,a,b,document.getElementById("trout"));return;}
   const t=(document.getElementById("trin").value||"").trim();if(!t){toast("Gõ câu cần dịch trước nhé");return;}
   let pi=0;try{pi=+(localStorage.getItem("kc-tr-pair")||0)||0;}catch(e){}
   const [a,b]=TR_PAIRS[pi],c=TR_CODE[kind];
-  if(kind==="say"){speak(t,TTS[a]||"vi-VN");return;}
+  if(kind==="say"){speak(t,TR_TTS[a]||"vi-VN");return;}
   const url=kind==="google"?`https://translate.google.com/?sl=${c[a]}&tl=${c[b]}&text=${encodeURIComponent(t)}&op=translate`:`https://papago.naver.com/?sk=${c[a]}&tk=${c[b]}&st=${encodeURIComponent(t)}`;
   window.open(url,"_blank","noopener");
 }
@@ -1287,6 +1350,10 @@ function renderSettings(){
     <ol class="steps"><li>Mở <a href="https://github.com/settings/tokens/new?scopes=gist&description=Kim%20Cun%20world" target="_blank" rel="noopener">trang tạo mã truy cập</a> (đã đăng nhập tài khoản Kimcunworld).</li><li>Expiration chọn thời hạn KC muốn, chỉ tick quyền <b>gist</b>.</li><li>Bấm Generate token, sao chép mã bắt đầu bằng ghp_ và dán vào ô dưới đây.</li><li>Trên iPad và điện thoại, dán lại đúng mã đó một lần.</li></ol>
     <input class="field" id="tok" type="password" placeholder="Dán mã truy cập vào đây" autocomplete="off"><button class="btn block" data-set="connect">Bật đồng bộ</button>`}</div></div>
   <div class="sec">Hồ sơ</div><a class="card prow" href="#/profiles"><span class="pic">👤</span><div class="meta"><b>${esc(P.name)} · ID ${esc(P.id)}</b><div class="small">Cấp độ: ${LK.filter(k=>P.lv[k]).map(k=>lvName(k,P.lv[k])).join(" · ")}</div></div><span class="pill">Đổi</span></a>
+  <div class="sec">Phiên dịch bằng Gemini</div><div class="card">${gemKey()?`<div class="status on"><i></i>Đã có khoá trên máy này</div><p class="small">Khoá chỉ lưu trong trình duyệt của máy này, không đồng bộ, không gửi lên GitHub.</p><div class="btns left"><a class="btn" href="#/dich">Mở Phiên dịch</a><button class="btn ghost" data-gemk="del">Xóa khoá</button></div>`:`
+    <p class="small">Khoá miễn phí của Google giúp dịch ngay trong web và nói chuyện trực tiếp. Khoá chỉ lưu trong trình duyệt của máy này.</p>
+    <ol class="steps"><li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, đăng nhập bằng Gmail.</li><li>Bấm <b>Create API key</b> (Tạo khoá API), chọn dự án có sẵn hoặc tạo mới.</li><li>Bấm sao chép khoá (bắt đầu bằng AIza), dán vào ô dưới đây.</li><li>Trên iPhone, iPad cũng dán lại khoá đó một lần.</li></ol>
+    <input class="field" id="gemk" type="password" placeholder="Dán khoá Gemini vào đây" autocomplete="off"><button class="btn block" data-gemk="save">Lưu và thử khoá</button>`}</div>
   <div class="sec">Tốc độ đọc to</div><div class="seg">${[0.75,1,1.25].map(r=>`<button class="${speakRate===r?"on":""}" data-rate="${r}">${r}x</button>`).join("")}</div>
   <div class="sec">Viết tay bằng bút trên iPad</div><div class="card prose small"><p>Vào Cài đặt của iPad, mục Apple Pencil, bật <b>Scribble</b> (Viết tay). Muốn viết tay chữ Hán vào ô, thêm bàn phím Tiếng Trung giản thể trong Cài đặt, Bàn phím.</p></div>
   <div class="sec">Cài lên màn hình chính</div><div class="card prose small"><p><b>iPhone, iPad:</b> mở bằng Safari, bấm Chia sẻ, chọn “Thêm vào MH chính”.</p><p><b>Máy tính:</b> mở bằng Chrome, bấm biểu tượng cài đặt ở cuối thanh địa chỉ.</p></div>
@@ -1338,6 +1405,16 @@ document.addEventListener("click",async e=>{
     return;}
   const trp=e.target.closest("[data-trp]");if(trp){try{localStorage.setItem("kc-tr-pair",trp.dataset.trp);}catch(err){}document.querySelectorAll("[data-trp]").forEach(b=>b.classList.toggle("on",b===trp));return;}
   const trb=e.target.closest("[data-tr]");if(trb){trOpen(trb.dataset.tr);return;}
+  const tf=e.target.closest("[data-trfor]");if(tf){try{localStorage.setItem("kc-tr-for",tf.dataset.trfor);}catch(err){}renderTranslate();return;}
+  const tk=e.target.closest("[data-talk]");if(tk){const a=tk.dataset.talk,b=a==="vi"?trFor():"vi";listen(TR_SR[a],tk,async t=>{const log=document.getElementById("trlog"),tmp=document.createElement("div");log.prepend(tmp);const x=await trRun(t,a,b,tmp);if(x){L_TALK.unshift(x);L_TALK=L_TALK.slice(0,20);tmp.outerHTML=talkHtml(x);speak(x.out,TR_TTS[b]);}});return;}
+  if(e.target.closest("[data-trsave]")&&trLast){S.trSaved=S.trSaved||[];S.trSaved.push({src:trLast.src,out:trLast.out,read:trLast.read,sl:trLast.sl,tl:trLast.tl,at:Date.now()});S.trSaved=S.trSaved.slice(-200);save();toast("Đã lưu vào Câu đã lưu");return;}
+  if(e.target.closest("[data-trcopy]")&&trLast){try{await navigator.clipboard.writeText(trLast.out);toast("Đã sao chép");}catch(err){toast("Chưa sao chép được, giữ vào chữ để chọn");}return;}
+  const td=e.target.closest("[data-trdel]");if(td){S.trSaved.splice(+td.dataset.trdel,1);save();renderTranslate();return;}
+  const gk=e.target.closest("[data-gemk]");if(gk){const k=gk.dataset.gemk,inp=document.getElementById("gemk");
+    if(k==="save"){const v=(inp.value||"").trim();if(!v){toast("Dán khoá vào ô trước nhé");return;}try{localStorage.setItem("kc-gemini-key",v);}catch(err){}gk.disabled=true;gk.textContent="Đang thử khoá…";
+      try{const x=await trGemini("Xin chào","vi","zh");toast("Khoá dùng được: "+x.out);renderSettings();}catch(err){try{localStorage.removeItem("kc-gemini-key");}catch(e2){}toast(err.message);gk.disabled=false;gk.textContent="Lưu và thử khoá";}}
+    else if(k==="del"){try{localStorage.removeItem("kc-gemini-key");}catch(err){}renderSettings();toast("Đã xóa khoá trên máy này");}
+    return;}
   const pu=e.target.closest("[data-puse]");if(pu){switchProfile(pu.dataset.puse);return;}
   const pd=e.target.closest("[data-pdel]");if(pd){const x=PROFS.find(p=>p.id===pd.dataset.pdel);if(x&&confirm("Xóa hồ sơ "+x.name+" và toàn bộ tiến độ của hồ sơ này trên máy? Không thể hoàn tác.")){PROFS=PROFS.filter(p=>p!==x);try{localStorage.removeItem(STORE_BASE+":"+x.id);}catch(err){}saveProfiles();renderProfiles();toast("Đã xóa hồ sơ");}return;}
   if(e.target.closest("[data-pcreate]")){const name=document.getElementById("pn").value.trim(),id=document.getElementById("pid").value.trim().toUpperCase(),pin=document.getElementById("ppin").value.trim();
