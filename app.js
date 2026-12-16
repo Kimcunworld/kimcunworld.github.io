@@ -1254,16 +1254,16 @@ function renderTranslate(){
   <div class="card">
     <div class="trpairs">${TR_PAIRS.map((x,i)=>`<button class="lvc ${i===pi?"on":""}" data-trp="${i}">${x[2]}</button>`).join("")}</div>
     <textarea class="field area trin" id="trin" placeholder="Gõ hoặc dán câu cần dịch, có thể viết tay bằng bút trên iPad"></textarea>
-    <div class="btns">${gemKey()?`<button class="btn" data-tr="gem">✨ Dịch ngay</button>`:""}<button class="btn ghost" data-tr="mic">🎙️ Nói</button><button class="btn ghost" data-tr="say">${I_SAY}<span>Nghe</span></button></div>
+    <div class="btns">${gemKey()?`<button class="btn" data-tr="gem">✨ Dịch ngay</button>`:""}<button class="btn ghost mic" ${gemKey()?`data-rec="main"`:`data-tr="mic"`}>🎙️ Nói</button><button class="btn ghost" data-tr="say">${I_SAY}<span>Nghe</span></button></div>
     <div id="trout"></div>
     <div class="btns"><button class="btn ghost sm" data-tr="google">Mở Google Dịch</button><button class="btn ghost sm" data-tr="papago">Mở Papago</button></div>
     ${gemKey()?`<p class="small">✨ Dịch ngay dùng Gemini, kết quả hiện ngay bên dưới. Không dán hợp đồng, số tài khoản hay thông tin nhạy cảm.</p>`:`<div class="banner"><span>Muốn dịch ngay trong web và dùng chế độ hội thoại, thêm khoá Gemini miễn phí trong Cài đặt.</span><a href="#/settings">Thêm khoá</a></div>`}
   </div>
   ${gemKey()?`<div class="sec">Hội thoại trực tiếp</div>
   <div class="card">
-    <p class="small">Bấm nút của người đang nói, nói xong máy tự dịch và đọc to cho người kia nghe.</p>
+    <p class="small">Bấm giữ nút của người đang nói, thả tay ra là máy dịch và đọc to cho người kia nghe. Hoặc bấm một lần để bắt đầu, bấm lần nữa để dừng. Nói nhầm thứ tiếng máy vẫn tự nhận ra.</p>
     <div class="seg trfor">${[["zh","Khách nói tiếng Trung"],["en","Khách nói tiếng Anh"]].map(([k,t])=>`<button class="${trFor()===k?"on":""}" data-trfor="${k}">${t}</button>`).join("")}</div>
-    <div class="trtalk"><button class="btn" data-talk="vi">🎙️ Tôi nói tiếng Việt</button><button class="btn ghost" data-talk="${trFor()}">🎙️ Khách nói ${trFor()==="zh"?"tiếng Trung":"tiếng Anh"}</button></div>
+    <div class="trtalk"><button class="btn mic" data-rec="vi">🎙️ Tôi nói tiếng Việt</button><button class="btn ghost mic" data-rec="${trFor()}">🎙️ Khách nói ${trFor()==="zh"?"tiếng Trung":"tiếng Anh"}</button></div>
     <div id="trlog">${(L_TALK||[]).map(talkHtml).join("")}</div>
   </div>`:""}
   ${(S.trSaved||[]).length?`<div class="sec">Câu đã lưu (${S.trSaved.length})</div><div id="trsaved">${S.trSaved.slice().reverse().map((x,i)=>`<div class="card nrow"><div class="meta"><b class="${x.tl==="zh"?"zh":""}">${esc(x.out)}</b>${x.read?` <span class="ipa">${esc(x.read)}</span>`:""}<div class="small">${esc(x.src)}</div></div>${sayBtn(x.out,TR_TTS[x.tl],true)}<button class="btn ghost sm" data-trdel="${S.trSaved.length-1-i}">Xóa</button></div>`).join("")}</div>`:""}
@@ -1285,10 +1285,10 @@ const GEM_MODELS=["gemini-3.1-flash-lite","gemini-flash-lite-latest","gemini-3.5
 let L_TALK=[];
 const gemKey=()=>{try{return localStorage.getItem("kc-gemini-key")||"";}catch(e){return "";}};
 const trFor=()=>{try{return localStorage.getItem("kc-tr-for")||"zh";}catch(e){return "zh";}};
-async function gemini(prompt){
+async function gemini(prompt,extra){
   const key=gemKey();if(!key)throw new Error("Chưa có khoá Gemini");let last="";
   for(const m of GEM_MODELS){
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json"}})});
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{role:"user",parts:[...(extra||[]),{text:prompt}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json"}})});
     let j={};try{j=await r.json();}catch(e){}
     if(r.status===404||r.status>=500){last=r.status>=500?"Máy chủ Gemini đang bận, thử lại sau ít phút":"Không có mô hình "+m;continue;}
     if(!r.ok){const msg=(j.error&&j.error.message)||("Lỗi "+r.status);if(r.status===429)throw new Error("Hết lượt dùng miễn phí, thử lại sau ít phút hoặc ngày mai");if(r.status===400||r.status===403)throw new Error("Khoá Gemini chưa đúng hoặc chưa được bật: "+msg);throw new Error(msg);}
@@ -1307,10 +1307,66 @@ Text: ${JSON.stringify(text)}`;
   const raw=await gemini(prompt);let o;try{o=JSON.parse(raw.replace(/^```json|```$/g,"").trim());}catch(e){o={translation:raw,reading:"",note:""};}
   return {src:text,out:String(o.translation||"").trim(),read:String(o.reading||"").trim(),note:String(o.note||"").trim(),sl:a,tl:b};
 }
-function trResHtml(x){return `<div class="card trres ok"><div class="trbig ${x.tl==="zh"?"zh":""}">${esc(x.out)}</div>${x.read?`<div class="ipa">${esc(x.read)}</div>`:""}${x.note?`<div class="small trnote">💡 ${esc(x.note)}</div>`:""}
+function trResHtml(x){return `<div class="card trres ok">${x.voice?`<div class="small">🎧 Máy nghe được: ${esc(x.src)}</div>`:""}<div class="trbig ${x.tl==="zh"?"zh":""}">${esc(x.out)}</div>${x.read?`<div class="ipa">${esc(x.read)}</div>`:""}${x.note?`<div class="small trnote">💡 ${esc(x.note)}</div>`:""}
   <div class="btns left">${sayBtn(x.out,TR_TTS[x.tl],false,"Nghe")}<button class="btn ghost sm" data-trsave="1">⭐ Lưu</button><button class="btn ghost sm" data-trcopy="1">Sao chép</button></div></div>`;}
 function talkHtml(x){return `<div class="trmsg ${x.sl==="vi"?"me":"them"}"><div class="small">${x.sl==="vi"?"Tôi":"Khách"} · ${esc(x.src)}</div><div class="trbig ${x.tl==="zh"?"zh":""}">${esc(x.out)}</div>${x.read?`<div class="ipa">${esc(x.read)}</div>`:""}${sayBtn(x.out,TR_TTS[x.tl],true)}</div>`;}
-let trLast=null,trRec=null;
+let trLast=null,trRec=null,REC=null;
+/* Ghi âm rồi gửi Gemini nghe và dịch */
+function wavB64(d,rate){const n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+  w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+  let pk=0;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(d[i]));const g=pk>0.02&&pk<0.5?0.5/pk:1;
+  for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]*g));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true);}
+  const u=new Uint8Array(b);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);}
+async function toWav16k(blob){
+  const buf=await blob.arrayBuffer(),OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const ab=await new Promise((res,rej)=>{const p=new OAC(1,1,16000).decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej);});
+  const rate=16000,len=Math.max(1,Math.ceil(ab.duration*rate)),off=new OAC(1,len,rate),src=off.createBufferSource();src.buffer=ab;src.connect(off.destination);src.start(0);
+  const out=await new Promise(res=>{off.oncomplete=e=>res(e.renderedBuffer);const p=off.startRendering();if(p&&p.then)p.then(res);});
+  return {b64:wavB64(out.getChannelData(0),rate),sec:ab.duration};
+}
+async function recStart(btn,onDone){
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
+  catch(e){toast("Cho phép web dùng micro để nói nhé. iPhone: Cài đặt, Safari, Micro, chọn Cho phép.");return;}
+  try{speechSynthesis.cancel();}catch(e){}
+  const mr=new MediaRecorder(stream),chunks=[],old=btn.innerHTML;mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  btn.classList.add("live");btn.innerHTML="🔴 Đang nghe… thả tay hoặc bấm để dịch";
+  const r={mr,btn,t0:Date.now(),timer:setTimeout(recStop,60000)};REC=r;
+  mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());clearTimeout(r.timer);btn.classList.remove("live");btn.innerHTML=old;REC=null;
+    if(Date.now()-r.t0<700){toast("Nói lâu hơn một chút nhé");return;}
+    try{onDone(await toWav16k(new Blob(chunks,{type:mr.mimeType||"audio/mp4"})));}catch(e){toast("Chưa xử lý được đoạn ghi âm, thử lại nhé");}};
+  mr.start();
+}
+function recStop(){if(REC&&REC.mr.state!=="inactive")REC.mr.stop();}
+async function trAudio(wav,a,b){
+  const prompt=`You are an interpreter for a Vietnamese businesswoman working in food and beverage and marketing. Listen to the audio.
+The speaker most likely speaks ${TR_NAME[a]}, but may speak ${TR_NAME[b]} instead or mix in some English words.
+Return only JSON with these keys:
+"heard": an exact transcription of what was said, in the language it was spoken, with correct Vietnamese diacritics or Chinese characters; empty string if there is no clear speech,
+"lang": the main spoken language code, one of "vi","en","zh",
+"target": "${b}" if lang is not "${b}", otherwise "${a}",
+"translation": the heard text translated into the target language, natural and polite for everyday conversation,
+"reading": Hanyu Pinyin with tone marks for whichever side is Chinese (the translation if the target is zh, otherwise the heard text if it is zh); empty string if no Chinese,
+"note": at most 2 short notes in Vietnamese about word choice or politeness; empty string if nothing useful. Do not use dash characters.`;
+  const raw=await gemini(prompt,[{inlineData:{mimeType:"audio/wav",data:wav.b64}}]);let o;try{o=JSON.parse(raw.replace(/^```json|```$/g,"").trim());}catch(e){throw new Error("Gemini trả về kết quả lạ, thử lại nhé");}
+  const heard=String(o.heard||"").trim();if(!heard)throw new Error("Chưa nghe rõ tiếng nói, nói gần micro hơn và thử lại nhé");
+  const sl=TR_NAME[o.lang]?o.lang:a,tl=TR_NAME[o.target]&&o.target!==sl?o.target:(sl===b?a:b);
+  return {src:heard,out:String(o.translation||"").trim(),read:String(o.reading||"").trim(),note:String(o.note||"").trim(),sl,tl,voice:1};
+}
+async function recDone(kind,wav){
+  if(kind==="main"){const [a,b]=trPair(),box=document.getElementById("trout");box.innerHTML=`<p class="small">⏳ Đang nghe và dịch…</p>`;
+    try{const x=await trAudio(wav,a,b);trLast=x;document.getElementById("trin").value=x.src;box.innerHTML=trResHtml(x);speak(x.out,TR_TTS[x.tl]);}
+    catch(e){box.innerHTML=`<div class="fb no"><b>Chưa dịch được.</b> ${esc(e.message)}</div>`;}return;}
+  const a=kind,b=a==="vi"?trFor():"vi",log=document.getElementById("trlog"),tmp=document.createElement("div");tmp.innerHTML=`<p class="small">⏳ Đang nghe và dịch…</p>`;log.prepend(tmp);
+  try{const x=await trAudio(wav,a,b);L_TALK.unshift(x);L_TALK=L_TALK.slice(0,20);tmp.outerHTML=talkHtml(x);speak(x.out,TR_TTS[x.tl]);}
+  catch(e){tmp.innerHTML=`<div class="fb no">${esc(e.message)}</div>`;}
+}
+let recPress=null;
+document.addEventListener("pointerdown",e=>{const b=e.target.closest("[data-rec]");if(!b)return;e.preventDefault();
+  if(REC){recStop();recPress=null;return;}
+  if(!window.MediaRecorder||!navigator.mediaDevices){toast("Máy này chưa ghi âm được, dùng Safari bản mới hoặc Chrome nhé");return;}
+  recPress={t:Date.now()};recStart(b,w=>recDone(b.dataset.rec,w));});
+document.addEventListener("pointerup",()=>{if(recPress&&Date.now()-recPress.t>600&&REC)recStop();recPress=null;});
+document.addEventListener("pointercancel",()=>{if(recPress&&REC)recStop();recPress=null;});
 async function trRun(text,a,b,box){
   box.innerHTML=`<p class="small">⏳ Đang dịch…</p>`;
   try{const x=await trGemini(text,a,b);if(!x.out)throw new Error("Không có kết quả");trLast=x;box.innerHTML=trResHtml(x);return x;}
