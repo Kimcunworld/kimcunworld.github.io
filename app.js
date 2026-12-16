@@ -1285,16 +1285,28 @@ const GEM_MODELS=["gemini-3.1-flash-lite","gemini-flash-lite-latest","gemini-3.5
 let L_TALK=[];
 const gemKey=()=>{try{return localStorage.getItem("kc-gemini-key")||"";}catch(e){return "";}};
 const trFor=()=>{try{return localStorage.getItem("kc-tr-for")||"zh";}catch(e){return "zh";}};
-async function gemini(prompt,extra){
-  const key=gemKey();if(!key)throw new Error("Chưa có khoá Gemini");let last="";
-  for(const m of GEM_MODELS){
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{role:"user",parts:[...(extra||[]),{text:prompt}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json"}})});
+async function gemOne(m,key,body,ms){
+  const ac=window.AbortController?new AbortController():null,tm=ac&&setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body,signal:ac&&ac.signal});
     let j={};try{j=await r.json();}catch(e){}
-    if(r.status===404||r.status>=500){last=r.status>=500?"Máy chủ Gemini đang bận, thử lại sau ít phút":"Không có mô hình "+m;continue;}
-    if(!r.ok){const msg=(j.error&&j.error.message)||("Lỗi "+r.status);if(r.status===429)throw new Error("Hết lượt dùng miễn phí, thử lại sau ít phút hoặc ngày mai");if(r.status===400||r.status===403)throw new Error("Khoá Gemini chưa đúng hoặc chưa được bật: "+msg);throw new Error(msg);}
-    const t=(((j.candidates||[])[0]||{}).content||{}).parts||[];return t.map(x=>x.text||"").join("");
-  }
-  throw new Error(last||"Không gọi được Gemini");
+    if(!r.ok){const msg=(j.error&&j.error.message)||("Lỗi "+r.status),er=new Error(msg);er.status=r.status;
+      if(r.status===429)er.message="Hết lượt dùng miễn phí, thử lại sau ít phút hoặc ngày mai";
+      else if(r.status===400||r.status===403)er.message="Khoá Gemini chưa đúng hoặc chưa được bật: "+msg;
+      else if(r.status>=500)er.message="Máy chủ Gemini đang bận, thử lại sau ít phút";
+      er.soft=r.status===404||r.status>=500||r.status===429;throw er;}
+    const t=(((j.candidates||[])[0]||{}).content||{}).parts||[];return t.map(x=>x.text||"").join("");}
+  catch(e){if(e.name==="AbortError"){const er=new Error("Gemini trả lời quá lâu, thử lại nhé");er.soft=true;throw er;}if(e.soft===undefined)e.soft=true;throw e;}
+  finally{if(tm)clearTimeout(tm);}
+}
+async function gemini(prompt,extra){
+  const key=gemKey();if(!key)throw new Error("Chưa có khoá Gemini");
+  const body=JSON.stringify({contents:[{role:"user",parts:[...(extra||[]),{text:prompt}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json"}});
+  const ms=extra?15000:10000;
+  /* gửi song song 2 mô hình, lấy kết quả về trước */
+  try{return await Promise.any(GEM_MODELS.slice(0,2).map(m=>gemOne(m,key,body,ms)));}
+  catch(agg){const errs=(agg&&agg.errors)||[agg],hard=errs.find(e=>!e.soft);if(hard)throw hard;
+    let last=errs[0];for(const m of GEM_MODELS.slice(2)){try{return await gemOne(m,key,body,ms+5000);}catch(e){if(!e.soft)throw e;last=e;}}
+    throw last||new Error("Không gọi được Gemini");}
 }
 async function trGemini(text,a,b){
   const prompt=`You are a professional interpreter for a Vietnamese businesswoman working in food and beverage and marketing.
@@ -1352,11 +1364,12 @@ Return only JSON with these keys:
   const sl=TR_NAME[o.lang]?o.lang:a,tl=TR_NAME[o.target]&&o.target!==sl?o.target:(sl===b?a:b);
   return {src:heard,out:String(o.translation||"").trim(),read:String(o.reading||"").trim(),note:String(o.note||"").trim(),sl,tl,voice:1};
 }
+function tick(el){const t0=Date.now(),iv=setInterval(()=>{const w=el.querySelector(".wsec");if(!w||!document.body.contains(w)){clearInterval(iv);return;}w.textContent=Math.round((Date.now()-t0)/1000)+" giây";},1000);}
 async function recDone(kind,wav){
-  if(kind==="main"){const [a,b]=trPair(),box=document.getElementById("trout");box.innerHTML=`<p class="small">⏳ Đang nghe và dịch…</p>`;
+  if(kind==="main"){const [a,b]=trPair(),box=document.getElementById("trout");box.innerHTML=`<p class="small">⏳ Đang nghe và dịch… <span class="wsec"></span></p>`;tick(box);
     try{const x=await trAudio(wav,a,b);trLast=x;document.getElementById("trin").value=x.src;box.innerHTML=trResHtml(x);speak(x.out,TR_TTS[x.tl]);}
     catch(e){box.innerHTML=`<div class="fb no"><b>Chưa dịch được.</b> ${esc(e.message)}</div>`;}return;}
-  const a=kind,b=a==="vi"?trFor():"vi",log=document.getElementById("trlog"),tmp=document.createElement("div");tmp.innerHTML=`<p class="small">⏳ Đang nghe và dịch…</p>`;log.prepend(tmp);
+  const a=kind,b=a==="vi"?trFor():"vi",log=document.getElementById("trlog"),tmp=document.createElement("div");tmp.innerHTML=`<p class="small">⏳ Đang nghe và dịch… <span class="wsec"></span></p>`;log.prepend(tmp);tick(tmp);
   try{const x=await trAudio(wav,a,b);L_TALK.unshift(x);L_TALK=L_TALK.slice(0,20);tmp.outerHTML=talkHtml(x);speak(x.out,TR_TTS[x.tl]);}
   catch(e){tmp.innerHTML=`<div class="fb no">${esc(e.message)}</div>`;}
 }
