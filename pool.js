@@ -82,6 +82,18 @@ window.ZH_POOL.forEach(w=>{if(!w.lv)w.lv=2;});
  [5,"岗位","gǎngwèi","vị trí công việc"],[5,"尽力","jìnlì","cố gắng hết sức"],[5,"业务","yèwù","nghiệp vụ"],[5,"营业","yíngyè","kinh doanh, mở cửa"],[5,"利润","lìrùn","lợi nhuận"],[5,"宣传","xuānchuán","quảng bá"],[5,"投资","tóuzī","đầu tư"],[5,"客户","kèhù","khách hàng"],[5,"效率","xiàolǜ","hiệu suất"],[5,"合作","hézuò","hợp tác"]
 ].forEach(([lv,h,py,vi])=>window.ZH_POOL.push({h,py,vi,lv}));
 
+[
+ [1,"coffee","/ˈkɒfi/","cà phê"],[1,"tea","/tiː/","trà"],[1,"cup","/kʌp/","cái cốc"],[1,"bill","/bɪl/","hóa đơn"],[1,"office","/ˈɒfɪs/","văn phòng"],
+ [1,"meeting","/ˈmiːtɪŋ/","cuộc họp"],[1,"breakfast","/ˈbrekfəst/","bữa sáng"],[1,"lunch","/lʌntʃ/","bữa trưa"],[1,"dinner","/ˈdɪnə(r)/","bữa tối"],[1,"family","/ˈfæməli/","gia đình"],
+ [1,"friend","/frend/","bạn"],[1,"money","/ˈmʌni/","tiền"],[1,"phone","/fəʊn/","điện thoại"],[1,"early","/ˈɜːli/","sớm"],[1,"late","/leɪt/","muộn"],
+ [1,"happy","/ˈhæpi/","vui"],[1,"tired","/ˈtaɪəd/","mệt"],[1,"hungry","/ˈhʌŋɡri/","đói"],[1,"buy","/baɪ/","mua"],[1,"sell","/sel/","bán"]
+].forEach(([lv,w,ipa,vi])=>window.EN_POOL.push({w,ipa,vi,lv}));
+[
+ [1,"人","rén","người"],[1,"口","kǒu","miệng"],[1,"你好","nǐ hǎo","xin chào"],[1,"我们","wǒmen","chúng tôi"],[1,"他们","tāmen","họ"],
+ [1,"中国","Zhōngguó","Trung Quốc"],[1,"名字","míngzi","tên"],[1,"什么","shénme","cái gì"],[1,"很好","hěn hǎo","rất tốt"],[1,"不是","bú shì","không phải"],
+ [1,"大人","dàrén","người lớn"],[1,"中文","Zhōngwén","tiếng Trung"],[1,"十","shí","mười"],[1,"八","bā","tám"],[1,"家","jiā","nhà"]
+].forEach(([lv,h,py,vi])=>window.ZH_POOL.push({h,py,vi,lv}));
+
 // Tiếng Hàn: từ trong phần Hangul của giáo trình Sơ cấp 1 và từ thông dụng
 window.KO_POOL = [
   {w:"오이",ipa:"oi",vi:"dưa chuột",lv:1},{w:"우유",ipa:"uyu",vi:"sữa",lv:1},{w:"모자",ipa:"moja",vi:"cái mũ",lv:1},

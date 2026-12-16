@@ -1,7 +1,118 @@
 // Đề luyện rút gọn · chỉ dùng kiến thức đã học
 window.MOCKS = [
 {
-  id:"ielts-1", lang:"en", title:"Đề IELTS rút gọn số 1", minutes:30, need:14,
+  id:"en-base-1", lang:"en", title:"Đề nền tảng số 1 (tuần 1, 2)", minutes:20, need:14,
+  desc:"Nghe 5 câu · Đọc 5 câu · Ngữ pháp 8 câu · Viết 4 câu · Nói 3 câu",
+  steps:[
+    {type:"drill", name:"Nghe", intro:"Nghe tối đa 2 lần.", head:{audio:[
+      {who:"W", t:"Hello, Moon Café. Can I help you?"},
+      {who:"M", t:"Hi. Can I book a table for four people on Saturday?"},
+      {who:"W", t:"Of course. What time?"},
+      {who:"M", t:"At seven in the evening. My name is David Brown."},
+      {who:"W", t:"OK. There's a free table near the window. Is that OK?"},
+      {who:"M", t:"Great, thank you. Can I pay by card?"},
+      {who:"W", t:"Yes, you can."}
+    ], max:2}, items:[
+      {type:"type", q:"Number of people: ______", ans:["4","four"], why:"a table for four people"},
+      {type:"mcq", q:"Which day?", o:["Saturday","Sunday","Friday","Monday"], a:0, why:"on Saturday"},
+      {type:"type", q:"Time: ______ p.m.", ans:["7","seven"], why:"At seven in the evening."},
+      {type:"type", q:"Surname: ______", ans:["brown"], why:"David Brown"},
+      {type:"mcq", q:"Where is the table?", o:["Near the window","Near the bar","Outside","Upstairs"], a:0, why:"near the window"}
+    ]},
+    {type:"drill", name:"Đọc", intro:"Đọc đoạn văn rồi trả lời.", head:{title:"Our new bar", minutes:6, passage:[
+      "Last month, my team opened a new bar on the third floor of an old building. It is smaller than our first bar, but it is more comfortable. There are twelve tables and a long counter.",
+      "We usually open at five in the afternoon and close at midnight. The bar is very busy on Friday and Saturday nights. Next month, we are going to add a small food menu."
+    ]}, items:[
+      {type:"mcq", q:"The new bar opened last year.", o:["TRUE","FALSE","NOT GIVEN"], a:1, why:"Last month."},
+      {type:"mcq", q:"The new bar is bigger than the first bar.", o:["TRUE","FALSE","NOT GIVEN"], a:1, why:"smaller than our first bar"},
+      {type:"type", q:"How many tables are there? (NUMBER)", ans:["12","twelve"], why:"twelve tables"},
+      {type:"mcq", q:"When does the bar close?", o:["At midnight","At five","At ten","At eleven"], a:0, why:"close at midnight"},
+      {type:"mcq", q:"What are they going to add?", o:["A small food menu","More tables","A second floor","Live music"], a:0, why:"add a small food menu"}
+    ]},
+    {type:"drill", name:"Ngữ pháp", intro:"8 câu tổng hợp tuần 1, 2.", items:[
+      {type:"mcq", q:"She ___ a manager.", o:["is","are","am"], a:0, why:"She is."},
+      {type:"mcq", q:"He ___ work at nine every day.", o:["starts","start","starting"], a:0, why:"He + V-s."},
+      {type:"type", q:"Yesterday I ___ (go) to the market.", ans:["went"], why:"go → went."},
+      {type:"mcq", q:"There ___ some glasses on the table.", o:["are","is","has"], a:0, why:"số nhiều: are."},
+      {type:"mcq", q:"How ___ sugar do you want?", o:["much","many","lot"], a:0, why:"sugar không đếm được."},
+      {type:"type", q:"I ___ speak Korean. (không thể)", ans:["can't","cannot"], why:"can't."},
+      {type:"mcq", q:"This chair is ___ than that one.", o:["more comfortable","comfortabler","most comfortable"], a:0, why:"more ... than."},
+      {type:"correct", q:"She works very careful.", ans:["She works very carefully"], why:"Trạng từ: carefully."}
+    ]},
+    {type:"write", name:"Viết", title:"Quán tôi thích", prompt:"Viết 4 câu về một quán KC thích: ở đâu, có gì, so sánh với quán khác, kế hoạch lần tới.", min:30,
+      bank:[["There is","có"],["It is ... than","nó ... hơn"],["delicious","ngon"],["I'm going to","tôi định"],["usually","thường"]],
+      frames:["My favourite café is in ______.","There are ______.","It is ______er than ______.","Next week, I'm going to ______."],
+      need:[["\\bthan\\b","Có so sánh hơn"],["\\b(there is|there are|there's)\\b","Có There is hoặc There are"]],
+      checklist:["Có 4 câu","Có There is, There are","Có so sánh hơn","Có going to"],
+      model:"My favourite café is in District 3. There are many plants and old records. It is quieter than the cafés near my office. Next week, I'm going to take my team there."},
+    {type:"speak", name:"Nói", intro:"Trả lời mỗi câu 2 đến 3 câu, ghi âm và nghe lại.", items:[
+      {q:"What do you do and where do you work?", model:"I'm a manager at a marketing company. I work in District 1 in Ho Chi Minh City."},
+      {q:"What did you do last weekend?", model:"Last weekend I visited my parents. We cooked dinner together and watched a film."},
+      {q:"What are you going to do next month?", model:"Next month I'm going to open a new bar with my team. I'm very excited."}
+    ]}
+  ]
+},
+{
+  id:"zh-base-1", lang:"zh", title:"Đề HSK1 nền tảng số 1 (tuần 1, 2)", minutes:15, need:14,
+  desc:"Nghe · Đọc · Viết chữ · Nói",
+  steps:[
+    {type:"drill", name:"Nghe", intro:"Nghe và chọn đúng.", items:[
+      {type:"mcq", q:"Nghe và chọn nghĩa đúng", say:"你叫什么名字？", o:["Bạn tên gì?","Bạn bao nhiêu tuổi?","Bạn khỏe không?","Bạn là người nước nào?"], a:0, why:"你叫什么名字？"},
+      {type:"mcq", q:"Nghe và chọn số đúng", say:"三十五", o:["35","53","15","305"], a:0, why:"三十五."},
+      {type:"mcq", q:"Nghe: nhà người nói có mấy người?", say:"我家有四口人。", o:["4","3","5","10"], a:0, why:"四口人."},
+      {type:"mcq", q:"Nghe và chọn câu đúng", say:"她是我朋友。", o:["<span class='zh'>她是我朋友。</span>","<span class='zh'>他是我朋友。</span>","<span class='zh'>她不是我朋友。</span>","<span class='zh'>我是她朋友。</span>"], a:0, why:"她是我朋友。"},
+      {type:"mcq", q:"Nghe và chọn pinyin đúng", say:"中国", o:["Zhōngguó","Zhòngguó","Zhōngguǒ","Zōngguó"], a:0, why:"Zhōngguó."}
+    ]},
+    {type:"drill", name:"Đọc", intro:"Đọc và chọn đúng.", items:[
+      {type:"mcq", q:"<span class='zh'>我不是中国人。</span> nghĩa là:", o:["Tôi không phải người Trung Quốc.","Tôi là người Trung Quốc.","Bạn là người Trung Quốc phải không?","Anh ấy không phải người Trung Quốc."], a:0, why:"不是: không phải."},
+      {type:"mcq", q:"Chọn từ đúng: 我___中文名字。(Tôi không có tên tiếng Trung)", o:["<span class='zh'>没有</span>","<span class='zh'>不有</span>","<span class='zh'>不是</span>","<span class='zh'>很</span>"], a:0, why:"没有."},
+      {type:"mcq", q:"Chọn câu hỏi tuổi người lớn:", o:["<span class='zh'>你多大？</span>","<span class='zh'>你几岁？</span>","<span class='zh'>你是多大？</span>","<span class='zh'>你大吗？</span>"], a:0, why:"你多大？"},
+      {type:"order", q:"Sắp xếp: Chúng tôi cũng rất khỏe.", words:["我","们","也","很","好"], ans:["我们也很好"], zh:true, why:"我们也很好。"},
+      {type:"pinyin", q:"Viết pinyin của: <span class='zh big'>朋友</span>", ans:["peng2you5","peng2you"], show:"péngyou"}
+    ]},
+    {type:"drill", name:"Viết chữ", intro:"Viết không có chữ mờ.", items:[
+      {type:"hanzi", q:"Viết: <b>tôi</b>", chars:"我", outline:false},
+      {type:"hanzi", q:"Viết: <b>nhà</b>", chars:"家", outline:false},
+      {type:"hanzi", q:"Viết: <b>tên</b>", chars:"名字", outline:false}
+    ]},
+    {type:"speak", name:"Nói", lang:"zh", intro:"Tự giới thiệu 30 giây, ghi âm và nghe lại.", items:[
+      {q:"Tự giới thiệu: tên, quốc tịch, tuổi, gia đình", model:"你好！我叫金文。我是越南人。我三十岁。我家有四口人。"}
+    ]}
+  ]
+},
+{
+  id:"ko-base-1", lang:"ko", title:"Đề tiếng Hàn nền tảng số 1 (tuần 1, 2)", minutes:15, need:14,
+  desc:"Chữ Hangul · Nghe · Đọc · Viết chữ · Nói",
+  steps:[
+    {type:"drill", name:"Chữ Hangul", intro:"Chọn cách đọc đúng.", items:[
+      {type:"mcq", q:"<span class='ko big'>밥</span> đọc là:", o:["bap","bam","pab","bak"], a:0, why:"ㅂ cuối đọc p."},
+      {type:"mcq", q:"<span class='ko big'>ㄱ + ㅗ + ㅇ</span> = ?", o:["<span class='ko'>공</span>","<span class='ko'>강</span>","<span class='ko'>곰</span>","<span class='ko'>곡</span>"], a:0, why:"공."},
+      {type:"mcq", q:"Nghe và chọn âm đúng", say:"카", o:["<span class='ko'>카</span>","<span class='ko'>가</span>","<span class='ko'>까</span>"], a:0, why:"카: bật hơi."},
+      {type:"mcq", q:"<span class='ko big'>입니다</span> đọc gần như:", o:["im-ni-đa","ip-ni-đa","in-ni-đa","i-ni-đa"], a:0, why:"ㅂ trước ㄴ đọc ㅁ."}
+    ]},
+    {type:"drill", name:"Nghe", intro:"Nghe và chọn đúng.", items:[
+      {type:"mcq", q:"Nghe: người này làm nghề gì?", say:"저는 회사원입니다.", o:["Nhân viên công ty","Học sinh","Giáo viên","Bác sĩ"], a:0, why:"회사원."},
+      {type:"mcq", q:"Nghe và chọn nghĩa đúng", say:"처음 뵙겠습니다.", o:["Lần đầu được gặp.","Tạm biệt.","Cảm ơn.","Xin lỗi."], a:0, why:"처음 뵙겠습니다."},
+      {type:"mcq", q:"Nghe: cái này là gì?", say:"이것은 사전이 아닙니다. 책입니다.", o:["Quyển sách","Từ điển","Quyển vở","Cái cặp"], a:0, why:"책입니다."}
+    ]},
+    {type:"drill", name:"Đọc", intro:"Chọn đáp án đúng.", items:[
+      {type:"mcq", q:"<span class='ko'>저___ 베트남 사람입니다.</span>", o:["<span class='ko'>는</span>","<span class='ko'>은</span>","<span class='ko'>이</span>","<span class='ko'>가</span>"], a:0, why:"저는."},
+      {type:"mcq", q:"<span class='ko'>사전___ 아닙니다.</span>", o:["<span class='ko'>이</span>","<span class='ko'>가</span>","<span class='ko'>는</span>","<span class='ko'>을</span>"], a:0, why:"사전 có patchim: 이."},
+      {type:"mcq", q:"Khách ra về, nhân viên nói:", o:["<span class='ko'>안녕히 가세요.</span>","<span class='ko'>안녕히 계세요.</span>","<span class='ko'>처음 뵙겠습니다.</span>","<span class='ko'>반갑습니다.</span>"], a:0, why:"Người ở lại nói 가세요."},
+      {type:"order", q:"Sắp xếp: Đây là sách của ai?", words:["이것은","누구의","책입니까?"], ans:["이것은 누구의 책입니까?"], why:"이것은 누구의 책입니까?"}
+    ]},
+    {type:"drill", name:"Viết chữ", intro:"Viết không có chữ mờ.", items:[
+      {type:"kowrite", q:"Viết chữ <b class='ko'>한</b>", chars:"한", outline:false},
+      {type:"kowrite", q:"Viết chữ <b class='ko'>국</b>", chars:"국", outline:false},
+      {type:"kowrite", q:"Viết chữ <b class='ko'>책</b>", chars:"책", outline:false}
+    ]},
+    {type:"speak", name:"Nói", lang:"ko", intro:"Tự giới thiệu, ghi âm và nghe lại.", items:[
+      {q:"Tự giới thiệu: chào, tên, quốc tịch, nghề nghiệp", model:"안녕하세요? 처음 뵙겠습니다. 저는 화입니다. 베트남 사람입니다. 회사원입니다. 반갑습니다."}
+    ]}
+  ]
+},
+{
+  id:"ielts-1", lang:"en", title:"Đề IELTS rút gọn số 1 (trung cấp)", minutes:30, need:60,
   desc:"Nghe 6 câu · Đọc 6 câu · Viết 120 từ · Nói Part 1, 2, 3",
   steps:[
     {type:"drill", name:"Listening", intro:"Section 1: điền thông tin. Nghe tối đa 2 lần như bài thi thật được nghe 1 lần, nên cố gắng ngay từ lượt đầu.", head:{audio:[
@@ -47,7 +158,7 @@ window.MOCKS = [
   ]
 },
 {
-  id:"hsk-1", lang:"zh", title:"Đề HSK rút gọn số 1", minutes:15, need:14,
+  id:"hsk-1", lang:"zh", title:"Đề HSK rút gọn số 1 (trung cấp)", minutes:15, need:60,
   desc:"Nghe · Đọc · Viết chữ · Nói 1 phút",
   steps:[
     {type:"drill", name:"Nghe", intro:"Mỗi câu nghe tối đa 2 lần.", items:[

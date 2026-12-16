@@ -311,5 +311,309 @@ window.ZH_LESSONS = [
     {type:"callig",name:"Thư pháp",char:"大",py:"dà",vi:"to, lớn",note:"Ôn lại nét phẩy và mác của chữ 人, thêm nét ngang ở trên. Nét ngang <b>dài vừa phải</b>, phẩy và mác <b>mở rộng</b> như người dang chân vững chãi.",paper:"Cuối tuần: viết lại 人, 大, 中, 好 mỗi chữ 5 lần, so với ảnh tuần trước."},
     ZGAME([["很","rất"],["吗","(câu hỏi)"],["也","cũng"],["中国人","người Trung Quốc"],["名字","tên"],["你好","xin chào"]])
   ]
+},
+{
+  day:8, title:"她 · 朋 · 友 · Bạn bè", book:"HSK1 · Tuần 2",
+  vocab:[
+    ZW("ta-nu","她","tā","ta1","cô ấy","Bộ 女 (phụ nữ) bên trái cộng 也: chỉ người phụ nữ, tức là cô ấy. Đọc giống hệt 他 (anh ấy), chỉ khác mặt chữ.","她是我朋友。","Tā shì wǒ péngyou.","Cô ấy là bạn tôi."),
+    ZW("peng","朋","péng","peng2","bạn (trong 朋友)","Mẹo nhớ: hai chữ 月 đứng sát nhau, như hai người bạn sánh vai bên nhau.","朋友","péngyou","bạn bè"),
+    ZW("you-ban","友","yǒu","you3","bạn, hữu","Hai bàn tay (𠂇 và 又) nắm lấy nhau: tình bạn. Đọc giống âm “hữu” trong bạn hữu.","好朋友","hǎo péngyou","bạn thân")
+  ],
+  steps:[
+    {type:"explain",name:"Mẫu câu",title:"Giới thiệu bạn bè",blocks:[
+      {h:"1. Mẫu câu",p:[`${zs("她是我朋友。")} Tā shì wǒ péngyou: Cô ấy là bạn tôi.`,`${zs("他们是我朋友。")} Tāmen shì wǒ péngyou: Họ là bạn tôi.`,`${zs("她叫什么名字？")} Tā jiào shénme míngzi: Cô ấy tên gì?`]},
+      {h:"2. 他 và 她",p:[`${zs("他")} (anh ấy) và ${zs("她")} (cô ấy) đều đọc <b>tā</b>, nghe không phân biệt được, chỉ khác khi viết: bộ 亻 là nam, bộ 女 là nữ.`,`Số nhiều thêm ${zs("们")}: ${zs("他们")} tāmen (họ), ${zs("她们")} tāmen (các cô ấy).`]},
+      {h:"3. Thanh nhẹ trong 朋友",p:[`${zs("朋友")} đọc <b>péngyou</b>: chữ sau đọc nhẹ, ngắn, không dấu. Khi đứng một mình 友 đọc yǒu.`]},
+      {ex:[{t:"她是我朋友。",py:"Tā shì wǒ péngyou.",vi:"Cô ấy là bạn tôi."},{t:"他是我好朋友。",py:"Tā shì wǒ hǎo péngyou.",vi:"Anh ấy là bạn thân của tôi."},{t:"你朋友叫什么名字？",py:"Nǐ péngyou jiào shénme míngzi?",vi:"Bạn của bạn tên gì?"}]},
+      {trap:[["他是我朋友。 (khi nói về một bạn nữ)","她是我朋友。","Nói về nữ thì viết 她 có bộ 女. Đọc giống nhau nhưng viết khác."]]}
+    ]},
+    {type:"drill",name:"Nghe thanh điệu",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn pinyin đúng",say:"朋友",o:["péngyou","pēngyǒu","péngyǒu","pěngyou"],a:0,why:"朋友 péngyou: chữ sau thanh nhẹ."},
+      {type:"mcq",q:"Nghe và chọn chữ đúng",say:"她",o:[zs("她"),zs("好"),zs("也"),zs("你")],a:0,why:"她 tā: cô ấy."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"好朋友",o:["Bạn thân","Bạn mới","Người lớn","Cô ấy"],a:0,why:"好朋友 hǎo péngyou: bạn thân."},
+      {type:"mcq",q:"他 và 她 khác nhau ở điểm nào?",o:["Chỉ khác mặt chữ, đọc giống nhau","Khác thanh điệu","Khác cả âm lẫn chữ","Giống hệt nhau"],a:0,why:"Đều đọc tā."}
+    ]},
+    HZ_STEP,
+    traceStep([["她","cô ấy","tā"],["朋","bạn","péng"],["友","bạn, hữu","yǒu"]]),
+    {type:"drill",name:"Pinyin và mặt chữ",intro:"Gõ pinyin kèm số thanh. Thanh nhẹ gõ số 5 hoặc bỏ trống.",items:[
+      {type:"pinyin",q:`Viết pinyin của: ${zg("她")}`,ans:["ta1"],show:"tā"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("朋友")}`,ans:["peng2you5","peng2you"],show:"péngyou"},
+      {type:"mcq",q:"Chữ nào nghĩa là “cô ấy”?",o:[zs("她"),zs("他"),zs("也"),zs("好")],a:0,why:"她 có bộ 女."},
+      {type:"order",q:"Sắp xếp: Cô ấy là bạn tôi.",words:["她","是","我","朋","友"],ans:["她是我朋友"],zh:true,why:"她是我朋友。"},
+      {type:"order",q:"Sắp xếp: Bạn của bạn tên gì?",words:["你","朋","友","叫","什","么","名","字"],ans:["你朋友叫什么名字"],zh:true,why:"你朋友叫什么名字？"},
+      {type:"mcq",q:`${zg("他们是我好朋友。")} nghĩa là gì?`,o:["Họ là bạn thân của tôi.","Anh ấy là bạn tôi.","Chúng tôi là bạn.","Họ không phải bạn tôi."],a:0,why:"他们 họ, 好朋友 bạn thân."}
+    ]},
+    {type:"drill",name:"Nghe",intro:"Nghe câu và chọn nghĩa đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"她是我朋友。",o:["Cô ấy là bạn tôi.","Anh ấy là bạn tôi.","Tôi là bạn cô ấy.","Cô ấy tên gì?"],a:0,why:"她是我朋友。"},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"你朋友叫什么名字？",o:["Bạn của bạn tên gì?","Bạn tên gì?","Bạn có khỏe không?","Bạn là người nước nào?"],a:0,why:"你朋友叫什么名字？"},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"他们也是我朋友。",o:[zs("他们也是我朋友。"),zs("他们是我朋友。"),zs("她也是我朋友。"),zs("我们也是朋友。")],a:0,why:"他们也是我朋友: Họ cũng là bạn tôi."}
+    ]},
+    {type:"speak",name:"Nói",lang:"zh",intro:"Nghe mẫu, đọc đuổi theo, rồi ghi âm.",items:[
+      {q:"Giới thiệu một người bạn",model:"她是我朋友。她叫小文。"},
+      {q:"Đọc to",model:"他们也是我好朋友。"}
+    ]},
+    {type:"callig",name:"Thư pháp",char:"友",py:"yǒu",vi:"bạn",note:"4 nét: <b>ngang</b>, <b>phẩy</b> dài kéo xuống trái, rồi <b>又</b> gồm ngang phẩy và mác. Nét phẩy thứ hai bắt đầu từ giữa, nét mác cuối cùng kéo dài để chữ vững.",paper:"Cuối tuần: viết 朋 và 友 trên giấy ô mễ, mỗi chữ 5 lần."},
+    ZGAME([["她","cô ấy"],["朋友","bạn bè"],["好朋友","bạn thân"],["他们","họ"],["友","bạn, hữu"]])
+  ]
+},
+{
+  day:9, title:"一 · 二 · 三 · Số đếm 1 đến 3", book:"HSK1 · Tuần 2",
+  vocab:[
+    ZW("yi","一","yī","yi1","một","1 nét ngang: một. Chữ dễ nhất nhưng đổi thanh nhiều nhất, xem phần biến điệu.","一","yī","số một"),
+    ZW("er","二","èr","er4","hai","2 nét ngang, nét trên ngắn, nét dưới dài.","二十","èrshí","hai mươi"),
+    ZW("san","三","sān","san1","ba","3 nét ngang, nét giữa ngắn nhất, nét dưới dài nhất.","三口","sān kǒu","ba người (trong gia đình)")
+  ],
+  steps:[
+    {type:"explain",name:"Phát âm",title:"Số đếm và biến điệu của 一",blocks:[
+      {h:"1. Ba số đầu tiên",p:[`${zs("一")} yī: một · ${zs("二")} èr: hai · ${zs("三")} sān: ba.`,"Âm <b>èr</b> uốn lưỡi: miệng phát âm ơ, đầu lưỡi cong lên phía sau."]},
+      {h:"2. Biến điệu của 一",p:["Đứng một mình, đếm số, đọc số thứ tự: <b>yī</b>. Ví dụ: 一, 二, 三.","Đứng trước chữ <b>thanh 4</b>: đọc <b>yí</b> (thanh 2). Ví dụ 一个 yí ge.","Đứng trước <b>thanh 1, 2, 3</b>: đọc <b>yì</b> (thanh 4). Ví dụ 一天 yì tiān, 一口 yì kǒu."]},
+      {table:{head:["Trường hợp","Đọc","Ví dụ"],rows:[["Một mình, đếm, số thứ tự","yī","一, 二, 三"],["Trước thanh 4","yí","一个 yí ge"],["Trước thanh 1, 2, 3","yì","一口 yì kǒu"]]}},
+      {ex:[{t:"一，二，三",py:"yī, èr, sān",vi:"một, hai, ba"},{t:"一口",py:"yì kǒu",vi:"một miếng; một người (trong gia đình)"},{t:"三口人",py:"sān kǒu rén",vi:"ba người (gia đình)"}]},
+      {tip:"<b>Mẹo nhớ:</b> một, hai, ba nét ngang là số một, hai, ba. Mặt chữ dễ, nên tập trung vào cách đọc."}
+    ]},
+    {type:"drill",name:"Nghe số và thanh",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"二",o:["2","1","3","10"],a:0,why:"二 èr: hai."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"三",o:["3","2","1","4"],a:0,why:"三 sān: ba."},
+      {type:"mcq",q:"一 trong 一口 đọc là:",o:["yì","yī","yí","yǐ"],a:0,why:"口 thanh 3, nên 一 đọc yì."},
+      {type:"mcq",q:"Khi đếm “một, hai, ba”, 一 đọc là:",o:["yī","yí","yì","yǐ"],a:0,why:"Đếm số đọc yī."},
+      {type:"mcq",q:"Trước chữ thanh 4, 一 đọc là:",o:["yí","yì","yī","yǐ"],a:0,why:"Trước thanh 4: yí."}
+    ]},
+    HZ_STEP,
+    traceStep([["一","một","yī"],["二","hai","èr"],["三","ba","sān"]]),
+    {type:"drill",name:"Pinyin và mặt chữ",intro:"Gõ pinyin kèm số thanh.",items:[
+      {type:"pinyin",q:`Viết pinyin của: ${zg("二")}`,ans:["er4"],show:"èr"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("三")}`,ans:["san1"],show:"sān"},
+      {type:"mcq",q:"Chữ nào là số 2?",o:[zs("二"),zs("三"),zs("一"),zs("十")],a:0,why:"二: hai nét ngang."},
+      {type:"mcq",q:"Trong chữ 三, nét nào ngắn nhất?",o:["Nét giữa","Nét trên","Nét dưới","Ba nét bằng nhau"],a:0,why:"Nét giữa ngắn nhất, nét dưới dài nhất."},
+      {type:"order",q:"Sắp xếp: Chúng tôi cũng là người Trung Quốc.",words:["我","们","也","是","中","国","人"],ans:["我们也是中国人"],zh:true,why:"我们也是中国人。"},
+      {type:"mcq",q:`${zg("三口人")} nghĩa là gì?`,o:["Ba người (trong gia đình)","Ba cái miệng","Ba người lớn","Ba người bạn"],a:0,why:"口 dùng để đếm người trong gia đình."}
+    ]},
+    {type:"drill",name:"Nghe",intro:"Nghe dãy số và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn dãy số đúng",say:"一二三",o:["1 2 3","3 2 1","1 3 2","2 1 3"],a:0,why:"一二三."},
+      {type:"mcq",q:"Nghe và chọn dãy số đúng",say:"三二一",o:["3 2 1","1 2 3","3 1 2","2 3 1"],a:0,why:"三二一."},
+      {type:"mcq",q:"Nghe và chọn dãy số đúng",say:"二三二",o:["2 3 2","3 2 3","2 2 3","3 3 2"],a:0,why:"二三二."}
+    ]},
+    {type:"speak",name:"Nói",lang:"zh",intro:"Đọc đuổi theo, chú ý biến điệu của 一.",items:[
+      {q:"Đếm 1, 2, 3 rồi ngược lại",model:"一，二，三。三，二，一。"},
+      {q:"Đọc to",model:"一口，三口人。"}
+    ]},
+    {type:"callig",name:"Thư pháp",char:"三",py:"sān",vi:"ba",note:"3 nét ngang, viết từ trên xuống. Nét trên vừa, nét giữa <b>ngắn nhất</b>, nét dưới <b>dài nhất</b> làm đế. Khoảng cách giữa các nét đều nhau.",paper:"Cuối tuần: viết 一, 二, 三 mỗi chữ 5 lần, chú ý độ dài từng nét."},
+    ZGAME([["一","một"],["二","hai"],["三","ba"],["三口人","ba người (gia đình)"],["一口","một miếng"]])
+  ]
+},
+{
+  day:10, title:"四 · 五 · 六 · Số đếm 4 đến 6", book:"HSK1 · Tuần 2",
+  vocab:[
+    ZW("si","四","sì","si4","bốn","Mẹo nhớ: khung vuông 口 bên ngoài, bên trong có hai nét như cửa sổ chia ô. Viết khung trước, đóng đáy sau cùng.","四口人","sì kǒu rén","bốn người (gia đình)"),
+    ZW("wu","五","wǔ","wu3","năm","Mẹo nhớ: ngang trên, sổ, ngang gập, ngang đáy: giống số 5 viết vuông góc.","五口人","wǔ kǒu rén","năm người (gia đình)"),
+    ZW("liu","六","liù","liu4","sáu","Mẹo nhớ: chấm trên đầu và nét ngang như mái nhà, bên dưới hai chân dang ra.","六六大顺","liù liù dà shùn","thuận lợi mọi bề (câu chúc)")
+  ],
+  steps:[
+    {type:"explain",name:"Phát âm",title:"Số 4, 5, 6 và đọc số điện thoại",blocks:[
+      {h:"1. Ba số mới",p:[`${zs("四")} sì: bốn · ${zs("五")} wǔ: năm · ${zs("六")} liù: sáu.`,"Phân biệt <b>sì</b> (bốn) và <b>shí</b> (mười): sì không uốn lưỡi, đầu lưỡi đặt sau răng; shí uốn lưỡi."]},
+      {h:"2. Đọc số điện thoại",p:["Đọc từng chữ số một. Số 1 trong số điện thoại thường đọc <b>yāo</b> để khỏi nhầm với 七 qī.","Ví dụ 0965 đọc: líng jiǔ liù wǔ (零 líng là số 0)."]},
+      {ex:[{t:"四，五，六",py:"sì, wǔ, liù",vi:"bốn, năm, sáu"},{t:"五口人",py:"wǔ kǒu rén",vi:"năm người (gia đình)"},{t:"六六大顺",py:"liù liù dà shùn",vi:"thuận lợi mọi bề, người Trung Quốc thích số 6"}]},
+      {tip:"<b>Văn hóa:</b> người Trung Quốc thích số 6 (thuận lợi) và số 8 (phát tài), kiêng số 4 vì <b>sì</b> nghe gần giống <b>sǐ</b> (chết)."}
+    ]},
+    {type:"drill",name:"Nghe số",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"四",o:["4","10","6","5"],a:0,why:"四 sì: bốn."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"五",o:["5","4","6","3"],a:0,why:"五 wǔ: năm."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"六",o:["6","9","4","5"],a:0,why:"六 liù: sáu."},
+      {type:"mcq",q:"Người Trung Quốc thường kiêng số nào?",o:["4","6","8","5"],a:0,why:"四 sì gần âm 死 sǐ."}
+    ]},
+    HZ_STEP,
+    traceStep([["四","bốn","sì"],["五","năm","wǔ"],["六","sáu","liù"]]),
+    {type:"drill",name:"Pinyin và mặt chữ",intro:"Gõ pinyin kèm số thanh.",items:[
+      {type:"pinyin",q:`Viết pinyin của: ${zg("四")}`,ans:["si4"],show:"sì"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("五")}`,ans:["wu3"],show:"wǔ"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("六")}`,ans:["liu4"],show:"liù"},
+      {type:"mcq",q:"Chữ nào là số 5?",o:[zs("五"),zs("四"),zs("六"),zs("三")],a:0,why:"五 wǔ."},
+      {type:"order",q:"Sắp xếp: Anh ấy tên là gì?",words:["他","叫","什","么","名","字"],ans:["他叫什么名字"],zh:true,why:"他叫什么名字？"},
+      {type:"mcq",q:`${zg("四口人")} nghĩa là gì?`,o:["Bốn người (gia đình)","Bốn cái miệng","Mười người","Sáu người"],a:0,why:"四口人."}
+    ]},
+    {type:"drill",name:"Nghe",intro:"Nghe dãy số như số điện thoại.",items:[
+      {type:"mcq",q:"Nghe và chọn dãy số đúng",say:"四五六",o:["4 5 6","6 5 4","4 6 5","5 4 6"],a:0,why:"四五六."},
+      {type:"mcq",q:"Nghe và chọn dãy số đúng",say:"六三五二",o:["6 3 5 2","6 3 2 5","3 6 5 2","6 5 3 2"],a:0,why:"六三五二."},
+      {type:"mcq",q:"Nghe và chọn dãy số đúng",say:"五四一六",o:["5 4 1 6","5 1 4 6","4 5 1 6","5 4 6 1"],a:0,why:"五四一六."}
+    ]},
+    {type:"speak",name:"Nói",lang:"zh",intro:"Đọc đuổi theo mẫu.",items:[
+      {q:"Đếm từ 1 đến 6",model:"一，二，三，四，五，六。"},
+      {q:"Đọc dãy số",model:"六五四，三二一。"}
+    ]},
+    {type:"callig",name:"Thư pháp",char:"六",py:"liù",vi:"sáu",note:"4 nét: <b>chấm</b> trên đầu, <b>ngang</b> dài, rồi <b>phẩy</b> trái và <b>chấm</b> phải bên dưới. Hai nét dưới tách xa nhau như hai chân đứng vững.",paper:"Cuối tuần: viết 四, 五, 六 mỗi chữ 5 lần."},
+    ZGAME([["四","bốn"],["五","năm"],["六","sáu"],["五口人","năm người (gia đình)"],["四口人","bốn người (gia đình)"]])
+  ]
+},
+{
+  day:11, title:"七 · 八 · 九 · Số đếm 7 đến 9 và 十", book:"HSK1 · Tuần 2",
+  vocab:[
+    ZW("qi","七","qī","qi1","bảy","Mẹo nhớ: nét ngang bị nét móc cắt chéo, giống số 7 lộn ngược.","七口人","qī kǒu rén","bảy người (gia đình)"),
+    ZW("ba","八","bā","ba1","tám","Hai nét tách ra hai bên, như hai tay dang rộng. Chữ 人 thì hai nét chạm nhau, chữ 八 thì tách rời.","八十","bāshí","tám mươi"),
+    ZW("jiu","九","jiǔ","jiu3","chín","Mẹo nhớ: nét phẩy và nét ngang gập móc, giống chữ 力 nhưng móc cong ra ngoài.","九十九","jiǔshíjiǔ","chín mươi chín")
+  ],
+  steps:[
+    {type:"explain",name:"Phát âm",title:"7, 8, 9, 10 và số đến 99",blocks:[
+      {h:"1. Bốn số mới",p:[`${zs("七")} qī: bảy · ${zs("八")} bā: tám · ${zs("九")} jiǔ: chín · ${zs("十")} shí: mười.`,"Âm <b>q</b> đọc gần “ch” bật hơi, môi kéo ngang: qī nghe gần “chi”."]},
+      {h:"2. Ghép số đến 99",p:["Chục + đơn vị, giống tiếng Việt: 十一 shíyī (11), 十五 shíwǔ (15).","Số chục: 二十 èrshí (20), 三十 sānshí (30). 二十五 èrshíwǔ (25), 九十九 jiǔshíjiǔ (99).","Chữ 十 đứng giữa hai số thường đọc nhẹ: 二十五 nghe gần èrshiwǔ."]},
+      {table:{head:["Số","Chữ","Pinyin"],rows:[["11","十一","shíyī"],["20","二十","èrshí"],["36","三十六","sānshíliù"],["88","八十八","bāshíbā"],["99","九十九","jiǔshíjiǔ"]]}},
+      {ex:[{t:"七，八，九，十",py:"qī, bā, jiǔ, shí",vi:"bảy, tám, chín, mười"},{t:"二十五",py:"èrshíwǔ",vi:"hai mươi lăm"},{t:"八十八",py:"bāshíbā",vi:"tám mươi tám, số rất được ưa chuộng"}]},
+      {trap:[["十二 là 20","十二 là 12, còn 20 là 二十","Số đứng sau 十 là đơn vị, đứng trước 十 là hàng chục."]]}
+    ]},
+    {type:"drill",name:"Nghe số",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"七",o:["7","1","4","9"],a:0,why:"七 qī."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"十二",o:["12","20","2","21"],a:0,why:"十二 = 12."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"二十",o:["20","12","2","22"],a:0,why:"二十 = 20."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"九十九",o:["99","19","91","9"],a:0,why:"九十九 = 99."},
+      {type:"mcq",q:`Số 36 viết là:`,o:[zs("三十六"),zs("六十三"),zs("三六"),zs("十三六")],a:0,why:"三十六."}
+    ]},
+    HZ_STEP,
+    traceStep([["七","bảy","qī"],["八","tám","bā"],["九","chín","jiǔ"],["十","mười","shí"]]),
+    {type:"drill",name:"Pinyin và mặt chữ",intro:"Gõ pinyin kèm số thanh.",items:[
+      {type:"pinyin",q:`Viết pinyin của: ${zg("七")}`,ans:["qi1"],show:"qī"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("九")}`,ans:["jiu3"],show:"jiǔ"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("十八")}`,ans:["shi2ba1"],show:"shíbā"},
+      {type:"mcq",q:"Chữ nào là số 8?",o:[zs("八"),zs("人"),zs("入"),zs("九")],a:0,why:"八: hai nét tách rời. 人 hai nét chạm nhau."},
+      {type:"mcq",q:`${zg("八十八")} là số mấy?`,o:["88","18","81","808"],a:0,why:"八十八 = 88."},
+      {type:"mcq",q:"Số 15 viết là:",o:[zs("十五"),zs("五十"),zs("五十一"),zs("一五")],a:0,why:"十五 = 15."}
+    ]},
+    {type:"drill",name:"Nghe",intro:"Nghe số và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"四十七",o:["47","74","17","407"],a:0,why:"四十七."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"十八",o:["18","80","81","8"],a:0,why:"十八."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"六十九",o:["69","96","16","90"],a:0,why:"六十九."}
+    ]},
+    {type:"speak",name:"Nói",lang:"zh",intro:"Đọc đuổi theo mẫu.",items:[
+      {q:"Đếm từ 1 đến 10",model:"一，二，三，四，五，六，七，八，九，十。"},
+      {q:"Đọc các số",model:"十八，二十五，八十八，九十九。"}
+    ]},
+    {type:"callig",name:"Thư pháp",char:"十",py:"shí",vi:"mười",note:"2 nét: <b>ngang</b> trước, <b>sổ</b> sau. Nét sổ cắt đúng giữa nét ngang và dài hơn một chút, chữ cân đối như dấu cộng.",paper:"Cuối tuần: viết 七, 八, 九, 十 mỗi chữ 5 lần."},
+    ZGAME([["七","bảy"],["八","tám"],["九","chín"],["十","mười"],["二十","hai mươi"]])
+  ]
+},
+{
+  day:12, title:"几 · 岁 · 多 · Hỏi tuổi", book:"HSK1 · Tuần 2",
+  vocab:[
+    ZW("ji","几","jǐ","ji3","mấy (số nhỏ)","Hình một chiếc bàn nhỏ thấp có hai chân. Dùng hỏi số lượng nhỏ, thường dưới 10.","你几岁？","Nǐ jǐ suì?","Con mấy tuổi?"),
+    ZW("sui","岁","suì","sui4","tuổi","Mẹo nhớ: 山 (núi) trên, 夕 (buổi chiều) dưới: bao nhiêu lần ngắm hoàng hôn sau núi là bấy nhiêu tuổi.","三十岁","sānshí suì","ba mươi tuổi"),
+    ZW("duo","多","duō","duo1","nhiều; bao (nhiêu)","Hai chữ 夕 (buổi chiều) chồng lên nhau: nhiều buổi chiều, tức là nhiều.","你多大？","Nǐ duō dà?","Bạn bao nhiêu tuổi?")
+  ],
+  steps:[
+    {type:"explain",name:"Mẫu câu",title:"Hỏi tuổi",blocks:[
+      {h:"1. Hai cách hỏi tuổi",p:[`Hỏi trẻ em (dưới 10 tuổi): ${zs("你几岁？")} Nǐ jǐ suì: Con mấy tuổi?`,`Hỏi người lớn, bạn bè: ${zs("你多大？")} Nǐ duō dà: Bạn bao nhiêu tuổi?`,`Trả lời: ${zs("我三十岁。")} Wǒ sānshí suì: Tôi ba mươi tuổi.`]},
+      {h:"2. Không cần 是",p:[`Nói tuổi không dùng 是: ${zs("我三十岁。")} không nói 我是三十岁.`]},
+      {table:{head:["Hỏi ai","Câu hỏi","Trả lời"],rows:[["Trẻ em",`${zs("你几岁？")}`,`${zs("我五岁。")}`],["Người lớn",`${zs("你多大？")}`,`${zs("我三十岁。")}`],["Hỏi người khác",`${zs("她多大？")}`,`${zs("她二十八岁。")}`]]}},
+      {ex:[{t:"你多大？",py:"Nǐ duō dà?",vi:"Bạn bao nhiêu tuổi?"},{t:"我三十岁。",py:"Wǒ sānshí suì.",vi:"Tôi ba mươi tuổi."},{t:"你朋友多大？",py:"Nǐ péngyou duō dà?",vi:"Bạn của bạn bao nhiêu tuổi?"}]},
+      {trap:[["我是三十岁。","我三十岁。","Nói tuổi không cần 是."],["Hỏi sếp: 你几岁？","你多大？ hoặc lịch sự hơn 您多大年纪？","几岁 chỉ dùng hỏi trẻ em."]]}
+    ]},
+    {type:"drill",name:"Nghe và chọn",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"你多大？",o:["Bạn bao nhiêu tuổi?","Bạn tên gì?","Bạn có mấy người bạn?","Bạn khỏe không?"],a:0,why:"你多大？"},
+      {type:"mcq",q:"Nghe và chọn tuổi đúng",say:"我二十八岁。",o:["28","82","18","20"],a:0,why:"二十八岁."},
+      {type:"mcq",q:"Hỏi tuổi một em bé 5 tuổi, câu nào tự nhiên nhất?",o:[zs("你几岁？"),zs("你多大？"),zs("你是几岁？"),zs("你多岁？")],a:0,why:"Trẻ em dùng 几岁."},
+      {type:"mcq",q:"Nghe và chọn tuổi đúng",say:"她三十六岁。",o:["36","63","26","30"],a:0,why:"三十六岁."}
+    ]},
+    HZ_STEP,
+    traceStep([["几","mấy","jǐ"],["岁","tuổi","suì"],["多","nhiều","duō"]]),
+    {type:"drill",name:"Pinyin và mặt chữ",intro:"Gõ pinyin kèm số thanh.",items:[
+      {type:"pinyin",q:`Viết pinyin của: ${zg("岁")}`,ans:["sui4"],show:"suì"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("多大")}`,ans:["duo1da4"],show:"duō dà"},
+      {type:"order",q:"Sắp xếp: Bạn bao nhiêu tuổi?",words:["你","多","大"],ans:["你多大"],zh:true,why:"你多大？"},
+      {type:"order",q:"Sắp xếp: Tôi ba mươi tuổi.",words:["我","三","十","岁"],ans:["我三十岁"],zh:true,why:"我三十岁。"},
+      {type:"mcq",q:"Chữ nào gồm hai chữ 夕 chồng lên nhau?",o:[zs("多"),zs("岁"),zs("名"),zs("几")],a:0,why:"多: nhiều."},
+      {type:"correct",q:"Sửa câu sai: 我是三十岁。",ans:["我三十岁","我三十岁。"],zh:true,why:"Bỏ 是."}
+    ]},
+    {type:"drill",name:"Nghe",intro:"Nghe hội thoại ngắn.",items:[
+      {type:"mcq",q:"Nghe và trả lời: người được hỏi bao nhiêu tuổi?",say:"你多大？我二十五岁。",o:["25","52","15","20"],a:0,why:"二十五岁."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"你朋友多大？",o:["Bạn của bạn bao nhiêu tuổi?","Bạn có nhiều bạn không?","Bạn của bạn tên gì?","Bạn bao nhiêu tuổi?"],a:0,why:"你朋友多大？"},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"他几岁？",o:[zs("他几岁？"),zs("他多大？"),zs("她几岁？"),zs("你几岁？")],a:0,why:"他几岁？"}
+    ]},
+    {type:"speak",name:"Nói",lang:"zh",intro:"Hỏi và trả lời về tuổi.",items:[
+      {q:"Hỏi tuổi bạn bè và trả lời tuổi của mình",model:"你多大？我三十岁。"},
+      {q:"Nói tuổi của một người bạn",model:"我朋友二十八岁。"}
+    ]},
+    {type:"callig",name:"Thư pháp",char:"多",py:"duō",vi:"nhiều",note:"6 nét, hai chữ <b>夕</b> chồng lên nhau, chữ dưới hơi lệch sang phải và to hơn chữ trên. Mỗi 夕 gồm phẩy, ngang phẩy, chấm.",paper:"Cuối tuần: viết 几, 岁, 多 mỗi chữ 5 lần."},
+    ZGAME([["几","mấy"],["岁","tuổi"],["多","nhiều"],["多大","bao nhiêu tuổi"],["几岁","mấy tuổi (trẻ em)"]])
+  ]
+},
+{
+  day:13, title:"家 · 有 · 没 · Gia đình, có và không có", book:"HSK1 · Tuần 2",
+  vocab:[
+    ZW("jia","家","jiā","jia1","nhà, gia đình","Bộ 宀 (mái nhà) trên, 豕 (con lợn) dưới: ngày xưa nhà nào nuôi lợn dưới mái nhà là một gia đình.","我家","wǒ jiā","nhà tôi"),
+    ZW("you-co","有","yǒu","you3","có","Phía trên là bàn tay, phía dưới là 月 (miếng thịt): tay cầm miếng thịt, tức là có.","我有朋友。","Wǒ yǒu péngyou.","Tôi có bạn."),
+    ZW("mei","没","méi","mei2","không (có)","Bộ 氵 (nước) bên trái: chìm trong nước là mất, không còn. 没有: không có.","没有","méiyǒu","không có")
+  ],
+  steps:[
+    {type:"explain",name:"Mẫu câu",title:"Có và không có",blocks:[
+      {h:"1. 有: có",p:[`${zs("我有中文名字。")} Wǒ yǒu zhōngwén míngzi: Tôi có tên tiếng Trung.`,`Hỏi số người trong nhà: ${zs("你家有几口人？")} Nǐ jiā yǒu jǐ kǒu rén: Nhà bạn có mấy người?`,`${zs("我家有五口人。")} Wǒ jiā yǒu wǔ kǒu rén: Nhà tôi có năm người.`]},
+      {h:"2. 没有: không có",p:[`Phủ định của 有 là <b>没有</b>, không dùng 不有: ${zs("我没有中文名字。")}`,`Hỏi: ${zs("你有中文名字吗？")} Trả lời: ${zs("有。")} hoặc ${zs("没有。")}`]},
+      {table:{head:["","Mẫu câu","Ví dụ"],rows:[["Khẳng định","S + 有 + N",`${zs("我有朋友。")}`],["Phủ định","S + 没有 + N",`${zs("他没有中文名字。")}`],["Câu hỏi","S + 有 + N + 吗？",`${zs("你有中文名字吗？")}`]]}},
+      {ex:[{t:"你家有几口人？",py:"Nǐ jiā yǒu jǐ kǒu rén?",vi:"Nhà bạn có mấy người?"},{t:"我家有五口人。",py:"Wǒ jiā yǒu wǔ kǒu rén.",vi:"Nhà tôi có năm người."},{t:"他没有中文名字。",py:"Tā méiyǒu zhōngwén míngzi.",vi:"Anh ấy không có tên tiếng Trung."}]},
+      {trap:[["我不有中文名字。","我没有中文名字。","Phủ định của 有 luôn là 没有."]]},
+      {tip:"<b>Biến điệu:</b> 有 thanh 3. Trong 没有, 没 thanh 2 rồi 有 thanh 3, đọc rõ cả hai."}
+    ]},
+    {type:"drill",name:"Nghe và chọn",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"你家有几口人？",o:["Nhà bạn có mấy người?","Bạn bao nhiêu tuổi?","Nhà bạn ở đâu?","Bạn có bạn không?"],a:0,why:"你家有几口人？"},
+      {type:"mcq",q:"Nghe và chọn số người đúng",say:"我家有四口人。",o:["4","5","3","10"],a:0,why:"四口人."},
+      {type:"mcq",q:"Phủ định của 有 là:",o:[zs("没有"),zs("不有"),zs("不是"),zs("没是")],a:0,why:"没有."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"他没有中文名字。",o:["Anh ấy không có tên tiếng Trung.","Anh ấy có tên tiếng Trung.","Anh ấy tên gì?","Anh ấy không phải người Trung Quốc."],a:0,why:"没有 = không có."}
+    ]},
+    HZ_STEP,
+    traceStep([["家","nhà","jiā"],["有","có","yǒu"],["没","không","méi"]]),
+    {type:"drill",name:"Pinyin và mặt chữ",intro:"Gõ pinyin kèm số thanh.",items:[
+      {type:"pinyin",q:`Viết pinyin của: ${zg("家")}`,ans:["jia1"],show:"jiā"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("没有")}`,ans:["mei2you3"],show:"méiyǒu"},
+      {type:"order",q:"Sắp xếp: Nhà tôi có năm người.",words:["我","家","有","五","口","人"],ans:["我家有五口人"],zh:true,why:"我家有五口人。"},
+      {type:"order",q:"Sắp xếp: Bạn có tên tiếng Trung không?",words:["你","有","中","文","名","字","吗"],ans:["你有中文名字吗"],zh:true,why:"你有中文名字吗？"},
+      {type:"correct",q:"Sửa câu sai: 我不有朋友。",ans:["我没有朋友","我没有朋友。"],zh:true,why:"Dùng 没有."},
+      {type:"mcq",q:"Chữ nào có bộ mái nhà 宀?",o:[zs("家"),zs("有"),zs("没"),zs("好")],a:0,why:"家: mái nhà 宀 che phía trên."}
+    ]},
+    {type:"drill",name:"Nghe",intro:"Nghe hội thoại ngắn.",items:[
+      {type:"mcq",q:"Nghe và trả lời: nhà người nói có mấy người?",say:"你家有几口人？我家有三口人。",o:["3","4","5","6"],a:0,why:"三口人."},
+      {type:"mcq",q:"Nghe và trả lời: người nói có tên tiếng Trung không?",say:"你有中文名字吗？没有。",o:["Không có","Có","Không biết","Có hai tên"],a:0,why:"没有."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"她有很多朋友。",o:[zs("她有很多朋友。"),zs("她没有朋友。"),zs("他有朋友。"),zs("她有三个朋友。")],a:0,why:"她有很多朋友: Cô ấy có rất nhiều bạn."}
+    ]},
+    {type:"speak",name:"Nói",lang:"zh",intro:"Giới thiệu gia đình.",items:[
+      {q:"Nhà bạn có mấy người?",model:"我家有四口人。"},
+      {q:"Bạn có tên tiếng Trung không?",model:"我有中文名字，我叫金文。"}
+    ]},
+    {type:"callig",name:"Thư pháp",char:"家",py:"jiā",vi:"nhà",note:"10 nét. Viết bộ <b>宀</b> (chấm, chấm, ngang móc) che trên như mái nhà, rộng hơn phần dưới. Phần 豕 bên dưới có các nét phẩy xếp đều, nét mác cuối kéo dài sang phải.",paper:"Cuối tuần: viết 家 trên giấy ô mễ 10 lần, chụp ảnh so với tuần trước."},
+    ZGAME([["家","nhà"],["有","có"],["没有","không có"],["我家","nhà tôi"],["五口人","năm người"]])
+  ]
+},
+{
+  day:14, title:"Ôn tập tuần 2", book:"HSK1 · Tuần 2",
+  vocab:[
+    ZW("w-pengyou","朋友","péngyou","peng2you5","bạn bè","朋 + 友: hai chữ cùng nghĩa bạn.","她是我朋友。","Tā shì wǒ péngyou.","Cô ấy là bạn tôi."),
+    ZW("w-duoda","多大","duō dà","duo1da4","bao nhiêu tuổi","多 (bao nhiêu) + 大 (lớn): lớn bao nhiêu, tức là bao nhiêu tuổi.","你多大？","Nǐ duō dà?","Bạn bao nhiêu tuổi?"),
+    ZW("w-meiyou","没有","méiyǒu","mei2you3","không có","没 + 有.","我没有中文名字。","Wǒ méiyǒu zhōngwén míngzi.","Tôi không có tên tiếng Trung.")
+  ],
+  steps:[
+    {type:"explain",name:"Ôn tập",title:"Tóm tắt tuần 2",blocks:[
+      {table:{head:["Chủ điểm","Mẫu câu","Nghĩa"],rows:[["Bạn bè",`${zs("她是我朋友。")}`,"Cô ấy là bạn tôi."],["Số đếm",`${zs("一二三四五六七八九十")}`,"1 đến 10"],["Số đến 99",`${zs("二十五，九十九")}`,"25, 99"],["Hỏi tuổi",`${zs("你多大？我三十岁。")}`,"Bạn bao nhiêu tuổi? Tôi 30 tuổi."],["Có, không có",`${zs("我家有五口人。我没有中文名字。")}`,"Nhà tôi có 5 người. Tôi không có tên tiếng Trung."]]}},
+      {h:"Đọc hiểu",p:[`${zs("我叫金文。我三十岁。我家有四口人。我有很多朋友。小文是我好朋友，她二十八岁。她没有中文名字。")}`,"Jīn Wén tự giới thiệu: 30 tuổi, nhà có 4 người, có nhiều bạn. Bạn thân Tiểu Văn 28 tuổi, chưa có tên tiếng Trung."]},
+      {tip:"<b>Cách ôn:</b> đọc to đoạn văn 3 lần, sau đó thử tự giới thiệu theo mẫu với thông tin của KC."}
+    ]},
+    {type:"drill",name:"Ôn tập tuần 2",intro:"10 câu tổng hợp. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"mcq",q:`${zg("她")} đọc là:`,o:["tā","tà","hǎo","yě"],a:0,why:"她 tā."},
+      {type:"mcq",q:"Số 47 viết là:",o:[zs("四十七"),zs("七十四"),zs("四七"),zs("十四七")],a:0,why:"四十七."},
+      {type:"mcq",q:"Nghe và chọn số đúng",say:"八十八",o:["88","18","80","8"],a:0,why:"八十八."},
+      {type:"mcq",q:"Hỏi tuổi đồng nghiệp:",o:[zs("你多大？"),zs("你几岁？"),zs("你是多大？"),zs("你多岁？")],a:0,why:"Người lớn: 你多大？"},
+      {type:"mcq",q:"Phủ định đúng của 我有中文名字:",o:[zs("我没有中文名字。"),zs("我不有中文名字。"),zs("我不是中文名字。"),zs("我没是中文名字。")],a:0,why:"没有."},
+      {type:"order",q:"Sắp xếp: Nhà bạn có mấy người?",words:["你","家","有","几","口","人"],ans:["你家有几口人"],zh:true,why:"你家有几口人？"},
+      {type:"order",q:"Sắp xếp: Cô ấy là bạn thân của tôi.",words:["她","是","我","好","朋","友"],ans:["她是我好朋友"],zh:true,why:"她是我好朋友。"},
+      {type:"pinyin",q:`Viết pinyin của: ${zg("三十岁")}`,ans:["san1shi2sui4"],show:"sānshí suì"},
+      {type:"mcq",q:"Theo đoạn đọc, Tiểu Văn bao nhiêu tuổi?",o:["28","30","4","38"],a:0,why:"她二十八岁."},
+      {type:"mcq",q:"Theo đoạn đọc, nhà Kim Văn có mấy người?",o:["4","3","5","28"],a:0,why:"我家有四口人."}
+    ]},
+    traceStep([["朋","bạn","péng"],["岁","tuổi","suì"],["家","nhà","jiā"]]),
+    {type:"drill",name:"Nghe",intro:"Nghe đoạn tự giới thiệu.",items:[
+      {type:"mcq",q:"Nghe và trả lời: người nói bao nhiêu tuổi?",say:"我叫小文，我二十八岁，我家有五口人。",o:["28","25","5","82"],a:0,why:"二十八岁."},
+      {type:"mcq",q:"Nghe lại: nhà người nói có mấy người?",say:"我叫小文，我二十八岁，我家有五口人。",o:["5","4","8","2"],a:0,why:"五口人."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"他们也是我朋友。",o:[zs("他们也是我朋友。"),zs("他们不是我朋友。"),zs("她也是我朋友。"),zs("我们也是朋友。")],a:0,why:"他们也是我朋友。"}
+    ]},
+    {type:"speak",name:"Nói",lang:"zh",intro:"Tự giới thiệu bằng mọi thứ đã học.",items:[
+      {q:"Tự giới thiệu: tên, tuổi, gia đình",model:"你好！我叫金文。我三十岁。我家有四口人。"},
+      {q:"Giới thiệu một người bạn",model:"小文是我好朋友。她二十八岁。"}
+    ]},
+    ZGAME([["朋友","bạn bè"],["多大","bao nhiêu tuổi"],["没有","không có"],["十","mười"],["家","nhà"]])
+  ]
 }
 ];

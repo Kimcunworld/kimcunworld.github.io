@@ -7,12 +7,12 @@ window.KO_PLAN = [
   {day:5, book:"Sơ cấp 1 · Hangul", title:"ㅋ ㅌ ㅍ ㅊ · ㄲ ㄸ ㅃ ㅆ ㅉ", vi:"Phụ âm bật hơi và phụ âm căng"},
   {day:6, book:"Sơ cấp 1 · Hangul", title:"ㅐ ㅔ ㅘ ㅝ ㅢ …", vi:"11 nguyên âm ghép"},
   {day:7, book:"Sơ cấp 1 · Hangul", title:"Patchim", vi:"Phụ âm cuối và ôn tập tuần 1"},
-  {day:8, book:"Sơ cấp 1 · Bài 1", title:"소개", vi:"Giới thiệu: 안녕하세요, 저는 … 입니다"},
-  {day:9, book:"Sơ cấp 1 · Bài 1", title:"소개", vi:"Quốc gia, nghề nghiệp · 은/는"},
-  {day:10, book:"Sơ cấp 1 · Bài 1", title:"소개", vi:"입니까? · luyện tự giới thiệu"},
+  {day:8, book:"Sơ cấp 1 · Bài 1", title:"소개", vi:"Lời chào · N입니다"},
+  {day:9, book:"Sơ cấp 1 · Bài 1", title:"소개", vi:"Quốc gia · 은/는"},
+  {day:10, book:"Sơ cấp 1 · Bài 1", title:"소개", vi:"Nghề nghiệp · 입니까?"},
   {day:11, book:"Sơ cấp 1 · Bài 2", title:"학교", vi:"Trường học: 이것, 그것, 저것"},
-  {day:12, book:"Sơ cấp 1 · Bài 2", title:"학교", vi:"Đồ vật trong lớp · 이/가 아닙니다"},
-  {day:13, book:"Sơ cấp 1 · Bài 2", title:"학교", vi:"Hỏi đây là gì · luyện nói"},
+  {day:12, book:"Sơ cấp 1 · Bài 2", title:"학교", vi:"Đồ vật · 이/가 아닙니다"},
+  {day:13, book:"Sơ cấp 1 · Bài 2", title:"학교", vi:"Của ai: 누구의 · 제"},
   {day:14, book:"Ôn tập", title:"Ôn tập", vi:"Ôn tập tuần 2"},
   {day:15, book:"Sơ cấp 1 · Bài 3", title:"일상생활", vi:"Sinh hoạt hằng ngày: -ㅂ/습니다"},
   {day:16, book:"Sơ cấp 1 · Bài 3", title:"일상생활", vi:"Tân ngữ 을/를 · địa điểm 에서"},
@@ -74,7 +74,7 @@ window.KO_LESSONS = [
       {ex:[{t:"아",py:"a",vi:"a"},{t:"어",py:"eo",vi:"ơ, miệng mở rộng hơn chữ ơ một chút"},{t:"오",py:"o",vi:"ô, tròn môi"},{t:"우",py:"u",vi:"u, tròn môi và chu ra"},{t:"으",py:"eu",vi:"ư, môi kéo ngang"},{t:"이",py:"i",vi:"i"}]},
       {tip:`<b>Mẹo nhớ:</b> nét ngắn chỉ ra ngoài hoặc lên trên là âm “mở” (${ks("ㅏ ㅗ")}: a, ô); chỉ vào trong hoặc xuống dưới là âm “tối” (${ks("ㅓ ㅜ")}: ơ, u).`}
     ]},
-    HG("Viết chữ","Đọc thứ tự nét, nghe âm, rồi tô theo chữ mờ bằng bút hoặc ngón tay 2 đến 3 lần. Bấm Ẩn chữ mờ để tự viết.",[
+    HG("Viết chữ","Đọc thứ tự nét, nghe âm, tô theo chữ mờ bằng bút hoặc ngón tay, rồi bấm Kiểm tra để tự viết.",[
       L_("ㅏ","아","a","아","① Sổ dọc từ trên xuống. ② Gạch ngang ngắn sang phải, ở giữa nét sổ."),
       L_("ㅓ","어","ơ","어","① Gạch ngang ngắn từ trái vào nét sổ. ② Sổ dọc từ trên xuống."),
       L_("ㅗ","오","ô","오","① Sổ ngắn từ trên xuống. ② Gạch ngang dài từ trái sang phải."),
@@ -124,7 +124,7 @@ window.KO_LESSONS = [
       {trap:[["여 đọc là “yô”","여 đọc là “yơ”","ㅕ là ㅓ (ơ) thêm nét, nên đọc yơ. Âm yô là ㅛ."]]},
       {tip:"<b>Mẹo nhớ:</b> 2 nét ngắn = có y. Đếm nét ngắn là biết ngay."}
     ]},
-    HG("Viết chữ","Tô theo chữ mờ 2 lượt, rồi Ẩn chữ mờ và tự viết 1 lượt.",[
+    HG("Viết chữ","Tô theo chữ mờ 1 đến 2 lượt, rồi bấm Kiểm tra.",[
       L_("ㅑ","야","ya","야","① Sổ dọc từ trên xuống. ② và ③ Hai gạch ngang ngắn sang phải."),
       L_("ㅕ","여","yơ","여","① và ② Hai gạch ngang ngắn từ trái vào. ③ Sổ dọc từ trên xuống."),
       L_("ㅛ","요","yô","요","① và ② Hai sổ ngắn từ trên xuống. ③ Gạch ngang dài."),
@@ -170,7 +170,7 @@ window.KO_LESSONS = [
       {ex:[{t:"가",py:"ga",vi:"ga"},{t:"나",py:"na",vi:"na"},{t:"다",py:"da",vi:"đa"},{t:"라",py:"ra",vi:"ra"},{t:"마",py:"ma",vi:"ma"}]},
       {trap:[["ㄹ đọc rung như r tiếng Việt","ㄹ đọc nhẹ, chạm lưỡi một cái","ㄹ ở đầu và giữa từ là r rất nhẹ (gần như l), không rung lưỡi."]]}
     ]},
-    HG("Viết chữ","Phụ âm viết hơi nhỏ, chừa chỗ cho nguyên âm. Tô 2 lượt rồi tự viết.",[
+    HG("Viết chữ","Phụ âm viết hơi nhỏ, chừa chỗ cho nguyên âm. Tô theo rồi bấm Kiểm tra.",[
       L_("ㄱ","기역","c, g","가","① Một nét: gạch ngang rồi gập xuống, hơi cong về trái."),
       L_("ㄴ","니은","n","나","① Một nét: sổ xuống rồi gập ngang sang phải."),
       L_("ㄷ","디귿","t, đ","다","① Gạch ngang ở trên. ② Sổ xuống rồi gập ngang (giống ㄴ)."),
@@ -217,7 +217,7 @@ window.KO_LESSONS = [
       {ex:[{t:"바",py:"ba",vi:"ba, pa"},{t:"사",py:"sa",vi:"xa"},{t:"자",py:"ja",vi:"cha nhẹ"},{t:"하",py:"ha",vi:"ha"},{t:"시",py:"si",vi:"si"}]},
       {tip:`<b>Mẹo nhớ:</b> ${ks("ㅂ")} giống cái xô (bucket), ${ks("ㅅ")} giống chiếc răng, ${ks("ㅈ")} là ${ks("ㅅ")} đội thêm cái nón, ${ks("ㅎ")} là người đội mũ có chóp (hat).`}
     ]},
-    HG("Viết chữ","Tô 2 lượt theo thứ tự nét, rồi tự viết.",[
+    HG("Viết chữ","Tô theo thứ tự nét, rồi bấm Kiểm tra.",[
       L_("ㅂ","비읍","b, p","바","① Sổ trái. ② Sổ phải. ③ Gạch ngang giữa. ④ Gạch ngang đáy."),
       L_("ㅅ","시옷","s","사","① Nét phẩy chéo xuống trái. ② Từ giữa nét ①, nét chéo xuống phải."),
       L_("ㅈ","지읒","ch nhẹ","자","① Gạch ngang rồi kéo chéo xuống trái (một nét liền). ② Nét chéo xuống phải."),
@@ -385,6 +385,327 @@ window.KO_LESSONS = [
     {type:"speak",name:"Nói",lang:"ko",intro:"Đọc đuổi theo mẫu, rồi tự chào bằng tiếng Hàn.",items:[
       {q:"Đọc các từ có patchim",model:"빵, 옷, 꽃, 밥, 물."},
       {q:"Chào hỏi",model:"안녕하세요!"}
+    ]},
+    KGAME
+  ]
+},
+{
+  day:8, title:"Lời chào · N입니다", book:"Sơ cấp 1 · Bài 1 소개",
+  vocab:[
+    KV("annyeonghasimnikka","안녕하십니까?","annyeonghasimnikka","Xin chào (rất trang trọng)","안녕하십니까? 저는 남입니다.","annyeonghasimnikka? jeoneun namimnida.","Xin chào. Tôi là Nam."),
+    KV("annyeonghi-gaseyo","안녕히 가세요","annyeonghi gaseyo","Tạm biệt (nói với người ra về)","안녕히 가세요!","annyeonghi gaseyo!","Đi về bình an nhé!"),
+    KV("annyeonghi-gyeseyo","안녕히 계세요","annyeonghi gyeseyo","Tạm biệt (nói với người ở lại)","안녕히 계세요!","annyeonghi gyeseyo!","Ở lại bình an nhé!"),
+    KV("cheoeum","처음 뵙겠습니다","cheoeum boepgetseumnida","Lần đầu được gặp","처음 뵙겠습니다. 저는 화입니다.","cheoeum boepgetseumnida. jeoneun hwaimnida.","Lần đầu được gặp. Tôi là Hoa."),
+    KV("bangapseumnida","반갑습니다","bangapseumnida","Rất vui được gặp","만나서 반갑습니다.","mannaseo bangapseumnida.","Rất vui được gặp bạn.")
+  ],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Chào hỏi và nói “Tôi là …”",blocks:[
+      {h:"1. Lời chào trong sách Bài 1",p:[`${ks("안녕하세요?")} và ${ks("안녕하십니까?")}: xin chào. Dạng ${ks("십니까")} trang trọng hơn, dùng trong công việc, với khách.`,`Tạm biệt có hai câu: người <b>ở lại</b> nói ${ks("안녕히 가세요")} (đi bình an) với người ra về; người <b>ra về</b> nói ${ks("안녕히 계세요")} (ở lại bình an).`,`Gặp lần đầu: ${ks("처음 뵙겠습니다.")} rồi ${ks("반갑습니다.")}`]},
+      {h:"2. N + 입니다: là N",p:[`${ks("입니다")} gắn ngay sau danh từ, nghĩa là “là”, dạng trang trọng của ${ks("이다")}.`,`${ks("화입니다.")} Tôi là Hoa. ${ks("학생입니다.")} Tôi là học sinh.`,`Thêm ${ks("저는")} (tôi thì) ở đầu khi muốn nói rõ chủ ngữ: ${ks("저는 화입니다.")}`]},
+      {h:"3. Phát âm: 입니다 đọc là [임니다]",p:[`Patchim ${ks("ㅂ")} đứng trước ${ks("ㄴ")} thì đọc thành ${ks("ㅁ")}. Vì vậy ${ks("입니다")} đọc <b>im-ni-đa</b>, ${ks("반갑습니다")} đọc <b>ban-gap-sưm-ni-đa</b>.`]},
+      {ex:[{t:"안녕하십니까?",py:"annyeonghasimnikka",vi:"Xin chào (trang trọng)"},{t:"처음 뵙겠습니다.",py:"cheoeum boepgetseumnida",vi:"Lần đầu được gặp."},{t:"저는 화입니다.",py:"jeoneun hwaimnida",vi:"Tôi là Hoa."},{t:"반갑습니다.",py:"bangapseumnida",vi:"Rất vui được gặp."}]},
+      {trap:[["Khách ra về, nhân viên nói 안녕히 계세요","Nhân viên (ở lại) nói 안녕히 가세요","Người ở lại chúc người đi: 가세요. Người đi chào người ở lại: 계세요."]]},
+      {tip:`<b>Mẹo nhớ:</b> ${ks("가")} là đi, ${ks("계")} là ở. Ai đang đi thì được chúc “đi bình an”.`}
+    ]},
+    HG("Viết chữ","Viết các khối chữ trong lời chào. Sai không quá 1 nét là đạt.",[
+      L_("안","an","an","안","ㅇ trên trái, ㅏ bên phải, ㄴ cuối nằm dưới."),
+      L_("녕","nyeong","nyơng","녕","ㄴ trên trái, ㅕ bên phải, ㅇ cuối nằm dưới."),
+      L_("입","ip","ip (đọc im trước ㄴ)","입니다","ㅇ trên trái, ㅣ bên phải, ㅂ cuối nằm dưới."),
+      L_("다","da","đa","다","ㄷ bên trái, ㅏ bên phải.")
+    ]),
+    KO_VOCAB_STEP,
+    {type:"drill",name:"Ngữ pháp và lời chào",skill:"grammar",intro:"Chọn câu đúng tình huống.",items:[
+      {type:"mcq",q:"Gặp đối tác lần đầu, câu nào phù hợp nhất?",o:[ks("처음 뵙겠습니다."),ks("안녕히 가세요."),ks("안녕히 계세요."),ks("감사합니다.")],a:0,why:"처음 뵙겠습니다: lần đầu được gặp."},
+      {type:"mcq",q:"Khách rời quán, nhân viên nói:",o:[ks("안녕히 가세요."),ks("안녕히 계세요."),ks("처음 뵙겠습니다."),ks("반갑습니다.")],a:0,why:"Người ở lại nói 안녕히 가세요."},
+      {type:"mcq",q:"KC ra về, chào đồng nghiệp còn ở văn phòng:",o:[ks("안녕히 계세요."),ks("안녕히 가세요."),ks("안녕하십니까?"),ks("반갑습니다.")],a:0,why:"Người ra về nói 안녕히 계세요."},
+      {type:"mcq",q:"“Tôi là Hoa.” viết là:",o:[ks("저는 화입니다."),ks("저는 화입니까?"),ks("화는 저입니다."),ks("저 화.")],a:0,why:"N입니다: là N."},
+      {type:"mcq",q:`${kg("입니다")} đọc gần như:`,o:["im-ni-đa","ip-ni-đa","in-ni-đa","i-ni-đa"],a:0,why:"ㅂ trước ㄴ đọc thành ㅁ."},
+      {type:"order",q:"Sắp xếp: Xin chào, tôi là Nam.",words:["안녕하세요?","저는","남입니다."],ans:["안녕하세요? 저는 남입니다."],why:"안녕하세요? 저는 남입니다."}
+    ]},
+    {type:"drill",name:"Nghe",skill:"listening",intro:"Nghe và chọn nghĩa đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"처음 뵙겠습니다.",o:["Lần đầu được gặp.","Tạm biệt.","Rất vui được gặp.","Xin chào."],a:0,why:"처음 뵙겠습니다."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"안녕히 계세요.",o:["Tạm biệt (người ra về nói)","Tạm biệt (người ở lại nói)","Xin chào","Cảm ơn"],a:0,why:"계세요: ở lại bình an."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"반갑습니다.",o:[ks("반갑습니다."),ks("감사합니다."),ks("안녕하십니까?"),ks("처음 뵙겠습니다.")],a:0,why:"반갑습니다: rất vui được gặp."},
+      {type:"mcq",q:"Nghe và chọn tên người nói",say:"안녕하십니까? 저는 민수입니다.",o:["Min-su","Nam","Hoa","Min-ji"],a:0,why:"저는 민수입니다."}
+    ]},
+    {type:"speak",name:"Nói",lang:"ko",intro:"Nghe mẫu, đọc đuổi theo rồi ghi âm. Thay tên mẫu bằng tên của mình.",items:[
+      {q:"Chào hỏi lần đầu gặp",model:"안녕하세요? 처음 뵙겠습니다. 저는 화입니다. 반갑습니다."},
+      {q:"Chào tạm biệt",model:"안녕히 가세요. 안녕히 계세요."}
+    ]},
+    KGAME
+  ]
+},
+{
+  day:9, title:"Quốc gia · 은/는", book:"Sơ cấp 1 · Bài 1 소개",
+  vocab:[
+    KV("hanguk","한국","hanguk","Hàn Quốc","한국 사람입니다.","hanguk saramimnida.","Tôi là người Hàn Quốc."),
+    KV("beteunam","베트남","beteunam","Việt Nam","저는 베트남 사람입니다.","jeoneun beteunam saramimnida.","Tôi là người Việt Nam."),
+    KV("jungguk","중국","jungguk","Trung Quốc","왕 씨는 중국 사람입니다.","wang ssineun jungguk saramimnida.","Anh Vương là người Trung Quốc."),
+    KV("ilbon","일본","ilbon","Nhật Bản","일본 사람입니까?","ilbon saramimnikka?","Bạn là người Nhật phải không?"),
+    KV("saram","사람","saram","người","베트남 사람","beteunam saram","người Việt Nam")
+  ],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Quốc tịch và tiểu từ 은/는",blocks:[
+      {h:"1. Nói quốc tịch: Tên nước + 사람",p:[`${ks("베트남")} + ${ks("사람")} = ${ks("베트남 사람")}: người Việt Nam.`,`${ks("저는 베트남 사람입니다.")} Tôi là người Việt Nam.`]},
+      {h:"2. 은/는: tiểu từ chủ đề",p:[`Gắn sau danh từ để chỉ <b>chủ đề</b> của câu, giống “thì, là” trong “Tôi <b>thì</b> là người Việt”.`,`Danh từ <b>có patchim</b> + ${ks("은")}: ${ks("이름은")}, ${ks("민준은")}.`,`Danh từ <b>không có patchim</b> + ${ks("는")}: ${ks("저는")}, ${ks("화는")}.`]},
+      {table:{head:["Danh từ","Patchim?","Thêm","Ví dụ"],rows:[[ks("저"),"Không",ks("는"),ks("저는")],[ks("화"),"Không",ks("는"),ks("화는")],[ks("이름"),"Có (ㅁ)",ks("은"),ks("이름은")],[ks("민준"),"Có (ㄴ)",ks("은"),ks("민준은")]]}},
+      {h:"3. Từ vựng quốc gia trong sách",p:[`${ks("한국")} Hàn Quốc · ${ks("베트남")} Việt Nam · ${ks("중국")} Trung Quốc · ${ks("일본")} Nhật · ${ks("미국")} Mỹ · ${ks("태국")} Thái Lan · ${ks("호주")} Úc · ${ks("영국")} Anh · ${ks("프랑스")} Pháp`]},
+      {ex:[{t:"저는 베트남 사람입니다.",py:"jeoneun beteunam saramimnida",vi:"Tôi là người Việt Nam."},{t:"제 이름은 화입니다.",py:"je ireumeun hwaimnida",vi:"Tên tôi là Hoa."},{t:"민준은 한국 사람입니다.",py:"minjuneun hanguk saramimnida",vi:"Min-jun là người Hàn Quốc."}]},
+      {trap:[["저은 베트남 사람입니다.","저는 베트남 사람입니다.","저 không có patchim nên dùng 는."]]},
+      {tip:"<b>Mẹo:</b> nhìn chữ cuối của danh từ. Có chữ ở “tầng dưới” (patchim) thì dùng 은, không có thì dùng 는."}
+    ]},
+    HG("Viết chữ","Viết các khối chữ tên nước. Sai không quá 1 nét là đạt.",[
+      L_("한","han","han","한국","ㅎ trên trái, ㅏ bên phải, ㄴ cuối nằm dưới."),
+      L_("국","guk","cuc","한국","ㄱ trên cùng, ㅜ ở giữa, ㄱ cuối nằm dưới."),
+      L_("사","sa","xa","사람","ㅅ bên trái, ㅏ bên phải."),
+      L_("람","ram","ram","사람","ㄹ trên trái, ㅏ bên phải, ㅁ cuối nằm dưới.")
+    ]),
+    KO_VOCAB_STEP,
+    {type:"drill",name:"Ngữ pháp 은/는",skill:"grammar",intro:"Chọn 은 hoặc 는.",items:[
+      {type:"mcq",q:`${ks("저")}___ 베트남 사람입니다.`,o:[ks("는"),ks("은")],a:0,why:"저 không có patchim: 는."},
+      {type:"mcq",q:`${ks("제 이름")}___ 화입니다.`,o:[ks("은"),ks("는")],a:0,why:"이름 có patchim ㅁ: 은."},
+      {type:"mcq",q:`${ks("민준")}___ 한국 사람입니다.`,o:[ks("은"),ks("는")],a:0,why:"민준 có patchim ㄴ: 은."},
+      {type:"mcq",q:`${ks("화")}___ 학생입니다.`,o:[ks("는"),ks("은")],a:0,why:"화 không có patchim: 는."},
+      {type:"mcq",q:"“Người Trung Quốc” là:",o:[ks("중국 사람"),ks("중국 나라"),ks("사람 중국"),ks("중국은")],a:0,why:"Tên nước + 사람."},
+      {type:"order",q:"Sắp xếp: Tôi là người Việt Nam.",words:["저는","베트남","사람입니다."],ans:["저는 베트남 사람입니다."],why:"저는 베트남 사람입니다."}
+    ]},
+    {type:"drill",name:"Nghe",skill:"listening",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn nước đúng",say:"일본",o:["Nhật Bản","Trung Quốc","Hàn Quốc","Việt Nam"],a:0,why:"일본: Nhật Bản."},
+      {type:"mcq",q:"Nghe: người này là người nước nào?",say:"저는 중국 사람입니다.",o:["Trung Quốc","Nhật Bản","Hàn Quốc","Việt Nam"],a:0,why:"중국 사람."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"제 이름은 민준입니다.",o:[ks("제 이름은 민준입니다."),ks("저는 민준입니다."),ks("민준은 한국 사람입니다."),ks("제 이름은 남입니다.")],a:0,why:"제 이름은 민준입니다: Tên tôi là Min-jun."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"베트남 사람",o:["người Việt Nam","nước Việt Nam","tiếng Việt","người Hàn Quốc"],a:0,why:"베트남 사람."}
+    ]},
+    {type:"speak",name:"Nói",lang:"ko",intro:"Giới thiệu tên và quốc tịch.",items:[
+      {q:"Tự giới thiệu tên và quốc tịch",model:"제 이름은 화입니다. 저는 베트남 사람입니다."},
+      {q:"Giới thiệu một người bạn Hàn Quốc",model:"민준은 한국 사람입니다."}
+    ]},
+    KGAME
+  ]
+},
+{
+  day:10, title:"Nghề nghiệp · 입니까?", book:"Sơ cấp 1 · Bài 1 소개",
+  vocab:[
+    KV("haksaeng","학생","haksaeng","học sinh, sinh viên","학생입니까?","haksaengimnikka?","Bạn là học sinh phải không?"),
+    KV("hoesawon","회사원","hoesawon","nhân viên công ty","저는 회사원입니다.","jeoneun hoesawonimnida.","Tôi là nhân viên công ty."),
+    KV("gyosa","교사","gyosa","giáo viên","화 씨는 교사입니다.","hwa ssineun gyosaimnida.","Chị Hoa là giáo viên."),
+    KV("uisa","의사","uisa","bác sĩ","의사입니까?","uisaimnikka?","Anh là bác sĩ phải không?"),
+    KV("eunhaengwon","은행원","eunhaengwon","nhân viên ngân hàng","민준 씨는 은행원입니다.","minjun ssineun eunhaengwonimnida.","Anh Min-jun là nhân viên ngân hàng.")
+  ],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Hỏi “là … phải không?”: N입니까?",blocks:[
+      {h:"1. N + 입니까?",p:[`Dạng câu hỏi của ${ks("입니다")}: ${ks("학생입니까?")} Bạn là học sinh phải không?`,`Trả lời có: ${ks("네, 학생입니다.")} Trả lời không: ${ks("아니요, 회사원입니다.")}`]},
+      {h:"2. 씨: gọi tên lịch sự",p:[`Thêm ${ks("씨")} sau tên khi gọi người khác: ${ks("화 씨")} (chị Hoa), ${ks("민준 씨")}. Không dùng 씨 cho chính mình.`]},
+      {h:"3. Nghề nghiệp trong sách",p:[`${ks("학생")} học sinh · ${ks("회사원")} nhân viên công ty · ${ks("은행원")} nhân viên ngân hàng · ${ks("교사")} giáo viên · ${ks("의사")} bác sĩ · ${ks("공무원")} công chức · ${ks("관광 가이드")} hướng dẫn viên du lịch · ${ks("주부")} nội trợ · ${ks("약사")} dược sĩ · ${ks("운전기사")} lái xe`]},
+      {ex:[{t:"화 씨는 학생입니까?",py:"hwa ssineun haksaengimnikka",vi:"Chị Hoa là học sinh phải không?"},{t:"네, 학생입니다.",py:"ne, haksaengimnida",vi:"Vâng, là học sinh."},{t:"아니요, 회사원입니다.",py:"aniyo, hoesawonimnida",vi:"Không, là nhân viên công ty."}]},
+      {trap:[["저는 화 씨입니다.","저는 화입니다.","Không thêm 씨 sau tên của chính mình."]]},
+      {tip:`<b>Phát âm:</b> ${ks("입니까")} đọc [임니까]: im-ni-ca, giọng lên ở cuối câu hỏi.`}
+    ]},
+    HG("Viết chữ","Viết các khối chữ nghề nghiệp.",[
+      L_("학","hak","hac","학생","ㅎ trên trái, ㅏ bên phải, ㄱ cuối nằm dưới."),
+      L_("생","saeng","xeng","학생","ㅅ trên trái, ㅐ bên phải, ㅇ cuối nằm dưới."),
+      L_("회","hoe","huê","회사원","ㅎ trên, ㅚ (ㅗ + ㅣ) ôm phía dưới và bên phải."),
+      L_("원","won","uơn","회사원","ㅇ trên trái, ㅝ ở giữa và bên phải, ㄴ cuối nằm dưới.")
+    ]),
+    KO_VOCAB_STEP,
+    {type:"drill",name:"Ngữ pháp 입니까?",skill:"grammar",intro:"Hỏi và trả lời về nghề nghiệp.",items:[
+      {type:"mcq",q:"“Anh là bác sĩ phải không?” là:",o:[ks("의사입니까?"),ks("의사입니다."),ks("의사는?"),ks("의사 씨입니다.")],a:0,why:"N입니까?: là N phải không?"},
+      {type:"mcq",q:`${ks("학생입니까?")} Trả lời “Không, tôi là nhân viên công ty”:`,o:[ks("아니요, 회사원입니다."),ks("네, 회사원입니다."),ks("아니요, 학생입니다."),ks("네, 학생입니까?")],a:0,why:"아니요 + nghề đúng."},
+      {type:"mcq",q:"Gọi lịch sự một người tên Min-jun:",o:[ks("민준 씨"),ks("민준 저"),ks("씨 민준"),ks("민준은 씨")],a:0,why:"Tên + 씨."},
+      {type:"mcq",q:`${kg("은행원")} nghĩa là:`,o:["nhân viên ngân hàng","giáo viên","bác sĩ","nhân viên công ty"],a:0,why:"은행원."},
+      {type:"order",q:"Sắp xếp: Chị Hoa là giáo viên phải không?",words:["화","씨는","교사입니까?"],ans:["화 씨는 교사입니까?"],why:"화 씨는 교사입니까?"},
+      {type:"order",q:"Sắp xếp: Vâng, tôi là học sinh.",words:["네,","저는","학생입니다."],ans:["네, 저는 학생입니다."],why:"네, 저는 학생입니다."}
+    ]},
+    {type:"drill",name:"Nghe",skill:"listening",intro:"Nghe hội thoại ngắn.",items:[
+      {type:"mcq",q:"Nghe: người này làm nghề gì?",say:"저는 은행원입니다.",o:["Nhân viên ngân hàng","Giáo viên","Bác sĩ","Học sinh"],a:0,why:"은행원."},
+      {type:"mcq",q:"Nghe: câu trả lời là có hay không?",say:"의사입니까? 아니요, 교사입니다.",o:["Không, là giáo viên","Có, là bác sĩ","Không, là bác sĩ","Có, là giáo viên"],a:0,why:"아니요, 교사입니다."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"화 씨는 회사원입니까?",o:[ks("화 씨는 회사원입니까?"),ks("화 씨는 회사원입니다."),ks("저는 회사원입니다."),ks("화 씨는 학생입니까?")],a:0,why:"Câu hỏi với 입니까."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"네, 학생입니다.",o:["Vâng, là học sinh.","Không, là học sinh.","Là học sinh phải không?","Tôi là giáo viên."],a:0,why:"네: vâng."}
+    ]},
+    {type:"speak",name:"Nói",lang:"ko",intro:"Tự giới thiệu đầy đủ theo Bài 1.",items:[
+      {q:"Tự giới thiệu: chào, tên, quốc tịch, nghề nghiệp",model:"안녕하세요? 저는 화입니다. 베트남 사람입니다. 회사원입니다. 반갑습니다."},
+      {q:"Hỏi nghề nghiệp của người khác",model:"민준 씨는 학생입니까?"}
+    ]},
+    KGAME
+  ]
+},
+{
+  day:11, title:"Trường học: 이것, 그것, 저것", book:"Sơ cấp 1 · Bài 2 학교",
+  vocab:[
+    KV("chaek","책","chaek","quyển sách","이것은 책입니다.","igeoseun chaegimnida.","Cái này là quyển sách."),
+    KV("gongchaek","공책","gongchaek","quyển vở","그것은 공책입니다.","geugeoseun gongchaegimnida.","Cái đó là quyển vở."),
+    KV("yeonpil","연필","yeonpil","bút chì","저것은 연필입니다.","jeogeoseun yeonpirimnida.","Cái kia là bút chì."),
+    KV("gabang","가방","gabang","cái cặp, túi xách","이것은 가방입니다.","igeoseun gabangimnida.","Cái này là cái cặp."),
+    KV("chaeksang","책상","chaeksang","bàn học","책상은 저것입니다.","chaeksangeun jeogeosimnida.","Bàn học là cái kia.")
+  ],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Cái này, cái đó, cái kia",blocks:[
+      {h:"1. 이것, 그것, 저것",p:[`${ks("이것")}: cái này (gần người nói) · ${ks("그것")}: cái đó (gần người nghe) · ${ks("저것")}: cái kia (xa cả hai).`,`Khi nói chuyện thân mật thường rút gọn: ${ks("이거, 그거, 저거")}.`]},
+      {h:"2. Hỏi “Đây là cái gì?”",p:[`${ks("이것은 무엇입니까?")} Cái này là cái gì? Trả lời: ${ks("그것은 책입니다.")} Cái đó là quyển sách.`,`Chú ý đổi từ: người hỏi chỉ ${ks("이것")} (gần mình) thì người trả lời dùng ${ks("그것")} (gần người hỏi).`]},
+      {table:{head:["Từ","Vị trí","Ví dụ"],rows:[[ks("이것"),"Gần người nói",ks("이것은 책입니다.")],[ks("그것"),"Gần người nghe",ks("그것은 공책입니다.")],[ks("저것"),"Xa cả hai",ks("저것은 책상입니다.")]]}},
+      {ex:[{t:"이것은 무엇입니까?",py:"igeoseun mueosimnikka",vi:"Cái này là cái gì?"},{t:"그것은 연필입니다.",py:"geugeoseun yeonpirimnida",vi:"Cái đó là bút chì."},{t:"저것은 가방입니다.",py:"jeogeoseun gabangimnida",vi:"Cái kia là cái cặp."}]},
+      {tip:`<b>Phát âm nối âm:</b> patchim chuyển sang âm sau khi âm sau bắt đầu bằng ㅇ. ${ks("책입니다")} đọc [채김니다], ${ks("이것은")} đọc [이거슨].`}
+    ]},
+    HG("Viết chữ","Viết khối chữ đồ dùng học tập.",[
+      L_("책","chaek","chec","책","ㅊ trên trái, ㅐ bên phải, ㄱ cuối nằm dưới."),
+      L_("것","geot","cơt","이것","ㄱ trên trái, ㅓ bên phải, ㅅ cuối nằm dưới."),
+      L_("가","ga","ca","가방","ㄱ bên trái, ㅏ bên phải."),
+      L_("방","bang","bang","가방","ㅂ trên trái, ㅏ bên phải, ㅇ cuối nằm dưới.")
+    ]),
+    KO_VOCAB_STEP,
+    {type:"drill",name:"Ngữ pháp 이것, 그것, 저것",skill:"grammar",intro:"Chọn từ đúng vị trí.",items:[
+      {type:"mcq",q:"Quyển sách trong tay mình, nói:",o:[ks("이것은 책입니다."),ks("그것은 책입니다."),ks("저것은 책입니다.")],a:0,why:"Gần người nói: 이것."},
+      {type:"mcq",q:"Cái bàn ở xa cả hai người, nói:",o:[ks("저것은 책상입니다."),ks("이것은 책상입니다."),ks("그것은 책상입니다.")],a:0,why:"Xa cả hai: 저것."},
+      {type:"mcq",q:`Bạn hỏi ${ks("이것은 무엇입니까?")} (cầm cây bút). KC trả lời:`,o:[ks("그것은 연필입니다."),ks("이것은 연필입니다."),ks("저것은 연필입니다.")],a:0,why:"Bút gần người hỏi: 그것."},
+      {type:"mcq",q:"“Cái này là cái gì?” là:",o:[ks("이것은 무엇입니까?"),ks("이것은 책입니다."),ks("무엇은 이것입니까?"),ks("저것은 누구입니까?")],a:0,why:"이것은 무엇입니까?"},
+      {type:"mcq",q:`${kg("공책")} nghĩa là:`,o:["quyển vở","quyển sách","bàn học","bút chì"],a:0,why:"공책: vở."},
+      {type:"order",q:"Sắp xếp: Cái kia là cái cặp.",words:["저것은","가방입니다."],ans:["저것은 가방입니다."],why:"저것은 가방입니다."}
+    ]},
+    {type:"drill",name:"Nghe",skill:"listening",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn đồ vật đúng",say:"연필",o:["bút chì","quyển vở","cái cặp","bàn học"],a:0,why:"연필."},
+      {type:"mcq",q:"Nghe: đồ vật ở đâu so với người nói?",say:"저것은 책상입니다.",o:["Xa cả hai người","Trong tay người nói","Gần người nghe","Không biết"],a:0,why:"저것: xa cả hai."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"이것은 무엇입니까?",o:[ks("이것은 무엇입니까?"),ks("그것은 무엇입니까?"),ks("이것은 책입니다."),ks("저것은 무엇입니까?")],a:0,why:"이것은 무엇입니까?"},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"그것은 공책입니다.",o:["Cái đó là quyển vở.","Cái này là quyển sách.","Cái kia là bàn học.","Cái đó là bút chì."],a:0,why:"그것은 공책입니다."}
+    ]},
+    {type:"speak",name:"Nói",lang:"ko",intro:"Chỉ vào đồ vật quanh mình và nói theo mẫu.",items:[
+      {q:"Hỏi và trả lời về đồ vật",model:"이것은 무엇입니까? 그것은 책입니다."},
+      {q:"Nói về ba đồ vật ở ba vị trí",model:"이것은 연필입니다. 그것은 공책입니다. 저것은 책상입니다."}
+    ]},
+    KGAME
+  ]
+},
+{
+  day:12, title:"Đồ vật · N이/가 아닙니다", book:"Sơ cấp 1 · Bài 2 학교",
+  vocab:[
+    KV("bolpen","볼펜","bolpen","bút bi","이것은 볼펜입니다.","igeoseun bolpenimnida.","Cái này là bút bi."),
+    KV("jiugae","지우개","jiugae","cục tẩy","지우개가 아닙니다.","jiugaega animnida.","Không phải cục tẩy."),
+    KV("sajeon","사전","sajeon","từ điển","그것은 사전이 아닙니다.","geugeoseun sajeoni animnida.","Cái đó không phải từ điển."),
+    KV("keompyuteo","컴퓨터","keompyuteo","máy tính","저것은 컴퓨터입니다.","jeogeoseun keompyuteoimnida.","Cái kia là máy tính."),
+    KV("hyudaepon","휴대폰","hyudaepon","điện thoại di động","휴대폰이 아닙니다.","hyudaeponi animnida.","Không phải điện thoại.")
+  ],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"“Không phải là …”: N이/가 아닙니다",blocks:[
+      {h:"1. Phủ định của 입니다",p:[`${ks("입니다")} (là) có phủ định là ${ks("이/가 아닙니다")} (không phải là).`,`Danh từ <b>có patchim</b> + ${ks("이 아닙니다")}: ${ks("사전이 아닙니다.")}`,`Danh từ <b>không có patchim</b> + ${ks("가 아닙니다")}: ${ks("지우개가 아닙니다.")}`]},
+      {h:"2. Hỏi và trả lời",p:[`${ks("이것은 사전입니까?")} Cái này là từ điển phải không?`,`${ks("아니요, 사전이 아닙니다. 책입니다.")} Không, không phải từ điển. Là sách.`]},
+      {table:{head:["Danh từ","Patchim?","Phủ định"],rows:[[ks("사전"),"Có",ks("사전이 아닙니다")],[ks("휴대폰"),"Có",ks("휴대폰이 아닙니다")],[ks("지우개"),"Không",ks("지우개가 아닙니다")],[ks("컴퓨터"),"Không",ks("컴퓨터가 아닙니다")]]}},
+      {ex:[{t:"이것은 볼펜입니까?",py:"igeoseun bolpenimnikka",vi:"Cái này là bút bi phải không?"},{t:"아니요, 볼펜이 아닙니다. 연필입니다.",py:"aniyo, bolpeni animnida. yeonpirimnida",vi:"Không, không phải bút bi. Là bút chì."}]},
+      {trap:[["사전가 아닙니다.","사전이 아닙니다.","사전 có patchim ㄴ: dùng 이."]]},
+      {tip:"<b>Quy tắc giống 은/는:</b> có patchim dùng 이 (như 은), không có patchim dùng 가 (như 는)."}
+    ]},
+    HG("Viết chữ","Viết khối chữ đồ vật.",[
+      L_("볼","bol","bôl","볼펜","ㅂ trên cùng, ㅗ ở giữa, ㄹ cuối nằm dưới."),
+      L_("펜","pen","phen","볼펜","ㅍ trên trái, ㅔ bên phải, ㄴ cuối nằm dưới."),
+      L_("전","jeon","chơn","사전","ㅈ trên trái, ㅓ bên phải, ㄴ cuối nằm dưới."),
+      L_("폰","pon","phôn","휴대폰","ㅍ trên cùng, ㅗ ở giữa, ㄴ cuối nằm dưới.")
+    ]),
+    KO_VOCAB_STEP,
+    {type:"drill",name:"Ngữ pháp 이/가 아닙니다",skill:"grammar",intro:"Chọn 이 hoặc 가.",items:[
+      {type:"mcq",q:`${ks("사전")}___ 아닙니다.`,o:[ks("이"),ks("가")],a:0,why:"사전 có patchim: 이."},
+      {type:"mcq",q:`${ks("지우개")}___ 아닙니다.`,o:[ks("가"),ks("이")],a:0,why:"지우개 không có patchim: 가."},
+      {type:"mcq",q:`${ks("휴대폰")}___ 아닙니다.`,o:[ks("이"),ks("가")],a:0,why:"휴대폰 có patchim ㄴ: 이."},
+      {type:"mcq",q:`${ks("컴퓨터")}___ 아닙니다.`,o:[ks("가"),ks("이")],a:0,why:"컴퓨터 không có patchim: 가."},
+      {type:"mcq",q:`${ks("이것은 볼펜입니까?")} (thật ra là bút chì). Trả lời đúng:`,o:[ks("아니요, 볼펜이 아닙니다. 연필입니다."),ks("네, 볼펜이 아닙니다."),ks("아니요, 볼펜입니다."),ks("네, 연필이 아닙니다.")],a:0,why:"아니요 + 이/가 아닙니다 + đồ vật đúng."},
+      {type:"order",q:"Sắp xếp: Cái đó không phải từ điển.",words:["그것은","사전이","아닙니다."],ans:["그것은 사전이 아닙니다."],why:"그것은 사전이 아닙니다."}
+    ]},
+    {type:"drill",name:"Nghe",skill:"listening",intro:"Nghe và chọn đúng.",items:[
+      {type:"mcq",q:"Nghe và chọn đồ vật đúng",say:"지우개",o:["cục tẩy","bút bi","từ điển","máy tính"],a:0,why:"지우개."},
+      {type:"mcq",q:"Nghe: cái này là gì?",say:"이것은 사전이 아닙니다. 책입니다.",o:["Quyển sách","Từ điển","Quyển vở","Điện thoại"],a:0,why:"사전이 아닙니다. 책입니다."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"휴대폰이 아닙니다.",o:[ks("휴대폰이 아닙니다."),ks("휴대폰입니다."),ks("휴대폰가 아닙니다."),ks("휴대폰입니까?")],a:0,why:"휴대폰이 아닙니다."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"저것은 컴퓨터입니다.",o:["Cái kia là máy tính.","Cái này là máy tính.","Cái kia không phải máy tính.","Cái đó là điện thoại."],a:0,why:"저것은 컴퓨터입니다."}
+    ]},
+    {type:"speak",name:"Nói",lang:"ko",intro:"Hỏi và phủ định theo mẫu.",items:[
+      {q:"Hỏi và trả lời phủ định",model:"이것은 사전입니까? 아니요, 사전이 아닙니다. 책입니다."},
+      {q:"Đọc to",model:"그것은 휴대폰이 아닙니다. 지우개입니다."}
+    ]},
+    KGAME
+  ]
+},
+{
+  day:13, title:"Của ai: 누구의 · 제", book:"Sơ cấp 1 · Bài 2 학교",
+  vocab:[
+    KV("hakgyo","학교","hakgyo","trường học","여기는 학교입니다.","yeogineun hakgyoimnida.","Đây là trường học."),
+    KV("gyosil","교실","gyosil","lớp học (phòng học)","교실입니까?","gyosirimnikka?","Đây là lớp học phải không?"),
+    KV("seonsaengnim","선생님","seonsaengnim","thầy, cô giáo","김 선생님입니다.","gim seonsaengnimimnida.","Đây là thầy Kim."),
+    KV("chingu","친구","chingu","bạn bè","제 친구입니다.","je chinguimnida.","Đây là bạn tôi."),
+    KV("nugu","누구","nugu","ai","누구의 책입니까?","nuguui chaegimnikka?","Sách của ai?")
+  ],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Hỏi “của ai?”",blocks:[
+      {h:"1. N의 N: của",p:[`${ks("의")} nối hai danh từ, nghĩa là “của”: ${ks("화 씨의 가방")} cái cặp của chị Hoa.`,`${ks("의")} trong vai trò “của” thường đọc là <b>[에]</b> (ê).`]},
+      {h:"2. Của tôi: 제",p:[`${ks("저의")} (của tôi) thường rút gọn thành ${ks("제")}: ${ks("제 책")} sách của tôi, ${ks("제 친구")} bạn tôi.`]},
+      {h:"3. Hỏi “của ai?”",p:[`${ks("이것은 누구의 책입니까?")} Đây là sách của ai?`,`${ks("제 책입니다.")} Là sách của tôi. ${ks("선생님의 책입니다.")} Là sách của thầy.`]},
+      {ex:[{t:"이것은 누구의 가방입니까?",py:"igeoseun nuguui gabangimnikka",vi:"Đây là cặp của ai?"},{t:"제 가방입니다.",py:"je gabangimnida",vi:"Là cặp của tôi."},{t:"여기는 우리 교실입니다.",py:"yeogineun uri gyosirimnida",vi:"Đây là lớp học của chúng tôi."}]},
+      {trap:[["저 책입니다. (muốn nói sách của tôi)","제 책입니다.","저 책 nghĩa là “quyển sách kia”. Của tôi phải là 제 (rút gọn của 저의)."]]},
+      {tip:`<b>Văn hóa:</b> gọi giáo viên là ${ks("선생님")} (thêm 님 để kính trọng), không gọi trống tên.`}
+    ]},
+    HG("Viết chữ","Viết khối chữ về trường học.",[
+      L_("교","gyo","ciô","학교","ㄱ trên cùng, ㅛ nằm dưới."),
+      L_("실","sil","sil","교실","ㅅ trên trái, ㅣ bên phải, ㄹ cuối nằm dưới."),
+      L_("친","chin","chin","친구","ㅊ trên trái, ㅣ bên phải, ㄴ cuối nằm dưới."),
+      L_("구","gu","cu","친구","ㄱ trên cùng, ㅜ nằm dưới.")
+    ]),
+    KO_VOCAB_STEP,
+    {type:"drill",name:"Ngữ pháp 의 và 제",skill:"grammar",intro:"Chọn câu đúng.",items:[
+      {type:"mcq",q:"“Sách của tôi” nói tự nhiên là:",o:[ks("제 책"),ks("책 제"),ks("저 책의"),ks("나의 책입니까")],a:0,why:"저의 → 제."},
+      {type:"mcq",q:"“Đây là cặp của ai?” là:",o:[ks("이것은 누구의 가방입니까?"),ks("이것은 무엇입니까?"),ks("누구는 가방입니까?"),ks("가방은 누구입니다.")],a:0,why:"누구의 + N + 입니까?"},
+      {type:"mcq",q:`${ks("의")} trong ${ks("선생님의 책")} thường đọc là:`,o:["ê","ưi","ơ","i"],a:0,why:"의 nghĩa “của” đọc [에]."},
+      {type:"mcq",q:"Gọi giáo viên lịch sự:",o:[ks("선생님"),ks("선생"),ks("선생 씨"),ks("교사 씨")],a:0,why:"선생님."},
+      {type:"mcq",q:`${kg("교실")} nghĩa là:`,o:["lớp học","trường học","thầy giáo","bạn bè"],a:0,why:"교실."},
+      {type:"order",q:"Sắp xếp: Đây là bạn của tôi.",words:["제","친구입니다."],ans:["제 친구입니다."],why:"제 친구입니다."}
+    ]},
+    {type:"drill",name:"Nghe",skill:"listening",intro:"Nghe hội thoại ngắn.",items:[
+      {type:"mcq",q:"Nghe: cái cặp của ai?",say:"이것은 누구의 가방입니까? 화 씨의 가방입니다.",o:["Của chị Hoa","Của tôi","Của thầy giáo","Của Min-jun"],a:0,why:"화 씨의 가방."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"제 책입니다.",o:["Là sách của tôi.","Là sách của ai?","Không phải sách.","Là sách của thầy."],a:0,why:"제 책입니다."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"여기는 학교입니다.",o:[ks("여기는 학교입니다."),ks("여기는 교실입니다."),ks("저기는 학교입니다."),ks("학교가 아닙니다.")],a:0,why:"여기는 학교입니다: Đây là trường học."},
+      {type:"mcq",q:"Nghe: người được giới thiệu là ai?",say:"김 선생님입니다.",o:["Thầy (cô) Kim","Bạn Kim","Học sinh Kim","Bác sĩ Kim"],a:0,why:"선생님: thầy cô."}
+    ]},
+    {type:"speak",name:"Nói",lang:"ko",intro:"Hỏi và trả lời về đồ vật của ai.",items:[
+      {q:"Hỏi đồ vật của ai và trả lời",model:"이것은 누구의 책입니까? 제 책입니다."},
+      {q:"Giới thiệu trường và bạn",model:"여기는 학교입니다. 제 친구입니다."}
+    ]},
+    KGAME
+  ]
+},
+{
+  day:14, title:"Ôn tập tuần 2", book:"Sơ cấp 1 · Ôn tập Bài 1, 2",
+  vocab:[
+    KV("ne","네","ne","vâng, dạ","네, 학생입니다.","ne, haksaengimnida.","Vâng, là học sinh."),
+    KV("aniyo","아니요","aniyo","không","아니요, 회사원입니다.","aniyo, hoesawonimnida.","Không, là nhân viên công ty."),
+    KV("gamsahamnida","감사합니다","gamsahamnida","cảm ơn","정말 감사합니다.","jeongmal gamsahamnida.","Thật sự cảm ơn."),
+    KV("joesonghamnida","죄송합니다","joesonghamnida","xin lỗi (trang trọng)","늦어서 죄송합니다.","neujeoseo joesonghamnida.","Xin lỗi vì đến muộn."),
+    KV("gwaenchanseumnida","괜찮습니다","gwaenchanseumnida","không sao","네, 괜찮습니다.","ne, gwaenchanseumnida.","Vâng, không sao.")
+  ],
+  steps:[
+    {type:"explain",name:"Ôn tập",title:"Tóm tắt Bài 1 và Bài 2",blocks:[
+      {table:{head:["Chủ điểm","Mẫu câu","Nghĩa"],rows:[["Chào hỏi",ks("처음 뵙겠습니다. 반갑습니다."),"Lần đầu được gặp. Rất vui."],["N입니다",ks("저는 화입니다."),"Tôi là Hoa."],["은/는",ks("제 이름은 … / 저는 …"),"Có patchim 은, không 는"],["N입니까?",ks("학생입니까?"),"Là học sinh phải không?"],["이것/그것/저것",ks("이것은 무엇입니까?"),"Cái này là gì?"],["이/가 아닙니다",ks("사전이 아닙니다."),"Không phải từ điển."],["누구의, 제",ks("누구의 책입니까? 제 책입니다."),"Sách của ai? Của tôi."]]}},
+      {h:"Đọc hiểu",p:[ks("안녕하세요? 저는 화입니다. 베트남 사람입니다. 회사원입니다. 이것은 제 가방입니다. 그것은 사전이 아닙니다. 한국어 책입니다. 만나서 반갑습니다."),"Hoa giới thiệu: người Việt Nam, nhân viên công ty. Cái cặp là của Hoa. Cái đó không phải từ điển mà là sách tiếng Hàn."]},
+      {tip:`Ba câu lịch sự dùng mỗi ngày: ${ks("감사합니다")} (cảm ơn), ${ks("죄송합니다")} (xin lỗi), ${ks("괜찮습니다")} (không sao).`}
+    ]},
+    HG("Viết chữ","Viết lại các khối chữ đã học trong tuần.",[
+      L_("네","ne","nê","네","ㄴ bên trái, ㅔ bên phải."),
+      L_("감","gam","cam","감사합니다","ㄱ trên trái, ㅏ bên phải, ㅁ cuối nằm dưới."),
+      L_("친","chin","chin","친구","ㅊ trên trái, ㅣ bên phải, ㄴ cuối nằm dưới.")
+    ]),
+    KO_VOCAB_STEP,
+    {type:"drill",name:"Ôn tập tuần 2",skill:"grammar",intro:"10 câu tổng hợp. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"mcq",q:`${ks("저")}___ 회사원입니다.`,o:[ks("는"),ks("은")],a:0,why:"저 + 는."},
+      {type:"mcq",q:`${ks("이름")}___ 민준입니다.`,o:[ks("은"),ks("는")],a:0,why:"이름 có patchim: 은."},
+      {type:"mcq",q:`${ks("책")}___ 아닙니다.`,o:[ks("이"),ks("가")],a:0,why:"책 có patchim ㄱ: 이."},
+      {type:"mcq",q:"Bạn cầm một quyển vở và hỏi KC. KC trả lời:",o:[ks("그것은 공책입니다."),ks("이것은 공책입니다."),ks("저것은 공책입니다.")],a:0,why:"Gần người hỏi: 그것."},
+      {type:"mcq",q:"Đồng nghiệp xin lỗi vì đến muộn. KC đáp:",o:[ks("괜찮습니다."),ks("죄송합니다."),ks("안녕히 계세요."),ks("처음 뵙겠습니다.")],a:0,why:"괜찮습니다: không sao."},
+      {type:"mcq",q:"Theo đoạn đọc, Hoa làm nghề gì?",o:["Nhân viên công ty","Học sinh","Giáo viên","Bác sĩ"],a:0,why:"회사원입니다."},
+      {type:"mcq",q:"Theo đoạn đọc, cái đó là gì?",o:["Sách tiếng Hàn","Từ điển","Cái cặp","Quyển vở"],a:0,why:"사전이 아닙니다. 한국어 책입니다."},
+      {type:"mcq",q:"Nghe và chọn nghĩa đúng",say:"감사합니다.",o:["Cảm ơn","Xin lỗi","Không sao","Tạm biệt"],a:0,why:"감사합니다."},
+      {type:"order",q:"Sắp xếp: Không, không phải bút bi.",words:["아니요,","볼펜이","아닙니다."],ans:["아니요, 볼펜이 아닙니다."],why:"아니요, 볼펜이 아닙니다."},
+      {type:"order",q:"Sắp xếp: Đây là sách của ai?",words:["이것은","누구의","책입니까?"],ans:["이것은 누구의 책입니까?"],why:"이것은 누구의 책입니까?"}
+    ]},
+    {type:"drill",name:"Nghe",skill:"listening",intro:"Nghe đoạn tự giới thiệu.",items:[
+      {type:"mcq",q:"Nghe: người nói là người nước nào?",say:"안녕하세요? 저는 다나카입니다. 일본 사람입니다. 의사입니다.",o:["Nhật Bản","Hàn Quốc","Trung Quốc","Việt Nam"],a:0,why:"일본 사람."},
+      {type:"mcq",q:"Nghe lại: người nói làm nghề gì?",say:"안녕하세요? 저는 다나카입니다. 일본 사람입니다. 의사입니다.",o:["Bác sĩ","Giáo viên","Học sinh","Nhân viên ngân hàng"],a:0,why:"의사입니다."},
+      {type:"mcq",q:"Nghe và chọn câu đúng",say:"죄송합니다.",o:[ks("죄송합니다."),ks("감사합니다."),ks("괜찮습니다."),ks("반갑습니다.")],a:0,why:"죄송합니다: xin lỗi."}
+    ]},
+    {type:"speak",name:"Nói",lang:"ko",intro:"Tự giới thiệu và nói về đồ vật, dùng hết các mẫu đã học.",items:[
+      {q:"Tự giới thiệu đầy đủ",model:"안녕하세요? 처음 뵙겠습니다. 저는 화입니다. 베트남 사람입니다. 회사원입니다. 반갑습니다."},
+      {q:"Nói về đồ vật của mình",model:"이것은 제 가방입니다. 그것은 사전이 아닙니다. 책입니다."}
     ]},
     KGAME
   ]

@@ -286,3 +286,46 @@ window.WRITE_HELP={
  "t2-body":{bank:[["The main reason why","lý do chính là"],["gives ... the same opportunity","cho ... cơ hội như nhau"],["low income families","gia đình thu nhập thấp"],["For example","ví dụ"],["As a result","kết quả là"],["not only ... but also","không chỉ ... mà còn"],["make full use of","tận dụng tối đa"]],frames:["The main reason why ______ is that ______.","When ______, many of them ______.","For example, in ______, ______.","As a result, ______."]},
  "t2-concl":{bank:[["In conclusion","tóm lại"],["although","mặc dù"],["outweigh","lớn hơn, vượt trội"],["an equal chance","cơ hội ngang nhau"],["develop its potential","phát triển tiềm năng"]],frames:["In conclusion, although ______, I believe ______.","It ______ and helps ______."]}
 };
+
+/* ---------- Bổ sung bài cấp 1 (người mới bắt đầu) ---------- */
+window.EN_TOCKY.push({lv:1,title:"Thông báo ngắn ở quán cà phê",audio:[
+  {t:"Good morning, everyone."},
+  {t:"Today the café opens at seven and closes at ten."},
+  {t:"We have two new drinks: iced peach tea and coconut coffee."},
+  {t:"Coconut coffee costs forty thousand dong."},
+  {t:"Please clean the tables every thirty minutes."}
+],items:[
+  {type:"type",q:"The café opens at ______",ans:["7","seven","7:00"],why:"opens at seven"},
+  {type:"type",q:"The café closes at ______",ans:["10","ten","10:00"],why:"closes at ten"},
+  {type:"mcq",q:"What are the new drinks?",o:["Iced peach tea and coconut coffee","Hot tea and black coffee","Orange juice and milk tea","Coconut tea and peach coffee"],a:0,why:"iced peach tea and coconut coffee"},
+  {type:"type",q:"Coconut coffee: ______ thousand dong",ans:["40","forty"],why:"forty thousand dong"},
+  {type:"type",q:"Clean the tables every ______ minutes",ans:["30","thirty"],why:"every thirty minutes"}
+]});
+window.EN_DOCDANG.push({lv:1,id:"tf-1",t:"Đúng hay sai (TRUE, FALSE)",tips:["Đọc câu hỏi trước, gạch chân từ khóa: tên, số, giờ.","Tìm từ khóa trong bài, đọc kỹ câu chứa nó.","Bài dùng từ khác nghĩa giống (paraphrase) vẫn có thể là TRUE."],
+  title:"My workday",minutes:4,passage:["My name is Lan. I'm a manager at a small café in District 1. I start work at eight o'clock every morning. The café is very busy at lunchtime, but it is quiet in the afternoon. I usually finish at five. After work, I often go to the gym with my friend Mai."],
+  items:[
+    {type:"mcq",q:"Lan works in District 1.",o:["TRUE","FALSE","NOT GIVEN"],a:0,why:"a small café in District 1"},
+    {type:"mcq",q:"Lan starts work at nine.",o:["TRUE","FALSE","NOT GIVEN"],a:1,why:"Bài nói eight o'clock."},
+    {type:"mcq",q:"The café is quiet at lunchtime.",o:["TRUE","FALSE","NOT GIVEN"],a:1,why:"very busy at lunchtime"},
+    {type:"mcq",q:"Lan's café sells cakes.",o:["TRUE","FALSE","NOT GIVEN"],a:2,why:"Bài không nói về bánh."},
+    {type:"mcq",q:"Lan sometimes goes to the gym after work.",o:["TRUE","FALSE","NOT GIVEN"],a:0,why:"often go to the gym: thường đi, nên TRUE."}
+  ]});
+[
+  {c:[["Tôi","S"],["là","V"],["quản lý","O"],["ở một quán cà phê","Y"]],model:["I am a manager at a café.","I'm a manager at a coffee shop."],up:"Câu có to be: S + am, is, are + danh từ."},
+  {c:[["Quán chúng tôi","S"],["mở cửa","V"],["lúc bảy giờ","Y"],["mỗi sáng","Y"]],model:["Our café opens at seven every morning.","Our café opens at 7 every morning."],up:"Chủ ngữ số ít ở hiện tại đơn: opens."},
+  {c:[["Cô ấy","S"],["đang pha","V"],["cà phê","O"],["bây giờ","Y"]],model:["She is making coffee now.","She's making coffee at the moment."],up:"Hiện tại tiếp diễn: am, is, are + V-ing."},
+  {c:[["Hôm qua","Y"],["chúng tôi","S"],["đã bán","V"],["hai trăm ly","O"]],model:["Yesterday we sold two hundred cups.","We sold 200 cups yesterday."],up:"Quá khứ của sell là sold."}
+].forEach(x=>{x.lv=1;window.EN_SVO.push(x);});
+[
+  {c:[["Tôi","S"],["là","V"],["người Việt Nam","O"]],tiles:["我","是","越南人"],ans:["我是越南人"],vi:"Câu với 是: S + 是 + N."},
+  {c:[["Cô ấy","S"],["cũng","Y"],["là","V"],["bạn tôi","O"]],tiles:["她","也","是","我朋友"],ans:["她也是我朋友"],vi:"也 (cũng) đứng trước động từ."},
+  {c:[["Nhà tôi","S"],["có","V"],["năm người","O"]],tiles:["我家","有","五口人"],ans:["我家有五口人"],vi:"有: có. Số người trong nhà đếm bằng 口."},
+  {c:[["Anh ấy","S"],["không có","V"],["tên tiếng Trung","O"]],tiles:["他","没有","中文名字"],ans:["他没有中文名字"],vi:"Phủ định của 有 là 没有."}
+].forEach(x=>{x.lv=1;window.ZH_SVO.push(x);});
+[
+  {q:"Beginner · What's your name and what do you do?",model:"My name is Kim. I'm a manager at a marketing company."},
+  {q:"Beginner · Where do you live?",model:"I live in Ho Chi Minh City. It's a big and busy city."},
+  {q:"Beginner · What time do you usually start work?",model:"I usually start work at nine o'clock and finish at six."},
+  {q:"Beginner · What do you like to drink?",model:"I like iced coffee with milk. I drink it every morning."},
+  {q:"Beginner · What did you do last weekend?",model:"Last weekend I visited my family and we had dinner together."}
+].forEach(x=>{x.lv=1;window.EN_SPEAK.p1.push(x);});

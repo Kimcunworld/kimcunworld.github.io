@@ -305,5 +305,278 @@ window.EN_LESSONS = [
     {type:"speak",name:"Nói",intro:"Nói đuổi theo mẫu rồi ghi âm.",items:[{q:"How often do you drink coffee?",model:"I drink coffee every day, usually in the morning."},{q:"What do you usually do at weekends?",model:"At weekends, I sometimes visit my family, and I always spend some time with my pets."}]},
     GAME
   ]
+},
+{
+  day:8, title:"There is, there are · a, an, some, any", book:"Tuần 2 · Nền tảng",
+  vocab:[W("table","/ˈteɪbl/","cái bàn","There are ten tables in our café.","Quán chúng tôi có mười cái bàn."),W("chair","/tʃeə(r)/","cái ghế","Is there a chair for me?","Có ghế cho tôi không?"),W("glass","/ɡlɑːs/","cái ly thủy tinh","There are some glasses on the bar.","Có vài cái ly trên quầy."),W("bottle","/ˈbɒtl/","cái chai","There isn't any water in the bottle.","Trong chai không có nước."),W("kitchen","/ˈkɪtʃɪn/","nhà bếp","The kitchen is behind the bar.","Nhà bếp ở sau quầy bar."),W("fridge","/frɪdʒ/","tủ lạnh","There's some milk in the fridge.","Có ít sữa trong tủ lạnh.")],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"There is, there are: nói “có cái gì ở đâu”",blocks:[
+      {h:"1. There is và there are",p:["Dùng để nói <b>có</b> cái gì ở một nơi: <i>There is a fridge in the kitchen.</i> (Trong bếp có một tủ lạnh.)","<b>There is</b> + danh từ số ít: There is a table. Viết tắt <b>There's</b>.","<b>There are</b> + danh từ số nhiều: There are two tables."]},
+      {h:"2. a, an, some, any",p:["<b>a</b> trước âm phụ âm: a table, a chair. <b>an</b> trước âm nguyên âm: an egg, an office.","<b>some</b> (một vài, một ít) trong câu khẳng định: There are some glasses.","<b>any</b> trong câu phủ định và câu hỏi: There aren't any glasses. Are there any glasses?"]},
+      {table:{head:["","Số ít","Số nhiều"],rows:[["Khẳng định","There is a chair.","There are some chairs."],["Phủ định","There isn't a chair.","There aren't any chairs."],["Câu hỏi","Is there a chair?","Are there any chairs?"]]}},
+      {ex:[{t:"There's a big fridge in the kitchen.",vi:"Trong bếp có một tủ lạnh lớn."},{t:"There are some bottles on the table.",vi:"Có vài cái chai trên bàn."},{t:"Are there any free tables?",vi:"Còn bàn trống không?"}]},
+      {trap:[["Have a table in the corner.","There is a table in the corner.","Tiếng Việt nói “có”, nhưng tiếng Anh dùng There is, không dùng have."],["There are some water.","There is some water.","water không đếm được, đi với is."]]},
+      {tip:"<b>Phát âm hôm nay:</b> “There's a” đọc nối thành /ðeəzə/. Đầu lưỡi đặt nhẹ giữa hai răng khi đọc âm /ð/ trong <i>there</i>."}
+    ]},
+    {type:"drill",name:"Thực hành ngữ pháp",intro:"8 câu. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"mcq",q:"There ___ a fridge in the kitchen.",o:["is","are","have"],a:0,why:"a fridge là số ít: There is."},
+      {type:"mcq",q:"There ___ ten tables in the café.",o:["are","is","has"],a:0,why:"ten tables là số nhiều: There are."},
+      {type:"mcq",q:"I need ___ egg.",o:["an","a","some"],a:0,why:"egg bắt đầu bằng âm nguyên âm: an."},
+      {type:"type",q:"There are ___ glasses on the bar. (một vài)",ans:["some"],why:"Câu khẳng định dùng some."},
+      {type:"type",q:"There aren't ___ chairs in the room.",ans:["any"],why:"Câu phủ định dùng any."},
+      {type:"order",q:"Sắp xếp thành câu hỏi",words:["Are","there","any","free","tables?"],ans:["Are there any free tables?"],why:"Câu hỏi: Are there any ...?"},
+      {type:"correct",q:"Have a bottle on the table.",ans:["There is a bottle on the table","There's a bottle on the table"],why:"Nói “có” ở đâu dùng There is."},
+      {type:"mcq",q:"“Is there any milk?” Trả lời phủ định đúng:",o:["No, there isn't.","No, there aren't.","No, it isn't.","No, there not."],a:0,why:"milk không đếm được: No, there isn't."}
+    ]},
+    ...VOCAB_STEPS,
+    {type:"drill",name:"Nghe",intro:"Nghe tối đa 3 lần rồi trả lời.",head:{audio:[{t:"Welcome to my new café."},{t:"There are twelve tables and thirty chairs."},{t:"There's a big fridge in the kitchen, but there isn't a dishwasher."},{t:"Are there any questions?"}],max:3},items:[
+      {type:"mcq",q:"How many tables are there?",o:["Twelve","Ten","Thirty","Twenty"],a:0,why:"There are twelve tables."},
+      {type:"mcq",q:"What is in the kitchen?",o:["A big fridge","A dishwasher","Thirty chairs","A bar"],a:0,why:"There's a big fridge in the kitchen."},
+      {type:"mcq",q:"Is there a dishwasher?",o:["No, there isn't.","Yes, there is.","Yes, there are.","We don't know."],a:0,why:"there isn't a dishwasher"},
+      {type:"dictation",q:"Nghe và chép lại câu:",say:"There are twelve tables and thirty chairs.",ans:["There are twelve tables and thirty chairs","There are 12 tables and 30 chairs"],why:"There are twelve tables and thirty chairs."}
+    ]},
+    {type:"write",name:"Viết",title:"Quán của tôi có gì?",prompt:"Viết 3 câu mô tả một quán cà phê, quán bar hoặc văn phòng KC biết. Dùng There is, There are.",min:18,
+      bank:[["There is a","có một"],["There are some","có vài"],["There isn't a","không có"],["table","bàn"],["chair","ghế"],["kitchen","bếp"],["fridge","tủ lạnh"],["bar","quầy bar"]],
+      frames:["There is a ______ in the ______.","There are some ______ near the ______.","There isn't a ______, but there are ______."],
+      need:[["\\bthere (is|are|'s|isn't|aren't)\\b","Có There is hoặc There are"]],
+      checklist:["Có 3 câu","Số ít dùng is, số nhiều dùng are","some cho câu khẳng định, any cho phủ định","Có dấu chấm cuối câu"],
+      model:"There is a long bar in the middle of our café. There are some small tables near the window. There isn't a TV, but there are many plants."},
+    {type:"speak",name:"Nói",intro:"Nghe mẫu, nói đuổi theo, rồi ghi âm.",items:[{q:"What is there in your office?",model:"There are six desks and a big meeting table. There's a coffee machine in the corner."},{q:"Are there any good cafés near your home?",model:"Yes, there are some nice cafés near my home. There's a quiet one on my street."}]},
+    GAME
+  ]
+},
+{
+  day:9, title:"Danh từ đếm được và không đếm được · How much, How many", book:"Tuần 2 · Nền tảng",
+  vocab:[W("water","/ˈwɔːtə(r)/","nước","How much water do you drink?","Bạn uống bao nhiêu nước?"),W("milk","/mɪlk/","sữa","We need some milk for the latte.","Chúng ta cần ít sữa để pha latte."),W("sugar","/ˈʃʊɡə(r)/","đường","No sugar, please.","Không đường nhé."),W("bread","/bred/","bánh mì","There's some bread in the kitchen.","Trong bếp có ít bánh mì."),W("egg","/eɡ/","quả trứng","How many eggs do we need?","Chúng ta cần bao nhiêu quả trứng?"),W("a lot of","/ə lɒt əv/","nhiều","We sell a lot of coffee.","Chúng tôi bán rất nhiều cà phê.")],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Đếm được hay không đếm được?",blocks:[
+      {h:"1. Hai loại danh từ",p:["<b>Đếm được</b>: đếm từng cái, có số nhiều: an egg, two eggs, three bottles.","<b>Không đếm được</b>: chất lỏng, chất bột, khái niệm. Không có số nhiều, không đi với a, an: water, milk, sugar, bread, money, information.","Muốn đếm thì thêm đơn vị: a glass of water, a bottle of milk, two spoons of sugar."]},
+      {h:"2. How many và How much",p:["<b>How many</b> + danh từ số nhiều: How many eggs? How many customers?","<b>How much</b> + danh từ không đếm được: How much milk? How much sugar?","Hỏi giá: <i>How much is it?</i> How much are they?"]},
+      {table:{head:["","Đếm được","Không đếm được"],rows:[["Hỏi số lượng","How many cups?","How much coffee?"],["Nhiều","a lot of cups, many cups","a lot of coffee, much coffee"],["Ít","a few cups","a little coffee"]]}},
+      {ex:[{t:"How many customers come every day?",vi:"Mỗi ngày có bao nhiêu khách?"},{t:"How much milk do we have?",vi:"Chúng ta còn bao nhiêu sữa?"},{t:"Can I have a glass of water, please?",vi:"Cho tôi một ly nước nhé?"}]},
+      {trap:[["How many sugar do you want?","How much sugar do you want?","sugar không đếm được: How much."],["I'd like two breads.","I'd like two pieces of bread.","bread không có số nhiều, dùng a piece of."]]},
+      {tip:"<b>Mẹo:</b> trong câu khẳng định, <b>a lot of</b> dùng được cho cả hai loại, nên khi phân vân cứ dùng a lot of."}
+    ]},
+    {type:"drill",name:"Thực hành ngữ pháp",intro:"8 câu. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"mcq",q:"How ___ eggs do we need?",o:["many","much","lot"],a:0,why:"eggs đếm được: How many."},
+      {type:"mcq",q:"How ___ milk is in the fridge?",o:["much","many","a"],a:0,why:"milk không đếm được: How much."},
+      {type:"mcq",q:"Chọn danh từ KHÔNG đếm được:",o:["sugar","bottle","egg","table"],a:0,why:"sugar là chất bột, không đếm được."},
+      {type:"type",q:"Can I have a glass ___ water?",ans:["of"],why:"a glass of water."},
+      {type:"type",q:"How ___ is this cake? (hỏi giá)",ans:["much"],why:"Hỏi giá: How much is ...?"},
+      {type:"order",q:"Sắp xếp thành câu",words:["We","sell","a","lot","of","coffee."],ans:["We sell a lot of coffee."],why:"a lot of + danh từ."},
+      {type:"correct",q:"How many sugar do you want?",ans:["How much sugar do you want"],why:"sugar không đếm được."},
+      {type:"mcq",q:"I'd like two ___ of bread.",o:["pieces","breads","much","many"],a:0,why:"two pieces of bread."}
+    ]},
+    ...VOCAB_STEPS,
+    {type:"drill",name:"Nghe",intro:"Nghe tối đa 3 lần rồi trả lời.",head:{audio:[{t:"Let's check the fridge before we order."},{t:"We have six bottles of milk, but there isn't any cream."},{t:"How many eggs do we have? Only ten."},{t:"OK, we need a lot of eggs and two bags of sugar."}],max:3},items:[
+      {type:"mcq",q:"How many bottles of milk are there?",o:["Six","Ten","Two","None"],a:0,why:"six bottles of milk"},
+      {type:"mcq",q:"What is there NONE of?",o:["Cream","Milk","Eggs","Sugar"],a:0,why:"there isn't any cream"},
+      {type:"mcq",q:"How many bags of sugar do they need?",o:["Two","Six","Ten","A lot"],a:0,why:"two bags of sugar"},
+      {type:"dictation",q:"Nghe và chép lại câu:",say:"How many eggs do we have?",ans:["How many eggs do we have"],why:"How many eggs do we have?"}
+    ]},
+    {type:"write",name:"Viết",title:"Danh sách nhập hàng",prompt:"Viết 3 câu về nguyên liệu quán đang có và cần mua. Dùng a lot of, some, any, How much hoặc How many.",min:18,
+      bank:[["We have","chúng tôi có"],["We need","chúng tôi cần"],["a bottle of","một chai"],["a bag of","một túi"],["some","một ít"],["any","nào (phủ định)"],["a lot of","nhiều"]],
+      frames:["We have a lot of ______.","We don't have any ______.","We need ______ bottles of ______ and some ______."],
+      need:[["\\b(some|any|a lot of|how much|how many)\\b","Có some, any, a lot of, How much hoặc How many"]],
+      checklist:["Có 3 câu","Danh từ không đếm được không thêm s","Có đơn vị như a bottle of, a bag of","Có dấu chấm cuối câu"],
+      model:"We have a lot of coffee beans. We don't have any fresh milk today. We need ten bottles of milk and some sugar."},
+    {type:"speak",name:"Nói",intro:"Nghe mẫu, nói đuổi theo, rồi ghi âm.",items:[{q:"How much water do you drink every day?",model:"I drink about two litres of water every day, but I drink a lot of coffee too."},{q:"How many customers come to your café on Saturdays?",model:"On Saturdays, about two hundred customers come to our café."}]},
+    GAME
+  ]
+},
+{
+  day:10, title:"Can, can't: khả năng và lời đề nghị", book:"Tuần 2 · Nền tảng",
+  vocab:[W("speak","/spiːk/","nói (một ngôn ngữ)","Can you speak English?","Bạn nói được tiếng Anh không?"),W("drive","/draɪv/","lái xe","I can't drive a car.","Tôi không lái được ô tô."),W("help","/help/","giúp","Can I help you?","Tôi giúp gì được cho bạn?"),W("bring","/brɪŋ/","mang tới","Can you bring the menu, please?","Bạn mang thực đơn tới được không?"),W("pay","/peɪ/","trả tiền","Can I pay by card?","Tôi trả bằng thẻ được không?"),W("borrow","/ˈbɒrəʊ/","mượn","Can I borrow your pen?","Tôi mượn bút của bạn được không?")],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Can: làm được và xin phép, nhờ vả",blocks:[
+      {h:"1. Nói về khả năng",p:["<b>can</b> + động từ nguyên mẫu, dùng giống nhau cho mọi chủ ngữ: I can swim. She can speak English.","Phủ định: <b>can't</b> (cannot): He can't drive.","Câu hỏi: <b>Can</b> you ...? Trả lời: Yes, I can. No, I can't."]},
+      {h:"2. Xin phép và nhờ vả lịch sự",p:["Xin phép: <i>Can I pay by card?</i> (Tôi trả bằng thẻ được không?)","Nhờ: <i>Can you bring the bill, please?</i> Lịch sự hơn: <b>Could</b> you ...?","Nhân viên phục vụ hay nói: <i>Can I help you?</i> Can I take your order?"]},
+      {table:{head:["Mục đích","Mẫu câu","Ví dụ"],rows:[["Khả năng","S + can + V","I can make latte art."],["Xin phép","Can I + V?","Can I sit here?"],["Nhờ vả","Can / Could you + V?","Could you help me, please?"]]}},
+      {ex:[{t:"Can I take your order?",vi:"Tôi ghi món cho anh chị nhé?"},{t:"Sorry, we can't accept cash after ten.",vi:"Xin lỗi, sau mười giờ chúng tôi không nhận tiền mặt."},{t:"Could you bring some water, please?",vi:"Bạn mang giúp ít nước nhé?"}]},
+      {trap:[["She cans speak English.","She can speak English.","can không thêm s."],["I can to drive.","I can drive.","Sau can là động từ nguyên mẫu, không có to."]]},
+      {tip:"<b>Phát âm hôm nay:</b> trong câu khẳng định, can đọc nhẹ /kən/: I can swim. Còn can't đọc rõ, kéo dài /kɑːnt/. Nghe kỹ độ dài để phân biệt."}
+    ]},
+    {type:"drill",name:"Thực hành ngữ pháp",intro:"8 câu. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"mcq",q:"She ___ speak three languages.",o:["can","cans","can to"],a:0,why:"can giữ nguyên, sau là động từ nguyên mẫu."},
+      {type:"mcq",q:"___ I pay by card?",o:["Can","Do","Am"],a:0,why:"Xin phép: Can I ...?"},
+      {type:"type",q:"He is only 15. He ___ drive. (không thể)",ans:["can't","cannot","can not"],why:"Phủ định: can't."},
+      {type:"type",q:"___ you bring the bill, please? (lịch sự)",ans:["could","can"],why:"Could you ... lịch sự hơn Can you ..."},
+      {type:"mcq",q:"“Can you cook?” Trả lời khẳng định:",o:["Yes, I can.","Yes, I do.","Yes, I can cook it.","Yes, I am."],a:0,why:"Yes, I can."},
+      {type:"order",q:"Sắp xếp thành câu",words:["Can","I","take","your","order?"],ans:["Can I take your order?"],why:"Câu nhân viên hay nói."},
+      {type:"correct",q:"I can to speak English.",ans:["I can speak English"],why:"Bỏ to sau can."},
+      {type:"mcq",q:"Câu nào dùng để NHỜ người khác?",o:["Could you help me?","Can I help you?","I can help.","She can't help."],a:0,why:"Could you ...? là nhờ người khác."}
+    ]},
+    ...VOCAB_STEPS,
+    {type:"drill",name:"Nghe",intro:"Nghe tối đa 3 lần rồi trả lời.",head:{audio:[{t:"Hello, can I help you?"},{t:"Yes, can I have a table for two, please?"},{t:"Of course. Can I get you anything to drink?"},{t:"Two iced teas, please. And can I pay by card?"},{t:"Sorry, we can only take cash today."}],max:3},items:[
+      {type:"mcq",q:"How many people need a table?",o:["Two","One","Three","Four"],a:0,why:"a table for two"},
+      {type:"mcq",q:"What do they order?",o:["Two iced teas","Two coffees","Water","Juice"],a:0,why:"Two iced teas, please."},
+      {type:"mcq",q:"How can the customer pay today?",o:["Only cash","By card","By card or cash","By phone"],a:0,why:"we can only take cash today"},
+      {type:"dictation",q:"Nghe và chép lại câu:",say:"Can I pay by card?",ans:["Can I pay by card"],why:"Can I pay by card?"}
+    ]},
+    {type:"write",name:"Viết",title:"Tôi làm được gì?",prompt:"Viết 3 câu về những việc KC làm được và không làm được, có thể kèm 1 câu nhờ ai đó.",min:16,
+      bank:[["I can","tôi có thể"],["I can't","tôi không thể"],["speak","nói"],["drive","lái xe"],["cook","nấu ăn"],["Could you","bạn có thể ... không"],["well","giỏi"]],
+      frames:["I can ______ very well.","I can't ______, but I can ______.","Could you ______, please?"],
+      need:[["\\b(can|can't|cannot|could)\\b","Có can, can't hoặc could"]],
+      checklist:["Có 3 câu","Sau can là động từ nguyên mẫu","Không thêm s sau can","Câu hỏi có dấu chấm hỏi"],
+      model:"I can speak English and a little Chinese. I can't drive a car, but I can ride a motorbike. Could you teach me to cook, please?"},
+    {type:"speak",name:"Nói",intro:"Nghe mẫu, nói đuổi theo, rồi ghi âm.",items:[{q:"What can you do well?",model:"I can manage a team well, and I can make a good cup of coffee."},{q:"Hãy nhờ phục vụ mang hóa đơn một cách lịch sự",model:"Excuse me, could you bring the bill, please?"}]},
+    GAME
+  ]
+},
+{
+  day:11, title:"Tương lai: going to và will", book:"Tuần 2 · Nền tảng",
+  vocab:[W("tomorrow","/təˈmɒrəʊ/","ngày mai","I'm going to visit the supplier tomorrow.","Ngày mai tôi sẽ đi gặp nhà cung cấp."),W("next month","/nekst mʌnθ/","tháng sau","We're going to open next month.","Tháng sau chúng tôi sẽ khai trương."),W("plan","/plæn/","kế hoạch; lên kế hoạch","What are your plans for the weekend?","Cuối tuần bạn có kế hoạch gì?"),W("book","/bʊk/","đặt (bàn, phòng)","I'll book a table for six.","Tôi sẽ đặt bàn cho sáu người."),W("meet","/miːt/","gặp","I'm going to meet the team at ten.","Tôi sẽ gặp nhóm lúc mười giờ."),W("decide","/dɪˈsaɪd/","quyết định","I'll decide later.","Tôi sẽ quyết định sau.")],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Going to hay will?",blocks:[
+      {h:"1. Be going to: kế hoạch đã định",p:["Dùng khi đã <b>quyết định từ trước</b>: <i>We're going to open a new bar next month.</i>","Cấu trúc: am, is, are + <b>going to</b> + động từ nguyên mẫu.","Còn dùng để đoán khi có dấu hiệu rõ: <i>Look at the clouds. It's going to rain.</i>"]},
+      {h:"2. Will: quyết định ngay lúc nói, lời hứa, đề nghị",p:["Quyết định ngay: <i>The phone is ringing. I'll answer it.</i>","Hứa, đề nghị: <i>I'll send you the menu tonight.</i>","Cấu trúc: will (viết tắt 'll) + động từ nguyên mẫu. Phủ định: <b>won't</b>."]},
+      {table:{head:["","Be going to","Will"],rows:[["Khi nào","Kế hoạch có từ trước","Quyết định ngay, hứa, đề nghị"],["Ví dụ","I'm going to meet the team at ten.","OK, I'll call him now."],["Phủ định","I'm not going to ...","I won't ..."]]}},
+      {ex:[{t:"We're going to open a new bar next month.",vi:"Tháng sau chúng tôi sẽ mở một quán bar mới."},{t:"Don't worry, I'll book the table.",vi:"Đừng lo, tôi sẽ đặt bàn."},{t:"Are you going to come to the meeting?",vi:"Bạn có định đến buổi họp không?"}]},
+      {trap:[["I going to meet him.","I'm going to meet him.","Thiếu am, is, are trước going to."],["I will to call you.","I will call you.","Sau will không có to."]]},
+      {tip:"<b>Phát âm hôm nay:</b> trong lúc nói nhanh, going to thường đọc thành /ˈɡʌnə/ (gonna). KC chỉ cần nghe hiểu, khi viết vẫn viết going to."}
+    ]},
+    {type:"drill",name:"Thực hành ngữ pháp",intro:"8 câu. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"mcq",q:"We ___ going to open next month.",o:["are","will","do"],a:0,why:"We are going to ..."},
+      {type:"mcq",q:"The phone is ringing. I ___ answer it.",o:["'ll","am going to","going to"],a:0,why:"Quyết định ngay lúc nói: will."},
+      {type:"type",q:"She ___ going to meet the supplier tomorrow.",ans:["is"],why:"She is going to ..."},
+      {type:"type",q:"I promise I ___ be late again. (sẽ không)",ans:["won't","will not"],why:"Hứa phủ định: won't."},
+      {type:"mcq",q:"Look at those clouds! It ___ rain.",o:["is going to","will to","goes to"],a:0,why:"Đoán có dấu hiệu rõ: is going to."},
+      {type:"order",q:"Sắp xếp thành câu",words:["I'm","going","to","book","a","table."],ans:["I'm going to book a table."],why:"am going to + động từ."},
+      {type:"correct",q:"I will to send you the menu tonight.",ans:["I will send you the menu tonight","I'll send you the menu tonight"],why:"Bỏ to sau will."},
+      {type:"mcq",q:"“What are your plans for the weekend?” Trả lời đúng:",o:["I'm going to visit my parents.","I visit my parents yesterday.","I'm visit my parents.","I going to visit."],a:0,why:"Kế hoạch đã định: be going to."}
+    ]},
+    ...VOCAB_STEPS,
+    {type:"drill",name:"Nghe",intro:"Nghe tối đa 3 lần rồi trả lời.",head:{audio:[{t:"So, what's the plan for next month?"},{t:"We're going to open a small bar on the third floor."},{t:"I'm going to meet the designer tomorrow morning."},{t:"Great. I'll send you the budget tonight."}],max:3},items:[
+      {type:"mcq",q:"What are they going to open?",o:["A small bar","A café","A shop","A restaurant"],a:0,why:"a small bar"},
+      {type:"mcq",q:"Where is it?",o:["On the third floor","On the first floor","Downstairs","Next door"],a:0,why:"on the third floor"},
+      {type:"mcq",q:"When is the speaker going to meet the designer?",o:["Tomorrow morning","Tonight","Next month","Today"],a:0,why:"tomorrow morning"},
+      {type:"dictation",q:"Nghe và chép lại câu:",say:"I'll send you the budget tonight.",ans:["I'll send you the budget tonight","I will send you the budget tonight"],why:"I'll send you the budget tonight."}
+    ]},
+    {type:"write",name:"Viết",title:"Kế hoạch tuần tới",prompt:"Viết 3 câu về kế hoạch tuần tới của KC. Dùng be going to, có thể thêm 1 câu với will.",min:18,
+      bank:[["I'm going to","tôi định"],["We're going to","chúng tôi định"],["next week","tuần sau"],["tomorrow","ngày mai"],["meet","gặp"],["I'll","tôi sẽ"],["plan","kế hoạch"]],
+      frames:["Next week, I'm going to ______.","On ______, we're going to ______.","After that, I'll ______."],
+      need:[["\\b(going to|will|'ll|won't)\\b","Có going to hoặc will"]],
+      checklist:["Có 3 câu","Có am, is, are trước going to","Sau will và going to là động từ nguyên mẫu","Có mốc thời gian"],
+      model:"Next week, I'm going to visit our new bar. On Wednesday, we're going to meet two new suppliers. After that, I'll write a short report for the team."},
+    {type:"speak",name:"Nói",intro:"Nghe mẫu, nói đuổi theo, rồi ghi âm.",items:[{q:"What are you going to do this weekend?",model:"This weekend I'm going to relax at home and read a book. On Sunday I'm going to visit my parents."},{q:"Your colleague is busy. Offer to help.",model:"Don't worry, I'll call the supplier for you."}]},
+    GAME
+  ]
+},
+{
+  day:12, title:"Tính từ và trạng từ", book:"Tuần 2 · Nền tảng",
+  vocab:[W("quick","/kwɪk/","nhanh (tính từ)","He's a quick learner.","Anh ấy học nhanh."),W("quickly","/ˈkwɪkli/","một cách nhanh chóng","She works quickly.","Cô ấy làm việc nhanh."),W("careful","/ˈkeəfl/","cẩn thận (tính từ)","Be careful, the cup is hot.","Cẩn thận, ly nóng đấy."),W("carefully","/ˈkeəfəli/","một cách cẩn thận","Please check the bill carefully.","Vui lòng kiểm tra hóa đơn cẩn thận."),W("well","/wel/","tốt, giỏi (trạng từ)","Our team works well together.","Đội chúng tôi làm việc với nhau rất tốt."),W("hard","/hɑːd/","chăm chỉ; khó","They work very hard.","Họ làm việc rất chăm chỉ.")],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"Tính từ tả người, vật. Trạng từ tả hành động",blocks:[
+      {h:"1. Tính từ",p:["Tính từ đứng <b>trước danh từ</b> hoặc <b>sau to be</b>: a careful waiter. The waiter is careful.","Tính từ không có số nhiều: two careful waiters (không viết carefuls)."]},
+      {h:"2. Trạng từ",p:["Trạng từ mô tả <b>cách làm một hành động</b>, thường đứng sau động từ: He works carefully.","Cách tạo: tính từ + <b>ly</b>: quick thành quickly, careful thành carefully, easy thành easily.","Trường hợp đặc biệt: good thành <b>well</b>; fast, hard giữ nguyên."]},
+      {table:{head:["Tính từ","Trạng từ","Ví dụ"],rows:[["quick","quickly","She serves quickly."],["careful","carefully","Check it carefully."],["good","well","He speaks English well."],["hard","hard","They work hard."],["fast","fast","He drives fast."]]}},
+      {ex:[{t:"Our new barista is very careful.",vi:"Nhân viên pha chế mới của chúng tôi rất cẩn thận."},{t:"She makes coffee quickly and well.",vi:"Cô ấy pha cà phê nhanh và ngon."},{t:"It's a hard job, but they work hard.",vi:"Đây là việc vất vả, nhưng họ làm rất chăm chỉ."}]},
+      {trap:[["He speaks English very good.","He speaks English very well.","Mô tả cách nói (động từ) dùng trạng từ well."],["She works hardly.","She works hard.","hardly nghĩa là hầu như không, khác hẳn hard."]]},
+      {tip:"<b>Mẹo hỏi:</b> mô tả cái gì (danh từ) thì dùng tính từ; mô tả làm thế nào (động từ) thì dùng trạng từ."}
+    ]},
+    {type:"drill",name:"Thực hành ngữ pháp",intro:"8 câu. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"mcq",q:"She is a ___ driver.",o:["careful","carefully","care"],a:0,why:"Đứng trước danh từ driver: tính từ."},
+      {type:"mcq",q:"She drives ___.",o:["carefully","careful","care"],a:0,why:"Mô tả cách lái: trạng từ."},
+      {type:"type",q:"He speaks English very ___. (giỏi)",ans:["well"],why:"good thành well."},
+      {type:"type",q:"Please answer ___. (quick)",ans:["quickly"],why:"quick + ly."},
+      {type:"mcq",q:"They work very ___ every day.",o:["hard","hardly","hards"],a:0,why:"hard giữ nguyên."},
+      {type:"order",q:"Sắp xếp thành câu",words:["Our","team","works","well","together."],ans:["Our team works well together."],why:"works well together."},
+      {type:"correct",q:"She makes coffee very good.",ans:["She makes coffee very well"],why:"Mô tả hành động: well."},
+      {type:"mcq",q:"Câu nào đúng?",o:["The food is good.","The food is well.","The food is goodly.","The food good."],a:0,why:"Sau to be dùng tính từ: good."}
+    ]},
+    ...VOCAB_STEPS,
+    {type:"drill",name:"Nghe",intro:"Nghe tối đa 3 lần rồi trả lời.",head:{audio:[{t:"How is the new waiter?"},{t:"He's very friendly, and he works quickly."},{t:"But he isn't very careful with the bills."},{t:"OK, I'll train him carefully next week."}],max:3},items:[
+      {type:"mcq",q:"How does the new waiter work?",o:["Quickly","Slowly","Badly","Carefully"],a:0,why:"he works quickly"},
+      {type:"mcq",q:"What is the problem?",o:["He isn't careful with the bills.","He isn't friendly.","He is slow.","He is late."],a:0,why:"he isn't very careful with the bills"},
+      {type:"mcq",q:"What will the manager do?",o:["Train him next week","Fire him","Pay him more","Call his parents"],a:0,why:"I'll train him carefully next week"},
+      {type:"dictation",q:"Nghe và chép lại câu:",say:"He's very friendly, and he works quickly.",ans:["He's very friendly, and he works quickly","He is very friendly, and he works quickly","He's very friendly and he works quickly"],why:"He's very friendly, and he works quickly."}
+    ]},
+    {type:"write",name:"Viết",title:"Nhận xét một nhân viên",prompt:"Viết 3 câu nhận xét một nhân viên hoặc đồng nghiệp. Dùng ít nhất 1 tính từ và 1 trạng từ.",min:18,
+      bank:[["careful","cẩn thận"],["carefully","một cách cẩn thận"],["quick","nhanh"],["quickly","một cách nhanh"],["friendly","thân thiện"],["well","tốt"],["hard","chăm chỉ"]],
+      frames:["______ is a very ______ person.","She works ______ and ______.","She speaks to customers ______."],
+      need:[["\\b\\w+ly\\b|\\bwell\\b|\\bhard\\b","Có ít nhất 1 trạng từ (đuôi ly, well, hard)"]],
+      checklist:["Có 3 câu","Tính từ đi với danh từ hoặc sau to be","Trạng từ đi sau động từ","Có dấu chấm cuối câu"],
+      model:"Lan is a very friendly person. She works quickly and carefully. She speaks to customers politely, so everyone likes her."},
+    {type:"speak",name:"Nói",intro:"Nghe mẫu, nói đuổi theo, rồi ghi âm.",items:[{q:"Describe your best employee.",model:"My best employee is very careful. She works hard and she speaks to customers politely."},{q:"Can you cook well?",model:"I can cook quite well, but I cook slowly."}]},
+    GAME
+  ]
+},
+{
+  day:13, title:"So sánh hơn", book:"Tuần 2 · Nền tảng",
+  vocab:[W("big","/bɪɡ/","to, lớn","Our new bar is bigger than the old one.","Quán bar mới lớn hơn quán cũ."),W("small","/smɔːl/","nhỏ","This cup is smaller.","Ly này nhỏ hơn."),W("fast","/fɑːst/","nhanh","Grab is faster than the bus.","Grab nhanh hơn xe buýt."),W("slow","/sləʊ/","chậm","The internet is slower today.","Hôm nay mạng chậm hơn."),W("comfortable","/ˈkʌmftəbl/","thoải mái, êm","These chairs are more comfortable.","Những cái ghế này êm hơn."),W("popular","/ˈpɒpjələ(r)/","được ưa chuộng","Iced tea is more popular than hot tea.","Trà đá được ưa chuộng hơn trà nóng.")],
+  steps:[
+    {type:"explain",name:"Ngữ pháp",title:"So sánh hơn: bigger than, more popular than",blocks:[
+      {h:"1. Tính từ ngắn (1 âm tiết)",p:["Thêm <b>er</b> + <b>than</b>: cheap thành cheaper than, fast thành faster than.","Tận cùng e chỉ thêm r: nice thành nicer.","Một nguyên âm + một phụ âm cuối thì gấp đôi phụ âm: big thành bigger, hot thành hotter.","Tận cùng y đổi thành ier: busy thành busier, easy thành easier."]},
+      {h:"2. Tính từ dài (2 âm tiết trở lên)",p:["Dùng <b>more</b> + tính từ + than: more comfortable than, more popular than, more expensive than."]},
+      {table:{head:["Loại","Gốc","So sánh hơn"],rows:[["Ngắn","cheap","cheaper than"],["Gấp đôi phụ âm","big","bigger than"],["Đuôi y","busy","busier than"],["Dài","popular","more popular than"],["Đặc biệt","good / bad","better / worse than"]]}},
+      {ex:[{t:"Our new bar is bigger than the old one.",vi:"Quán bar mới lớn hơn quán cũ."},{t:"Saturday is busier than Monday.",vi:"Thứ bảy đông hơn thứ hai."},{t:"This menu is better than the old menu.",vi:"Thực đơn này tốt hơn thực đơn cũ."}]},
+      {trap:[["This chair is more comfortabler.","This chair is more comfortable.","Không dùng cả more và er."],["Tea is more cheap than coffee.","Tea is cheaper than coffee.","Tính từ ngắn dùng er."],["Our café is gooder.","Our café is better.","good thành better."]]},
+      {tip:"<b>Phát âm hôm nay:</b> than đọc nhẹ /ðən/ trong câu: bigger than đọc liền /ˈbɪɡə ðən/."}
+    ]},
+    {type:"drill",name:"Thực hành ngữ pháp",intro:"8 câu. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"type",q:"Our new bar is ___ than the old one. (big)",ans:["bigger"],why:"big: gấp đôi g, thêm er."},
+      {type:"type",q:"Saturday is ___ than Monday. (busy)",ans:["busier"],why:"busy: đổi y thành ier."},
+      {type:"mcq",q:"This chair is ___ than that one.",o:["more comfortable","comfortabler","more comfortabler"],a:0,why:"Tính từ dài: more + tính từ."},
+      {type:"mcq",q:"The new menu is ___ than the old one.",o:["better","gooder","more good"],a:0,why:"good thành better."},
+      {type:"type",q:"Grab is ___ than the bus. (fast)",ans:["faster"],why:"fast + er."},
+      {type:"order",q:"Sắp xếp thành câu",words:["Iced","tea","is","more","popular","than","hot","tea."],ans:["Iced tea is more popular than hot tea."],why:"more popular than."},
+      {type:"correct",q:"Coffee is more cheap than tea here.",ans:["Coffee is cheaper than tea here"],why:"cheap là tính từ ngắn: cheaper."},
+      {type:"mcq",q:"Today is ___ than yesterday. (bad)",o:["worse","badder","more bad"],a:0,why:"bad thành worse."}
+    ]},
+    ...VOCAB_STEPS,
+    {type:"drill",name:"Nghe",intro:"Nghe tối đa 3 lần rồi trả lời.",head:{audio:[{t:"Which place is better for the party, the bar or the café?"},{t:"The bar is bigger, but the café is more comfortable."},{t:"The café is also cheaper."},{t:"OK, let's book the café. It's quieter too."}],max:3},items:[
+      {type:"mcq",q:"Which place is bigger?",o:["The bar","The café","They're the same","The office"],a:0,why:"The bar is bigger"},
+      {type:"mcq",q:"Which place is cheaper?",o:["The café","The bar","Both","Neither"],a:0,why:"The café is also cheaper."},
+      {type:"mcq",q:"What do they decide?",o:["Book the café","Book the bar","Have the party at home","Wait"],a:0,why:"let's book the café"},
+      {type:"dictation",q:"Nghe và chép lại câu:",say:"The bar is bigger, but the café is more comfortable.",ans:["The bar is bigger, but the café is more comfortable","The bar is bigger but the cafe is more comfortable","The bar is bigger, but the cafe is more comfortable"],why:"The bar is bigger, but the café is more comfortable."}
+    ]},
+    {type:"write",name:"Viết",title:"So sánh hai quán",prompt:"Viết 3 câu so sánh hai quán ăn, quán cà phê hoặc hai sản phẩm KC biết.",min:18,
+      bank:[["bigger than","lớn hơn"],["cheaper than","rẻ hơn"],["more comfortable than","thoải mái hơn"],["more popular than","được ưa chuộng hơn"],["better than","tốt hơn"],["but","nhưng"]],
+      frames:["______ is ______er than ______.","______ is more ______ than ______.","______ is ______, but ______ is better."],
+      need:[["\\b(\\w+er|more \\w+|better|worse) than\\b","Có so sánh hơn với than"]],
+      checklist:["Có 3 câu","Tính từ ngắn thêm er, tính từ dài dùng more","Có than","Có dấu chấm cuối câu"],
+      model:"Vintage Culture is smaller than a normal club. It is more comfortable than many bars in District 1. The music is better and the drinks are more creative."},
+    {type:"speak",name:"Nói",intro:"Nghe mẫu, nói đuổi theo, rồi ghi âm.",items:[{q:"Is your city bigger than your hometown?",model:"Yes, Ho Chi Minh City is much bigger and busier than my hometown, but my hometown is quieter."},{q:"Coffee or tea: which is more popular in Vietnam?",model:"I think coffee is more popular than tea, especially iced coffee with milk."}]},
+    GAME
+  ]
+},
+{
+  day:14, title:"Ôn tập tuần 2", book:"Tuần 2 · Nền tảng",
+  vocab:[W("service","/ˈsɜːvɪs/","dịch vụ, cách phục vụ","The service here is quick.","Phục vụ ở đây nhanh."),W("quality","/ˈkwɒləti/","chất lượng","The quality is better than before.","Chất lượng tốt hơn trước."),W("delicious","/dɪˈlɪʃəs/","ngon","The cake is delicious.","Bánh rất ngon."),W("crowded","/ˈkraʊdɪd/","đông đúc","It's crowded on Friday nights.","Tối thứ sáu rất đông."),W("quiet","/ˈkwaɪət/","yên tĩnh","The café is quieter in the morning.","Buổi sáng quán yên tĩnh hơn."),W("review","/rɪˈvjuː/","bài đánh giá","She wrote a good review.","Cô ấy viết một bài đánh giá tốt.")],
+  steps:[
+    {type:"explain",name:"Ôn tập",title:"Tóm tắt tuần 2",blocks:[
+      {table:{head:["Chủ điểm","Nhớ nhanh","Ví dụ"],rows:[["There is / are","số ít is, số nhiều are","There are some tables."],["some / any","khẳng định some; phủ định, hỏi any","Are there any chairs?"],["How much / many","không đếm được much; đếm được many","How many eggs?"],["can / could","+ động từ nguyên mẫu","Could you help me?"],["going to / will","kế hoạch / quyết định ngay","I'm going to meet him. I'll call."],["tính từ / trạng từ","tả danh từ / tả hành động","careful, carefully"],["so sánh hơn","er than / more ... than","bigger than, more popular than"]]}},
+      {h:"Đọc hiểu: bài đánh giá ngắn",p:["<i>There are a lot of cafés on my street, but Moon Café is my favourite. It is smaller than the other cafés, but it is more comfortable. The staff work quickly and the cakes are delicious. It is crowded at weekends, so I'm going to go on Monday morning. I'll bring my laptop.</i>"]},
+      {ex:[{t:"It is smaller than the other cafés, but it is more comfortable.",vi:"Quán nhỏ hơn các quán khác nhưng thoải mái hơn."},{t:"It is crowded at weekends, so I'm going to go on Monday morning.",vi:"Cuối tuần đông nên tôi định đi sáng thứ hai."}]},
+      {tip:"<b>Cách ôn:</b> làm hết phần dưới, câu nào sai sẽ vào sổ lỗi sai. Cuối tuần mở Ôn lỗi sai làm lại một lượt."}
+    ]},
+    {type:"drill",name:"Ôn tập tuần 2",intro:"10 câu tổng hợp. Câu sai sẽ quay lại cuối phần.",items:[
+      {type:"mcq",q:"There ___ some milk in the fridge.",o:["is","are","have"],a:0,why:"milk không đếm được: is."},
+      {type:"mcq",q:"How ___ customers came yesterday?",o:["many","much","lot"],a:0,why:"customers đếm được: many."},
+      {type:"type",q:"Are there ___ free tables? (hỏi)",ans:["any"],why:"Câu hỏi dùng any."},
+      {type:"type",q:"She ___ speak Korean, but she can speak Chinese. (không thể)",ans:["can't","cannot"],why:"can't."},
+      {type:"mcq",q:"The phone is ringing. I ___ get it.",o:["'ll","'m going to","going"],a:0,why:"Quyết định ngay: will."},
+      {type:"mcq",q:"He works very ___.",o:["carefully","careful","care"],a:0,why:"Tả hành động: trạng từ."},
+      {type:"type",q:"This café is ___ than that one. (quiet)",ans:["quieter"],why:"quiet + er."},
+      {type:"mcq",q:"Moon Café is ___ than the other cafés.",o:["more comfortable","comfortabler","most comfortable"],a:0,why:"more comfortable than."},
+      {type:"correct",q:"I going to visit the new bar tomorrow.",ans:["I'm going to visit the new bar tomorrow","I am going to visit the new bar tomorrow"],why:"Thiếu am."},
+      {type:"mcq",q:"Theo bài đọc, vì sao người viết đi vào sáng thứ hai?",o:["Cuối tuần quán đông","Quán đóng cửa cuối tuần","Bánh ngon hơn","Quán lớn hơn"],a:0,why:"It is crowded at weekends."}
+    ]},
+    ...VOCAB_STEPS,
+    {type:"drill",name:"Nghe",intro:"Nghe tối đa 3 lần rồi trả lời.",head:{audio:[{t:"I'm going to write a review of the new restaurant."},{t:"The food is delicious and the service is quick."},{t:"But it's more expensive than the restaurant next door."},{t:"And it's very crowded, so you can't talk easily."}],max:3},items:[
+      {type:"mcq",q:"What is the speaker going to write?",o:["A review","A menu","An email","A report"],a:0,why:"write a review"},
+      {type:"mcq",q:"What is good about the restaurant?",o:["Delicious food and quick service","It's cheap","It's quiet","It's big"],a:0,why:"The food is delicious and the service is quick."},
+      {type:"mcq",q:"What is the problem?",o:["It's expensive and crowded","The food is bad","The service is slow","It's far away"],a:0,why:"more expensive ... very crowded"},
+      {type:"dictation",q:"Nghe và chép lại câu:",say:"The food is delicious and the service is quick.",ans:["The food is delicious and the service is quick"],why:"The food is delicious and the service is quick."}
+    ]},
+    {type:"write",name:"Viết",title:"Bài đánh giá ngắn",prompt:"Viết 4 câu đánh giá một quán KC thích. Dùng ít nhất 2 chủ điểm của tuần 2 (There is, can, going to, trạng từ, so sánh hơn).",min:25,
+      bank:[["There are","có"],["delicious","ngon"],["quickly","nhanh"],["more ... than","... hơn"],["crowded","đông"],["I'm going to","tôi định"],["service","phục vụ"]],
+      frames:["There are a lot of ______ on my street, but ______ is my favourite.","It is ______er than ______, and the ______ is delicious.","The staff work ______.","Next week, I'm going to ______."],
+      need:[["\\b(\\w+er|more \\w+) than\\b","Có so sánh hơn"],["\\b(there is|there are|there's|can|going to|will|\\w+ly)\\b","Có thêm một chủ điểm khác của tuần 2"]],
+      checklist:["Có 4 câu","Có so sánh hơn","Có ít nhất một chủ điểm khác","Không lỗi chia động từ"],
+      model:"There are a lot of bars in District 1, but Vintage Culture is my favourite. It is quieter than other bars, and the cocktails are delicious. The bartenders work quickly and carefully. Next week, I'm going to bring my friends there."},
+    {type:"speak",name:"Nói",intro:"Nghe mẫu, nói đuổi theo, rồi ghi âm.",items:[{q:"Tell me about your favourite café.",model:"My favourite café is small but very comfortable. There are a lot of plants, and the coffee is delicious. It's quieter than the cafés near my office."},{q:"What are you going to do next weekend?",model:"Next weekend I'm going to visit a new restaurant with my team. I'll write a review after that."}]},
+    GAME
+  ]
 }
 ];
