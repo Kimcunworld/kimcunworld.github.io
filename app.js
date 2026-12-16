@@ -1281,7 +1281,7 @@ function renderTranslate(){
 /* ---------- Dịch ngay bằng Gemini ---------- */
 const TR_NAME={vi:"Vietnamese",en:"English",zh:"Simplified Chinese"},TR_VN={vi:"tiếng Việt",en:"tiếng Anh",zh:"tiếng Trung"};
 const TR_TTS={vi:"vi-VN",en:"en-US",zh:"zh-CN"},TR_SR={vi:"vi-VN",en:"en-US",zh:"zh-CN"};
-const GEM_MODELS=["gemini-2.5-flash","gemini-2.5-flash-lite","gemini-2.0-flash"];
+const GEM_MODELS=["gemini-3.1-flash-lite","gemini-flash-lite-latest","gemini-3.5-flash-lite","gemini-3.5-flash"];
 let L_TALK=[];
 const gemKey=()=>{try{return localStorage.getItem("kc-gemini-key")||"";}catch(e){return "";}};
 const trFor=()=>{try{return localStorage.getItem("kc-tr-for")||"zh";}catch(e){return "zh";}};
@@ -1290,7 +1290,7 @@ async function gemini(prompt){
   for(const m of GEM_MODELS){
     const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json"}})});
     let j={};try{j=await r.json();}catch(e){}
-    if(r.status===404){last="Không có mô hình "+m;continue;}
+    if(r.status===404||r.status>=500){last=r.status>=500?"Máy chủ Gemini đang bận, thử lại sau ít phút":"Không có mô hình "+m;continue;}
     if(!r.ok){const msg=(j.error&&j.error.message)||("Lỗi "+r.status);if(r.status===429)throw new Error("Hết lượt dùng miễn phí, thử lại sau ít phút hoặc ngày mai");if(r.status===400||r.status===403)throw new Error("Khoá Gemini chưa đúng hoặc chưa được bật: "+msg);throw new Error(msg);}
     const t=(((j.candidates||[])[0]||{}).content||{}).parts||[];return t.map(x=>x.text||"").join("");
   }
@@ -1352,7 +1352,7 @@ function renderSettings(){
   <div class="sec">Hồ sơ</div><a class="card prow" href="#/profiles"><span class="pic">👤</span><div class="meta"><b>${esc(P.name)} · ID ${esc(P.id)}</b><div class="small">Cấp độ: ${LK.filter(k=>P.lv[k]).map(k=>lvName(k,P.lv[k])).join(" · ")}</div></div><span class="pill">Đổi</span></a>
   <div class="sec">Phiên dịch bằng Gemini</div><div class="card">${gemKey()?`<div class="status on"><i></i>Đã có khoá trên máy này</div><p class="small">Khoá chỉ lưu trong trình duyệt của máy này, không đồng bộ, không gửi lên GitHub.</p><div class="btns left"><a class="btn" href="#/dich">Mở Phiên dịch</a><button class="btn ghost" data-gemk="del">Xóa khoá</button></div>`:`
     <p class="small">Khoá miễn phí của Google giúp dịch ngay trong web và nói chuyện trực tiếp. Khoá chỉ lưu trong trình duyệt của máy này.</p>
-    <ol class="steps"><li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, đăng nhập bằng Gmail.</li><li>Bấm <b>Create API key</b> (Tạo khoá API), chọn dự án có sẵn hoặc tạo mới.</li><li>Bấm sao chép khoá (bắt đầu bằng AIza), dán vào ô dưới đây.</li><li>Trên iPhone, iPad cũng dán lại khoá đó một lần.</li></ol>
+    <ol class="steps"><li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, đăng nhập bằng Gmail.</li><li>Bấm <b>Create API key</b> (Tạo khoá API), chọn dự án có sẵn hoặc tạo mới.</li><li>Bấm <b>Copier la clé</b> hoặc Copy key để sao chép khoá, dán vào ô dưới đây.</li><li>Trên iPhone, iPad cũng dán lại khoá đó một lần.</li></ol>
     <input class="field" id="gemk" type="password" placeholder="Dán khoá Gemini vào đây" autocomplete="off"><button class="btn block" data-gemk="save">Lưu và thử khoá</button>`}</div>
   <div class="sec">Tốc độ đọc to</div><div class="seg">${[0.75,1,1.25].map(r=>`<button class="${speakRate===r?"on":""}" data-rate="${r}">${r}x</button>`).join("")}</div>
   <div class="sec">Viết tay bằng bút trên iPad</div><div class="card prose small"><p>Vào Cài đặt của iPad, mục Apple Pencil, bật <b>Scribble</b> (Viết tay). Muốn viết tay chữ Hán vào ô, thêm bàn phím Tiếng Trung giản thể trong Cài đặt, Bàn phím.</p></div>
