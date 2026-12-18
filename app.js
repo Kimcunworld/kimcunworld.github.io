@@ -207,6 +207,7 @@ const Sync={
     Object.entries(b.mist||{}).forEach(([k,v])=>{if(!r.mist[k]||(v.at||0)>(r.mist[k].at||0))r.mist[k]=v;});
     Object.assign(r.seen,b.seen||{});r.hzOk=Object.assign({},b.hzOk||{},r.hzOk||{});
     const have=new Set(r.log.map(x=>x.at+x.kind));(b.log||[]).forEach(x=>{if(!have.has(x.at+x.kind))r.log.push(x);});r.log.sort((x,y)=>x.at-y.at);
+    if(b.vo){const ids=new Set((r.vo||[]).map(x=>x.id));r.vo=(r.vo||[]).concat(b.vo.filter(x=>!ids.has(x.id))).sort((x,y)=>x.at-y.at);}
     if(b.trSaved){const ids=new Set((r.trSaved||[]).map(x=>x.at));r.trSaved=(r.trSaved||[]).concat(b.trSaved.filter(x=>!ids.has(x.at))).sort((x,y)=>x.at-y.at).slice(-200);}
     r.updated=Math.max(a.updated||0,b.updated||0);return r;
   },
@@ -247,6 +248,8 @@ function route(soft){
     if(sec==="mistakes")return openMistakes(MODE);
     if(sec==="weektest")return openWeekTest(MODE);
     if(sec==="drill")return openPractice(MODE,p[2],p[3]);
+    if(sec==="vietbai"&&MODE!=="ko")return openVietBai(MODE);
+    if(sec==="vo"&&MODE!=="ko")return renderVo(MODE,p[2]);
     if(sec==="play")return openGame(MODE,p[2]);
     drawTabbar(sec);
     if(sec==="practice")return renderPractice(MODE);
@@ -312,6 +315,7 @@ function renderModeHome(m){
   app.innerHTML=`<div class="wrap">${modeHeader(m,Md.name)}
     <div class="greet">${mascot(Md.mascot,s.today?"jump":"idle")}<div class="bubble">${s.today?`Hôm nay mình học rồi, chuỗi ${s.cur} ngày! Luyện thêm chút nữa không KC?`:s.cur?`Giữ chuỗi ${s.cur} ngày nào KC ơi!`:`${Md.pet} đợi KC học cùng nè!`}</div></div>
     ${today_}
+    ${vbCard(m)}
     <div class="sec">Nhanh</div>
     <div class="grid2">
       <a class="tile2" href="#/${m}/review"><span class="ic">🔁</span><b>Ôn tập</b><span class="small">${due?due+" từ đến hạn":"Chưa có từ đến hạn"}</span></a>
@@ -372,6 +376,7 @@ function renderPractice(m){
   app.innerHTML=`<div class="wrap">${modeHeader(m,"Luyện tập")}
   <div class="lvbar"><span>Cấp độ</span>${LEVELS[m].map((t,i)=>`<button class="lvc ${P.lv[m]===i+1?"on":""}" data-lv="${i+1}">${t}</button>`).join("")}</div>
   <p class="small">Bài luyện lọc theo cấp đã chọn. Mỗi lượt luyện giữ chuỗi ngày và cộng điểm theo % đúng. Dưới 50% sẽ vào danh sách cần làm lại.</p>
+  ${vbCard(m)?`<div class="sec">Luyện viết hằng ngày 📓</div>${vbCard(m)}<a class="card prow" href="#/${m}/vo"><span class="pic">📖</span><div class="meta"><b>Cuốn vở</b><div class="small">${vbList(m).length} trang đã viết · lật xem lại bài cũ</div></div><span class="pill">Mở</span></a>`:""}
   ${PRACTICE[m].map(p=>p.sec?`<div class="sec">${p.sec}</div>`:p.ready
     ?`<a class="card prow" href="#/${m}/drill/${p.id}"><span class="pic ${m==="zh"&&p.ic==="字"?"zh":m==="ko"&&p.ic==="한"?"ko":""}">${p.ic}</span><div class="meta"><b>${p.t}</b><div class="small">${p.d}</div></div><span class="pill">Luyện</span></a>`
     :`<div class="card prow soon"><span class="pic">${p.ic}</span><div class="meta"><b>${p.t}</b><div class="small">${p.d}</div></div><span class="pill lock">Sắp có</span></div>`).join("")}
@@ -379,6 +384,155 @@ function renderPractice(m){
   ${mocks.map(x=>{const lock=Object.keys(S.done[m]).length<x.need,h=S.mock[x.id]||[];return `<${lock?"div":"a"} class="card prow ${lock?"soon":""}" ${lock?"":`href="#/${m}/mock/${x.id}"`}><span class="pic">📋</span><div class="meta"><b>${x.title}</b><div class="small">${x.desc} · ${x.minutes} phút</div></div><span class="pill ${lock?"lock":""}">${lock?"Mở sau ngày "+x.need:h.length?"Đã làm "+h.length+" lần":"Làm đề"}</span></${lock?"div":"a"}>`;}).join("")}
   </div>`;
 }
+/* ---------- Luyện viết hằng ngày và Cuốn vở ---------- */
+const VB_MODES={nhin:"Nhìn rồi chép",nghe:"Nghe rồi chép",dich:"Dịch Việt sang Anh"};
+const vbList=m=>(S.vo||[]).filter(x=>x.lang===m);
+const vbDoneToday=m=>vbList(m).some(x=>x.date===today());
+function vbModeOf(m){if(m==="zh")return "nhin";const days=[...new Set(vbList("en").map(x=>x.date))].filter(d=>d!==today()).length;return ["nhin","nghe","dich"][days%3];}
+const vbRuby=s=>{const ch=[...s.z],py=(s.p||"").split(" ");if(py.length!==ch.length)return `<span class="zh">${esc(s.z)}</span><div class="ipa">${esc(s.p||"")}</div>`;
+  return `<span class="zh vbruby">${ch.map((c,i)=>/[\u4e00-\u9fff]/.test(c)?`<ruby>${esc(c)}<rt>${esc(py[i])}</rt></ruby>`:esc(c)).join("")}</span>`;};
+const vbText=(m,s)=>m==="zh"?s.z:s;
+async function vbGemini(m){
+  const used=vbList(m).map(x=>x.title).slice(-15).join("; ");
+  const prompt=m==="en"?`Write a short English text for a Vietnamese adult learner at intermediate level (B1 to B2) who works in food and beverage (restaurant, bar, cafe) and marketing.
+Topic: everyday life or food and beverage. About 100 words, 6 to 9 sentences, natural and useful vocabulary. Avoid these topics already used: ${used||"none"}.
+Return only JSON: {"t": short English title, "s": [array of the sentences in order, each ending with . ! or ?], "vi": a natural Vietnamese translation of the whole text}. Do not use dash characters anywhere.`
+  :`为越南成年学习者写一段简体中文短文，水平HSK2到HSK3，主题是日常生活或餐饮（饭馆、酒吧、咖啡店）。大约90到100个汉字，5到7句。避免这些已经写过的题目：${used||"无"}。
+Return only JSON: {"t": Chinese title, "s": [{"z": one sentence in Chinese with punctuation, "p": pinyin with tone marks, exactly one syllable per character separated by single spaces, and every punctuation mark copied as its own token in the same position}], "vi": natural Vietnamese translation of the whole text}. Do not use dash characters.`;
+  const raw=await gemini(prompt);const o=JSON.parse(raw.replace(/^```json|```$/g,"").trim());
+  if(!o||!Array.isArray(o.s)||!o.s.length)throw new Error("Bài tạo ra chưa đúng dạng");
+  if(m==="zh")o.s=o.s.filter(x=>x&&x.z).map(x=>({z:String(x.z).trim(),p:String(x.p||"").trim().replace(/\s+/g," ")}));else o.s=o.s.map(x=>String(x).trim()).filter(Boolean);
+  return {id:"g"+Date.now(),t:String(o.t||"Bài mới"),s:o.s,vi:String(o.vi||""),gen:true};
+}
+async function vbPick(m,forceNew){
+  const bank=(window.VB_BANK||{})[m]||[],usedIds=new Set(vbList(m).map(x=>x.pid)),fresh=bank.filter(x=>!usedIds.has(x.id));
+  const wantGem=forceNew||(vbList(m).length%2===1)||!fresh.length;
+  if(wantGem&&gemKey()){try{return await vbGemini(m);}catch(e){toast("Chưa tạo được bài mới, dùng bài soạn sẵn");}}
+  if(fresh.length)return fresh[0];
+  const cnt={};vbList(m).forEach(x=>cnt[x.pid]=(cnt[x.pid]||0)+1);return bank.slice().sort((a,b)=>(cnt[a.id]||0)-(cnt[b.id]||0))[0];
+}
+const VBK=m=>"kc-vb-draft:"+P.id+":"+m;
+function vbDraft(m){try{return JSON.parse(localStorage.getItem(VBK(m))||"null");}catch(e){return null;}}
+function vbSaveDraft(m,d){try{localStorage.setItem(VBK(m),JSON.stringify(d));}catch(e){}}
+async function openVietBai(m,again){
+  drawTabbar(null);
+  let d=vbDraft(m);
+  if(d&&d.date!==today()&&!d.started)d=null;
+  if(!d||again){
+    if(vbDoneToday(m)&&!again){return renderVbDone(m);}
+    app.innerHTML=`<div class="wrap">${modeHeader(m,"Luyện viết")}<p class="lead">⏳ Đang chuẩn bị bài viết…</p></div>`;
+    const ps=await vbPick(m,again==="new");if(!ps){app.innerHTML=`<div class="wrap">${modeHeader(m,"Luyện viết")}<p>Chưa có bài.</p></div>`;return;}
+    d={date:today(),mode:vbModeOf(m),ps,ans:{},started:false};vbSaveDraft(m,d);
+  }
+  renderVietBai(m,d);
+}
+function renderVbDone(m){
+  const last=vbList(m).slice(-1)[0];
+  app.innerHTML=`<div class="wrap">${modeHeader(m,"Luyện viết")}
+    <div class="today done"><div class="k">Luyện viết hôm nay</div><div class="t">Xong rồi! ${last&&last.score!=null?last.score+" điểm":""}</div><a class="go" href="#/${m}/vo/${last?last.id:""}">Xem trang vở</a></div>
+    <div class="btns"><button class="btn ghost" data-vb="again">Viết thêm một bài</button><a class="btn ghost" href="#/${m}/vo">📓 Mở cuốn vở</a></div></div>`;
+}
+function renderVietBai(m,d){
+  const ps=d.ps,mode=d.mode,tts=m==="zh"?"zh-CN":"en-GB";
+  const intro=mode==="nhin"?(m==="zh"?"Nhìn chữ Hán và pinyin, đọc to theo rồi chép lại từng câu vào ô bên dưới. Trên iPad viết bằng bút vào ô, chữ tự đổi thành chữ in.":"Đọc từng câu rồi chép lại vào ô bên dưới, đúng chính tả và dấu câu.")
+    :mode==="nghe"?"Bấm nghe từng câu, có thể nghe chậm và nghe nhiều lần, rồi chép lại vào ô. Câu gốc được ẩn đến khi nộp bài.":"Đọc đoạn tiếng Việt và viết bản dịch tiếng Anh của KC. Gemini sẽ chấm, sửa câu và gợi ý cách viết tự nhiên hơn.";
+  const rows=mode==="dich"?`<div class="card vbsrc"><div class="small">Đoạn tiếng Việt</div><p>${esc(ps.vi)}</p></div>
+      <textarea class="field vbta big" data-vbi="all" rows="10" placeholder="Viết bản dịch tiếng Anh ở đây" autocapitalize="sentences" spellcheck="false">${esc(d.ans.all||"")}</textarea>`
+    :ps.s.map((s,i)=>`<div class="card vbrow"><div class="vbq">${mode==="nghe"?`<span class="small">Câu ${i+1}</span> ${sayBtn(vbText(m,s),tts,true)}<button class="say sm" type="button" data-slow="${enc(vbText(m,s))}" data-vbslow="${tts}" aria-label="Nghe chậm">🐢</button>`:m==="zh"?vbRuby(s):`<span class="vbs">${esc(s)}</span>${sayBtn(s,tts,true)}`}${mode==="nhin"&&m==="zh"?sayBtn(s.z,tts,true):""}</div>
+      <textarea class="field vbta ${m==="zh"?"zh":""}" data-vbi="${i}" rows="2" placeholder="${m==="zh"?"Chép câu chữ Hán":"Chép lại câu"}" autocapitalize="sentences" autocorrect="off" spellcheck="false">${esc(d.ans[i]||"")}</textarea></div>`).join("");
+  app.innerHTML=`<div class="wrap">${modeHeader(m,"Luyện viết")}
+    <div class="vbhead"><span class="pill">${VB_MODES[mode]}</span>${ps.gen?`<span class="pill sm">✨ Gemini</span>`:""}<h2 class="${m==="zh"?"zh":""}">${esc(ps.t)}</h2></div>
+    <p class="small">${intro}</p>
+    ${mode==="nghe"?`<div class="btns left">${sayBtn(ps.s.join(" "),tts,false,"Nghe cả đoạn")}</div>`:""}
+    ${rows}
+    <button class="btn block" data-vb="submit">Nộp bài</button>
+    <div class="btns"><button class="btn ghost sm" data-vb="swap">Đổi bài khác</button><a class="btn ghost sm" href="#/${m}/vo">📓 Cuốn vở</a></div>
+    <div id="vbres"></div></div>`;
+}
+/* chấm chép: so khớp dãy dài nhất */
+function lcsMark(a,b,eq){const n=a.length,k=b.length,t=Array.from({length:n+1},()=>new Array(k+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=k-1;j>=0;j--)t[i][j]=eq(a[i],b[j])?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+  const okA=new Array(n).fill(false),okB=new Array(k).fill(false);let i=0,j=0;
+  while(i<n&&j<k){if(eq(a[i],b[j])){okA[i]=okB[j]=true;i++;j++;}else if(t[i+1][j]>=t[i][j+1])i++;else j++;}
+  return {okA,okB,hit:t[0][0]};}
+const enTok=s=>String(s).replace(/[’‘`´]/g,"'").split(/\s+/).filter(Boolean),enKey=w=>w.toLowerCase().replace(/[^a-z0-9']/g,"");
+function vbGradeCopy(m,d){
+  let tot=0,hit=0;const res=[],miss=new Set();
+  d.ps.s.forEach((s,i)=>{const src=vbText(m,s),ans=d.ans[i]||"";
+    if(m==="zh"){const A=[...src].filter(c=>/[\u4e00-\u9fff]/.test(c)),B=[...ans].filter(c=>/[\u4e00-\u9fff]/.test(c)),r=lcsMark(A,B,(x,y)=>x===y);
+      tot+=A.length;hit+=r.hit;if(B.length)A.forEach((c,k)=>{if(!r.okA[k])miss.add(c);});res.push({a:A.map((c,k)=>r.okA[k]?1:0),b:B.map((c,k)=>r.okB[k]?1:0)});}
+    else{const A=enTok(src),B=enTok(ans),r=lcsMark(A,B,(x,y)=>enKey(x)===enKey(y));
+      tot+=A.length;hit+=r.hit;if(B.length)A.forEach((w,k)=>{if(!r.okA[k]&&enKey(w))miss.add(enKey(w));});res.push({a:r.okA.map(x=>x?1:0),b:r.okB.map(x=>x?1:0)});}});
+  return {score:tot?Math.round(hit/tot*100):0,res,miss:[...miss]};
+}
+async function vbGradeDich(d){
+  const prompt=`You are a kind but precise English teacher for a Vietnamese adult learner (intermediate level).
+Vietnamese source: ${JSON.stringify(d.ps.vi)}
+Reference English: ${JSON.stringify(d.ps.s.join(" "))}
+Student's translation: ${JSON.stringify(d.ans.all||"")}
+Grade the student's translation for meaning, grammar and natural word choice. Different wording from the reference is fine if correct.
+Return only JSON: {"score": integer 0 to 100, "fixed": the student's text with the smallest corrections needed to be correct, "errors": [up to 8 items {"wrong": exact short phrase from the student's text, "right": corrected phrase, "why": short explanation in Vietnamese}], "better": a more natural version of the whole translation, "comment": 1 or 2 sentences of feedback in Vietnamese}. Do not use dash characters anywhere.`;
+  const raw=await gemini(prompt);const o=JSON.parse(raw.replace(/^```json|```$/g,"").trim());
+  return {score:Math.max(0,Math.min(100,Math.round(+o.score||0))),fixed:String(o.fixed||""),errors:(o.errors||[]).filter(x=>x&&x.wrong&&x.right).slice(0,8),better:String(o.better||""),comment:String(o.comment||"")};
+}
+async function vbSubmit(m){
+  const d=vbDraft(m);if(!d)return;
+  document.querySelectorAll("[data-vbi]").forEach(t=>{d.ans[t.dataset.vbi]=t.value;});
+  const filled=Object.values(d.ans).join("").trim();if(!filled){toast("KC chưa viết gì nè");return;}
+  const btn=document.querySelector('[data-vb="submit"]');btn.disabled=true;btn.textContent="Đang chấm…";
+  const e={id:"vo"+Date.now(),at:Date.now(),date:today(),lang:m,mode:d.mode,pid:d.ps.id,title:d.ps.t,gen:!!d.ps.gen,s:d.ps.s,vi:d.ps.vi,ans:d.ans};
+  if(d.mode==="dich"){
+    if(gemKey()){try{e.g=await vbGradeDich(d);e.score=e.g.score;}catch(err){toast("Gemini chưa chấm được: "+err.message+". Bài vẫn được lưu, có bài mẫu để so.");e.score=null;}}else e.score=null;
+    (e.g&&e.g.errors||[]).forEach(x=>{const it={type:"correct",q:`Sửa lại cho đúng: <b>${esc(x.wrong)}</b><div class="small">${esc(x.why||"")}</div>`,ans:[x.right],why:x.right};const k="en:"+itemKey(it);if(!S.mist[k]||S.mist[k].fixed)S.mist[k]={mode:"en",item:it,at:Date.now(),fixed:false};});
+  }else{
+    const g=vbGradeCopy(m,d);e.marks=g.res;e.score=g.score;e.miss=g.miss;
+    if(m==="zh")g.miss.slice(0,12).forEach(c=>addWriteMist("zh",c));
+    else g.miss.slice(0,12).forEach(w=>{const sent=d.ps.s.find(s=>enTok(s).some(x=>enKey(x)===w))||"";const it={type:"dictation",q:"Nghe và viết lại từ:",say:w,ans:[w],why:esc(sent)};const k="en:"+itemKey(it);if(!S.mist[k]||S.mist[k].fixed)S.mist[k]={mode:"en",item:it,at:Date.now(),fixed:false};});
+  }
+  S.vo=(S.vo||[]).concat([e]);save();
+  logAct(m,"practice","viet-bai",e.score==null?70:e.score,20+Math.round((e.score==null?70:e.score)/5));
+  try{localStorage.removeItem(VBK(m));}catch(err){}
+  location.hash="#/"+m+"/vo/"+e.id;
+}
+/* Cuốn vở */
+function vbPageHtml(m,e){
+  const copy=e.mode!=="dich";
+  let body="";
+  if(copy){body=e.s.map((s,i)=>{const mk=(e.marks||[])[i]||{a:[],b:[]},ans=e.ans[i]||"";
+      let src,mine;
+      if(m==="zh"){let k=0;src=`<div class="zh vbline">${[...s.z].map(c=>/[\u4e00-\u9fff]/.test(c)?`<span class="${mk.a[k++]?"":"vbbad"}">${esc(c)}</span>`:esc(c)).join("")}</div><div class="ipa">${esc(s.p||"")}</div>`;
+        let j=0;mine=[...ans].map(c=>/[\u4e00-\u9fff]/.test(c)?`<span class="${mk.b[j++]?"":"vbx"}">${esc(c)}</span>`:esc(c)).join("");}
+      else{src=enTok(s).map((w,k)=>`<span class="${mk.a[k]?"":"vbbad"}">${esc(w)}</span>`).join(" ");mine=enTok(ans).map((w,k)=>`<span class="${mk.b[k]?"":"vbx"}">${esc(w)}</span>`).join(" ");}
+      return `<div class="vbpair"><div class="vbsrcl">${src}</div><div class="vbmine ${m==="zh"?"zh":""}">✍️ ${mine||'<span class="small">(bỏ trống)</span>'}</div></div>`;}).join("");
+    body+=e.miss&&e.miss.length?`<div class="vbnote">🩹 ${m==="zh"?"Chữ":"Từ"} cần ôn (đã vào sổ lỗi sai): <b class="${m==="zh"?"zh":""}">${e.miss.slice(0,12).map(esc).join(m==="zh"?" ":", ")}</b></div>`:`<div class="vbnote">🌟 Không sai chữ nào!</div>`;}
+  else{const g=e.g;
+    body=`<div class="vbblock"><div class="small">Đề tiếng Việt</div><p>${esc(e.vi)}</p></div>
+      <div class="vbblock"><div class="small">Bài của KC</div><p class="vbmine">${esc(e.ans.all||"")}</p></div>
+      ${g?`${g.comment?`<div class="vbnote">💬 ${esc(g.comment)}</div>`:""}
+      ${g.errors.length?`<div class="vbblock"><div class="small">Lỗi cần sửa (đã vào sổ lỗi sai)</div>${g.errors.map(x=>`<div class="vberr"><s>${esc(x.wrong)}</s> → <b>${esc(x.right)}</b><div class="small">${esc(x.why||"")}</div></div>`).join("")}</div>`:""}
+      <div class="vbblock"><div class="small">Bài đã sửa</div><p>${esc(g.fixed)}</p></div>
+      <div class="vbblock"><div class="small">Cách viết tự nhiên hơn</div><p>${esc(g.better)} ${sayBtn(g.better,"en-GB",true)}</p></div>`:`<div class="vbnote">Bài này chưa được Gemini chấm.</div>`}
+      <div class="vbblock"><div class="small">Bài mẫu</div><p>${esc(e.s.join(" "))} ${sayBtn(e.s.join(" "),"en-GB",true)}</p></div>`;}
+  return `<div class="vbpage"><div class="vbtop"><span>${e.date.split("-").reverse().join("/")}</span><span class="pill sm">${VB_MODES[e.mode]}</span>${e.score!=null?`<b class="vbscore ${e.score>=80?"ok":e.score>=50?"mid":"low"}">${e.score}</b>`:""}</div>
+    <h2 class="${m==="zh"?"zh":""}">${esc(e.title)}</h2>${body}</div>`;
+}
+function renderVo(m,id){
+  drawTabbar(null);const list=vbList(m);
+  if(id){const i=list.findIndex(x=>x.id===id);if(i<0){location.hash="#/"+m+"/vo";return;}const e=list[i],prev=list[i-1],next=list[i+1];
+    app.innerHTML=`<div class="wrap">${modeHeader(m,"📓 Cuốn vở")}
+      <div class="vbnav">${prev?`<a class="btn ghost sm" href="#/${m}/vo/${prev.id}">‹ Trang trước</a>`:"<span></span>"}<span class="small">Trang ${i+1}/${list.length}</span>${next?`<a class="btn ghost sm" href="#/${m}/vo/${next.id}">Trang sau ›</a>`:"<span></span>"}</div>
+      ${vbPageHtml(m,e)}
+      <div class="btns"><a class="btn ghost" href="#/${m}/vo">Mục lục</a><a class="btn" href="#/${m}/practice">Về Luyện tập</a></div></div>`;return;}
+  const avg=list.filter(x=>x.score!=null),a=avg.length?Math.round(avg.reduce((s,x)=>s+x.score,0)/avg.length):0;
+  app.innerHTML=`<div class="wrap">${modeHeader(m,"📓 Cuốn vở")}
+    <div class="vbcover"><div class="vbct">Cuốn vở ${m==="zh"?"tiếng Trung":"tiếng Anh"} của ${esc(P.name)}</div><div class="small">${list.length} trang · điểm trung bình ${a}</div></div>
+    ${vbDoneToday(m)?"":`<a class="card prow" href="#/${m}/vietbai"><span class="pic">✍️</span><div class="meta"><b>Viết bài hôm nay</b><div class="small">${VB_MODES[vbModeOf(m)]}</div></div><span class="pill">Viết</span></a>`}
+    <div class="sec">Mục lục</div>
+    ${list.length?list.slice().reverse().map((e,k)=>`<a class="card prow" href="#/${m}/vo/${e.id}"><span class="pic">${list.length-k}</span><div class="meta"><b class="${m==="zh"?"zh":""}">${esc(e.title)}</b><div class="small">${e.date.split("-").reverse().join("/")} · ${VB_MODES[e.mode]}</div></div><span class="pill">${e.score!=null?e.score+" điểm":"Xem"}</span></a>`).join(""):`<p class="small">Chưa có trang nào. Viết bài đầu tiên nhé!</p>`}
+  </div>`;
+}
+function vbCard(m){if(!P.owner||m==="ko")return "";const done=vbDoneToday(m);
+  return `<a class="card prow vbcard" href="#/${m}/${done?"vo":"vietbai"}"><span class="pic">📓</span><div class="meta"><b>Luyện viết hôm nay</b><div class="small">${done?"Đã viết xong · mở cuốn vở":VB_MODES[vbModeOf(m)]+" · khoảng 100 "+(m==="zh"?"chữ":"từ")}</div></div><span class="pill">${done?"✓ Xong":"Viết"}</span></a>`;}
 function startPractice(m,p,steps,extra){
   L=Object.assign({kind:"practice",lang:m,pid:p.id,skill:p.skill,title:p.t,data:{steps:[]},steps:steps.concat([{type:"finish",name:"Xong"}]).map(s=>Object.assign({},s,{st:s.st||initStep(s)})),idx:0,mode:"practice"},extra||{});
   render();
@@ -1432,6 +1586,8 @@ function renderSettings(){
 
 /* ---------- Sự kiện ---------- */
 document.addEventListener("click",async e=>{
+  const vs=e.target.closest("[data-vbslow]");if(vs){const r=speakRate;speakRate=0.6;speak(decodeURIComponent(vs.dataset.slow),vs.dataset.vbslow);speakRate=r;return;}
+  const vb=e.target.closest("[data-vb]");if(vb&&MODE){const k=vb.dataset.vb;if(k==="submit")vbSubmit(MODE);else if(k==="swap"){try{localStorage.removeItem(VBK(MODE));}catch(err){}openVietBai(MODE,"new");}else if(k==="again")openVietBai(MODE,"again");return;}
   const say=e.target.closest("[data-say]");if(say){speak(decodeURIComponent(say.dataset.say),say.dataset.lang);return;}
   const sl=e.target.closest("[data-slow]");if(sl&&L){const r=speakRate;speakRate=0.65;speak(decodeURIComponent(sl.dataset.slow),MODES[L.lang].tts);speakRate=r;return;}
   if(e.target.id==="shide"&&L){const sst=L.steps[L.idx];sst.st.hide=e.target.checked;document.querySelectorAll(".shd").forEach(c=>c.classList.toggle("hid",sst.st.hide));return;}
@@ -1498,9 +1654,10 @@ document.addEventListener("click",async e=>{
   }
 });
 
+document.addEventListener("input",e=>{const t=e.target.closest&&e.target.closest("[data-vbi]");if(!t||!MODE)return;const d=vbDraft(MODE);if(!d)return;d.ans[t.dataset.vbi]=t.value;d.started=true;vbSaveDraft(MODE,d);});
 try{const r=+localStorage.getItem("kc-rate");if(r)speakRate=r;}catch(e){}
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
-window.__kc={get L(){return L;},go:i=>{L.idx=i;render();},get S(){return S;},answer:ok=>answer(ok,"")};
+window.__kc={save:()=>save(),get L(){return L;},go:i=>{L.idx=i;render();},get S(){return S;},answer:ok=>answer(ok,"")};
 route();
 Sync.run();
 })();
